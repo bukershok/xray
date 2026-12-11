@@ -1,0 +1,228 @@
+# Xray (working name) — product description
+
+Last updated: 2026-12-11. Status: idea and mockup, no code yet.
+Mockup: https://claude.ai/artifact/2duUHgWfk5rsbcYAKriMgu
+
+## 1. What it is
+
+A desktop app that works like an x-ray for web sessions. It is a browser
+that records everything a website does (redirects, API calls, cookies,
+tokens), then explains it in plain words and points to what is wrong.
+
+Browser dev tools and proxies show raw data. Xray reads the data for you.
+
+## 2. Purpose
+
+Turn hours of reading raw network data into a diagnosis in minutes.
+
+## 3. Who it is for
+
+| Who                   | What they get                                                    |
+| --------------------- | ---------------------------------------------------------------- |
+| Developers            | Why a login or API call fails                                    |
+| IT and helpdesk       | Fast answers for "SSO does not work" tickets                     |
+| Support engineers     | A masked recording from a customer, in place of a risky HAR file |
+| Security researchers  | Token and cookie checks, access tests, evidence for reports      |
+| QA testers            | Staging compared with production, step by step                   |
+| Teachers and students | Real flows, explained one step at a time                         |
+
+## 4. Why people would use it
+
+1. It explains. Other tools only show data.
+2. It compares a working run with a broken run and shows the first difference.
+3. It shares safely. Secrets are masked by default.
+4. Data stays on the user's computer.
+
+## 5. Why a desktop app and not a browser extension
+
+- Clean, separate sessions, including two users side by side.
+- It can change and replay requests. Extensions are limited here.
+- The tool is safer: it sees only what happens inside it, not daily browsing.
+- It reaches outside the browser: files, local AI, build pipelines, sandboxes.
+
+An extension is easier to install. That is why "attach to Chrome" mode exists.
+
+## 6. Version 1 (build this first)
+
+1. **Record**: a built-in browser with a clean profile per recording.
+2. **Story**: the session as numbered steps in plain words.
+3. **Findings**: about ten automatic checks, each with evidence and a fix.
+4. **Compare**: two recordings side by side, first difference marked.
+5. **Masked sharing**: export a recording with secrets removed.
+
+Also in version 1, because the mockup shows them and they reuse the same data:
+flow strip, step detail, a simple flow map, and Restricted mode (section 9).
+
+Also in version 1, because people asked for them while using it: four tabs that
+read the same recording from another angle.
+
+- **Sign-in**: which protocol ran (SAML, OpenID Connect, OAuth 2.0 or a password
+  form), which login provider (Auth0, Okta, Entra ID, Google and others), and
+  each stage of it, linked to its steps.
+- **APIs**: every API the pages called, grouped by server, with the direction
+  (which page called which API), endpoints, answers and how each call signed in.
+- **Security**: for each server, whether the traffic was encrypted, the TLS
+  version, the Diffie-Hellman group used to agree the key, the cipher and the
+  certificate; every cookie (who set it, protection, lifetime, where it was
+  sent); every token, followed from place to place; what was saved in storage.
+- **Tech**: the technologies the site uses, each with its evidence.
+
+: one column per site, time going down, one arrow per
+step. It shows the same steps as the story, so a person sees at a glance which
+site sent the browser where. It needs no new library (decision 004).
+
+## 7. Backlog
+
+### Next (after version 1 is used by real people)
+
+- Flow map, version 2: hidden-step arrows (tokens and cookies that move with
+  no step of their own), zoom, and a picture export.
+- HAR import: explain a network recording exported from any browser.
+- Ask Claude (bring your own key), level 1: read and explain masked data.
+- Environment labels: staging, production, and a compare between them.
+- CORS explainer: pair the check request with the real request.
+
+### Later
+
+- Attach to Chrome mode (record the user's real browser).
+- Identity provider connectors: Descope, Okta, Entra ID, Auth0 (logs and
+  settings, read-only). Needs a check of what each provider exposes.
+- Ticket integrations: Jira, Linear, GitHub, Zendesk, ServiceNow.
+- Baseline and drift: compare later runs with a known-good recording.
+- Command-line runner for build pipelines; scheduled checks with alerts.
+- Ask Claude levels 2 and 3: what-if replay and driving the browser, always
+  behind user approval.
+- Two-user access test (replay user A's requests as user B).
+- Extension analysis: load a page with and without an extension and show
+  what the extension added, changed, read or sent.
+- Suspicious activity checks: form data sent to unknown sites, tokens leaked
+  to third parties, hidden frames, scripts watching password fields.
+- Detonate mode: remote sandbox for suspicious links (section 9).
+- Teaching mode: step-through playback, practice labs, exports for slides
+  and video.
+- MCP server, so AI coding agents can read a diagnosis and fix the code.
+- MCP session recording (a new source): sit between an AI agent and its MCP
+  servers, record the messages, and give the same story, findings, compare
+  and masking. Joins the browser login of an MCP server with its tool
+  traffic in one story. Security checks: hidden instructions in tool
+  descriptions, tool definitions that change after approval, secrets in
+  arguments or results, over-broad permissions. Check existing tools and
+  the current MCP specification before building.
+- Export to Burp and Caido.
+
+### Ideas (not yet judged)
+
+- Custom rules written by the company ("every cookie must be Secure").
+- Audit evidence report (cookie settings, session lifetime, second factor).
+- Vendor review sheet for a new SaaS product.
+- Permission review for "Sign in with Google or Microsoft" consent screens.
+- Privacy check: trackers before consent, personal data in requests.
+- Third-party script watch.
+- Decoders for WebSocket, GraphQL and gRPC-web traffic.
+- API description built from recorded traffic.
+- Passkey flow explainer.
+- Mobile attach (phone browser, in-app web views).
+- Local virtual machine sandbox for companies that forbid cloud use.
+- Team workspace for shared recordings (needs a server; conflicts with the
+  local-only promise, so optional).
+- Explanations in other languages, Hebrew first.
+- Open-source core, paid team features.
+
+## 8. Technology
+
+Electron is the shell, not the whole product. The core logic must run
+without Electron, so the same code works in a command-line runner.
+
+| Part             | Choice                                                                    | Why                                                                        |
+| ---------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Language         | TypeScript everywhere                                                     | One language for app, core and runner                                      |
+| Shell            | Electron                                                                  | Ships Chromium on Mac, Windows and Linux, and gives full control of it     |
+| Built-in browser | Electron `WebContentsView` with a separate session per recording          | Isolation between recordings                                               |
+| Capture          | Chrome DevTools Protocol (CDP)                                            | Same protocol for the built-in browser, attached Chrome and remote sandbox |
+| App interface    | React + Vite                                                              | Common, fast to build                                                      |
+| Flow map         | Swim lanes in plain CSS grid, no library                                  | One arrow per step needs no graph layout; no new dependency                |
+| Storage          | SQLite for the index, compressed files for bodies                         | Local, fast, simple                                                        |
+| Encryption       | App-level encryption, key in the system keychain (Electron `safeStorage`) | Recordings hold live sessions                                              |
+| Core engine      | Plain TypeScript package: event model, story builder, rules, masking      | Runs in the app and in the runner                                          |
+| Decoders         | Libraries for JWT, SAML (XML and compression), HAR, and domain ownership  | Do not hand-write parsers                                                  |
+| AI               | Official Anthropic SDK, called from the main process, with tool use       | The key never reaches web content                                          |
+| Packaging        | electron-builder, signed builds, auto update                              | Needed for trust on Mac and Windows                                        |
+| Tests            | Vitest for the core, Playwright for the app                               | Record real flows against test sites                                       |
+| Remote sandbox   | Headless Chromium in a disposable cloud micro virtual machine, over CDP   | Reuses the capture layer                                                   |
+
+Why not Tauri or another lighter shell: they use the system's web view,
+which differs per system and does not give the same CDP control.
+
+Planned repository layout:
+
+```
+packages/core      event model, story, rules, masking (no Electron)
+apps/desktop       Electron app
+apps/cli           command-line runner for pipelines
+```
+
+## 9. Restricted mode and Detonate mode
+
+Every recording has a trust level. The level is chosen before the session
+starts and can never be lowered during it.
+
+| Level      | Use                                 | Where the browser runs        |
+| ---------- | ----------------------------------- | ----------------------------- |
+| Normal     | Your own apps and test accounts     | Built-in browser              |
+| Restricted | Unknown sites, untrusted extensions | Built-in browser, locked down |
+| Detonate   | Links believed to be hostile        | Remote disposable machine     |
+
+### What Restricted mode does
+
+- Profile kept in memory only and destroyed at the end.
+- Downloads are captured and fingerprinted, never saved or opened.
+- Every permission is denied: camera, microphone, location, clipboard,
+  notifications, USB and the rest.
+- Links that open other apps are blocked.
+- No access to the local network or to localhost.
+- Real credentials are blocked: no autofill, a warning on typing a password,
+  bait credentials offered in their place.
+- Claude is read-only. No replay and no actions, because a hostile page can
+  contain text that tries to trick the model. Page text is passed as
+  untrusted data.
+- Connectors and stored keys are switched off.
+- Attach to Chrome is switched off. Suspicious content never runs in the
+  user's real profile.
+- A visible coloured frame shows the mode at all times.
+- Reports write dangerous addresses in a non-clickable form.
+
+### Extensions under test
+
+An untrusted extension runs only in a throwaway browser with no real
+accounts. Electron supports only part of Chrome's extension system, so the
+app starts a separate throwaway Chromium for this and records it over CDP.
+
+### Limit to state clearly in the product
+
+Restricted mode protects against ordinary hostile pages. It does not protect
+against an attack on the browser engine itself. For content believed to be
+truly hostile, the app must push the user to Detonate mode.
+
+### Baseline hardening for every mode
+
+- Chromium sandbox on, context isolation on, no Node.js in web content.
+- Web content gets no bridge to the app's own functions.
+- Electron kept on the latest release, because it follows Chrome's fixes
+  with a delay.
+
+## 10. Known limits
+
+- Server-to-server steps are invisible without a connector.
+- Chromium only. Bugs specific to Safari or Firefox will not reproduce.
+- Some providers block built-in browsers (Google sign-in is the known case).
+- Passkeys and hardware keys may not work in the built-in browser (unchecked).
+- It is not an antivirus and not a full vulnerability scanner.
+- The scope is large. Version 1 must stay at the five items in section 6.
+
+## 11. Open questions
+
+- Product name.
+- Which identity provider connector first, and what its interface exposes.
+- Which cloud service runs Detonate mode, and who pays for it.
+- Open source or closed.
+- Pricing: free for one person, paid for teams?

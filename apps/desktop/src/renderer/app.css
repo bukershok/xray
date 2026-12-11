@@ -1,0 +1,63 @@
+.app {
+  height: 100%;
+  display: flex;
+}
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+.record-host {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.record-host-hidden {
+  display: none;
+}
+/* The recorded page is a native view drawn above HTML; keep toasts over the side rail. */
+.app-recording .toasts {
+  max-width: 300px;
+}
+.drop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: rgba(5, 7, 10, 0.6);
+  backdrop-filter: blur(3px);
+  pointer-events: none;
+}
+.drop-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-8) 48px;
+  border-radius: var(--radius-xl);
+  border: 2px dashed var(--accent-line);
+  background: var(--panel);
+  color: var(--accent);
+  font-weight: 500;
+}
+.screen-error {
+  margin: auto;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-8);
+}
+.screen-error h2 {
+  font-size: var(--text-xl);
+}
+.screen-error p {
+  color: var(--text-2);
+}
+.screen-error-detail {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}

@@ -1,0 +1,105 @@
+import { cookie, cookiePrefix, header, host, path } from '../signals';
+import type { Fingerprint } from '../types';
+
+export const SECURITY: readonly Fingerprint[] = [
+  {
+    id: 'recaptcha',
+    name: 'Google reCAPTCHA',
+    category: 'security',
+    what: 'Checks that the visitor is a person, not a bot',
+    signals: [
+      host('recaptcha.net'),
+      path(/^\/recaptcha\//, { host: 'google.com' }),
+      path(/^\/recaptcha\//, { host: 'gstatic.com' }),
+    ],
+  },
+  {
+    id: 'hcaptcha',
+    name: 'hCaptcha',
+    category: 'security',
+    what: 'Checks that the visitor is a person, not a bot',
+    signals: [host('hcaptcha.com')],
+  },
+  {
+    id: 'turnstile',
+    name: 'Cloudflare Turnstile',
+    category: 'security',
+    what: 'Checks that the visitor is a person, not a bot',
+    signals: [path(/^\/turnstile\//, { host: 'challenges.cloudflare.com' })],
+  },
+  {
+    id: 'cloudflare-bot-management',
+    name: 'Cloudflare Bot Management',
+    category: 'security',
+    what: 'Blocks bots before they reach the site',
+    signals: [cookie('__cf_bm'), cookie('cf_clearance'), path(/^\/cdn-cgi\/challenge-platform\//)],
+  },
+  {
+    id: 'akamai-bot-manager',
+    name: 'Akamai Bot Manager',
+    category: 'security',
+    what: 'Blocks bots before they reach the site',
+    signals: [cookie('_abck'), cookie('bm_sz')],
+  },
+  {
+    id: 'imperva',
+    name: 'Imperva Incapsula',
+    category: 'security',
+    what: 'Web firewall and bot protection',
+    signals: [cookiePrefix('incap_ses_'), cookiePrefix('visid_incap_'), header('x-iinfo')],
+  },
+  {
+    id: 'perimeterx',
+    name: 'HUMAN (PerimeterX)',
+    category: 'security',
+    what: 'Blocks bots before they reach the site',
+    signals: [cookie('_px3'), cookie('_pxhd'), cookie('_pxvid')],
+  },
+  {
+    id: 'datadome',
+    name: 'DataDome',
+    category: 'security',
+    what: 'Blocks bots before they reach the site',
+    signals: [cookie('datadome'), header('x-datadome')],
+  },
+  {
+    id: 'sucuri',
+    name: 'Sucuri',
+    category: 'security',
+    what: 'Web firewall',
+    signals: [header('server', /^sucuri\b/i), header('x-sucuri-id')],
+  },
+  {
+    id: 'auth0',
+    name: 'Auth0',
+    category: 'security',
+    what: 'Login service',
+    signals: [host('auth0.com')],
+  },
+  {
+    id: 'okta',
+    name: 'Okta',
+    category: 'security',
+    what: 'Login service for companies',
+    signals: [
+      host('okta.com'),
+      host('oktapreview.com'),
+      host('okta-emea.com'),
+      host('oktacdn.com'),
+    ],
+  },
+  {
+    id: 'microsoft-entra',
+    name: 'Microsoft Entra ID',
+    category: 'security',
+    what: 'Microsoft login service (was Azure AD)',
+    signals: [host('login.microsoftonline.com')],
+  },
+  {
+    id: 'google-sign-in',
+    name: 'Sign in with Google',
+    category: 'security',
+    what: 'Google login service',
+    signals: [host('accounts.google.com', { likely: true })],
+  },
+];

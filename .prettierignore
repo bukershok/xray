@@ -1,0 +1,4 @@
+# Raw browser recordings: kept exactly as recorded.
+packages/core/test/fixtures/
+**/out/
+**/test-results/

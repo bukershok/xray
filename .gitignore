@@ -1,0 +1,14 @@
+node_modules
+dist
+out
+.vite
+test-results
+playwright-report
+*.xray
+.env
+.env.*
+*.pem
+*.key
+*.xdat
+.DS_Store
+*.tsbuildinfo

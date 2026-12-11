@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    // "node" is here only so TypeScript can check @xray/core. The window imports its types, and code only from @xray/core/view.
+    "types": ["vite/client", "node"],
+    "noEmit": true
+  },
+  "include": ["src/renderer", "src/shared"]
+}

@@ -1,0 +1,5 @@
+// The browser-safe part of the engine, for the app's window. It must not pull in Node-only
+// code (such as SAML decoding), because the window has no Node.js.
+export { buildLanes, type FlowLanes, type Lane, type Hop } from './story/lanes';
+export { isScopeReason, sendReason, storeReason } from './knowledge';
+export { TECH_CATEGORY_LABEL, type TechCategory, type TechHit, type TechReport } from './tech';

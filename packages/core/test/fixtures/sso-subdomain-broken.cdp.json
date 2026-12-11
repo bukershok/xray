@@ -1,0 +1,2239 @@
+{
+ "events": [
+  {
+   "t": 1796992919294,
+   "method": "Page.frameStartedNavigating",
+   "params": {
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "loaderId": "EEDC9F057DCF8CD384A602C2E23B0606",
+    "navigationType": "differentDocument",
+    "url": "http://app.acme.test:4103/portal-broken"
+   }
+  },
+  {
+   "t": 1796992919294,
+   "method": "Page.frameStartedLoading",
+   "params": {
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38"
+   }
+  },
+  {
+   "t": 1796992919294,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "documentURL": "http://app.acme.test:4103/portal-broken",
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "hasUserGesture": false,
+    "initiator": {
+     "type": "other"
+    },
+    "loaderId": "EEDC9F057DCF8CD384A602C2E23B0606",
+    "redirectHasExtraInfo": false,
+    "request": {
+     "headers": {
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+     },
+     "initialPriority": "VeryHigh",
+     "isSameSite": true,
+     "method": "GET",
+     "mixedContentType": "none",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "url": "http://app.acme.test:4103/portal-broken"
+    },
+    "requestId": "EEDC9F057DCF8CD384A602C2E23B0606",
+    "timestamp": 705060.302421,
+    "type": "Document",
+    "wallTime": 1796992919.294876
+   }
+  },
+  {
+   "t": 1796992919296,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "associatedCookies": [],
+    "connectTiming": {
+     "requestTime": 705060.303216
+    },
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US",
+     "Connection": "keep-alive",
+     "Host": "app.acme.test:4103",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+    },
+    "requestId": "EEDC9F057DCF8CD384A602C2E23B0606",
+    "siteHasCookieInOtherPartition": false
+   }
+  },
+  {
+   "t": 1796992919298,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "documentURL": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1",
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "hasUserGesture": false,
+    "initiator": {
+     "type": "other"
+    },
+    "loaderId": "EEDC9F057DCF8CD384A602C2E23B0606",
+    "redirectHasExtraInfo": true,
+    "redirectResponse": {
+     "alternateProtocolUsage": "unspecifiedReason",
+     "charset": "",
+     "connectionId": 24,
+     "connectionReused": false,
+     "encodedDataLength": 245,
+     "fromDiskCache": false,
+     "fromPrefetchCache": false,
+     "fromServiceWorker": false,
+     "headers": {
+      "Connection": "keep-alive",
+      "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+      "Keep-Alive": "timeout=5",
+      "Location": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1",
+      "Transfer-Encoding": "chunked"
+     },
+     "mimeType": "",
+     "protocol": "http/1.1",
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4103,
+     "responseTime": 1796992919297.986,
+     "securityState": "insecure",
+     "status": 302,
+     "statusText": "Found",
+     "timing": {
+      "connectEnd": 0.595,
+      "connectStart": 0.411,
+      "dnsEnd": 0.411,
+      "dnsStart": 0.248,
+      "proxyEnd": -1,
+      "proxyStart": -1,
+      "pushEnd": 0,
+      "pushStart": 0,
+      "receiveHeadersEnd": 2.401,
+      "receiveHeadersStart": 2.319,
+      "requestTime": 705060.303216,
+      "sendEnd": 0.721,
+      "sendStart": 0.671,
+      "sslEnd": -1,
+      "sslStart": -1,
+      "workerFetchStart": -1,
+      "workerReady": -1,
+      "workerRespondWithSettled": -1,
+      "workerStart": -1
+     },
+     "url": "http://app.acme.test:4103/portal-broken"
+    },
+    "request": {
+     "headers": {
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+     },
+     "initialPriority": "VeryHigh",
+     "isSameSite": true,
+     "method": "GET",
+     "mixedContentType": "none",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "url": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1"
+    },
+    "requestId": "EEDC9F057DCF8CD384A602C2E23B0606",
+    "timestamp": 705060.306256,
+    "type": "Document",
+    "wallTime": 1796992919.298718
+   }
+  },
+  {
+   "t": 1796992919298,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "blockedCookies": [],
+    "cookiePartitionKey": {
+     "hasCrossSiteAncestor": false,
+     "topLevelSite": "http://acme.test"
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+     "Keep-Alive": "timeout=5",
+     "Location": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1",
+     "Transfer-Encoding": "chunked"
+    },
+    "headersText": "HTTP/1.1 302 Found\r\nLocation: http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1\r\nDate: Fri, 11 Dec 2026 12:41:59 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "requestId": "EEDC9F057DCF8CD384A602C2E23B0606",
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 302
+   }
+  },
+  {
+   "t": 1796992919299,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "associatedCookies": [],
+    "connectTiming": {
+     "requestTime": 705060.306415
+    },
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US",
+     "Connection": "keep-alive",
+     "Host": "auth.acme.test:4103",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+    },
+    "requestId": "EEDC9F057DCF8CD384A602C2E23B0606",
+    "siteHasCookieInOtherPartition": false
+   }
+  },
+  {
+   "t": 1796992919299,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "blockedCookies": [],
+    "cookiePartitionKey": {
+     "hasCrossSiteAncestor": false,
+     "topLevelSite": "http://acme.test"
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Content-Type": "text/html; charset=utf-8",
+     "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+     "Keep-Alive": "timeout=5",
+     "Transfer-Encoding": "chunked"
+    },
+    "headersText": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nDate: Fri, 11 Dec 2026 12:41:59 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "requestId": "EEDC9F057DCF8CD384A602C2E23B0606",
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 200
+   }
+  },
+  {
+   "t": 1796992919299,
+   "method": "Network.responseReceived",
+   "params": {
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "hasExtraInfo": true,
+    "loaderId": "EEDC9F057DCF8CD384A602C2E23B0606",
+    "requestId": "EEDC9F057DCF8CD384A602C2E23B0606",
+    "response": {
+     "alternateProtocolUsage": "unspecifiedReason",
+     "charset": "utf-8",
+     "connectionId": 29,
+     "connectionReused": false,
+     "encodedDataLength": 171,
+     "fromDiskCache": false,
+     "fromPrefetchCache": false,
+     "fromServiceWorker": false,
+     "headers": {
+      "Connection": "keep-alive",
+      "Content-Type": "text/html; charset=utf-8",
+      "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+      "Keep-Alive": "timeout=5",
+      "Transfer-Encoding": "chunked"
+     },
+     "mimeType": "text/html",
+     "protocol": "http/1.1",
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4103,
+     "responseTime": 1796992919299.498,
+     "securityState": "insecure",
+     "status": 200,
+     "statusText": "OK",
+     "timing": {
+      "connectEnd": 0.14,
+      "connectStart": 0.049,
+      "dnsEnd": 0.049,
+      "dnsStart": 0.044,
+      "proxyEnd": -1,
+      "proxyStart": -1,
+      "pushEnd": 0,
+      "pushStart": 0,
+      "receiveHeadersEnd": 0.653,
+      "receiveHeadersStart": 0.631,
+      "requestTime": 705060.306415,
+      "sendEnd": 0.192,
+      "sendStart": 0.168,
+      "sslEnd": -1,
+      "sslStart": -1,
+      "workerFetchStart": -1,
+      "workerReady": -1,
+      "workerRespondWithSettled": -1,
+      "workerStart": -1
+     },
+     "url": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1"
+    },
+    "timestamp": 705060.307424,
+    "type": "Document"
+   }
+  },
+  {
+   "t": 1796992919301,
+   "method": "Page.frameNavigated",
+   "params": {
+    "frame": {
+     "adFrameStatus": {
+      "adFrameType": "none"
+     },
+     "crossOriginIsolatedContextType": "NotIsolated",
+     "domainAndRegistry": "acme.test",
+     "gatedAPIFeatures": [],
+     "id": "8A1C9BE8353F70E2B770E64B41130C38",
+     "loaderId": "EEDC9F057DCF8CD384A602C2E23B0606",
+     "mimeType": "text/html",
+     "secureContextType": "InsecureScheme",
+     "securityOrigin": "http://auth.acme.test:4103",
+     "securityOriginDetails": {
+      "isLocalhost": false
+     },
+     "url": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1"
+    },
+    "type": "Navigation"
+   }
+  },
+  {
+   "t": 1796992919302,
+   "method": "Network.policyUpdated",
+   "params": {}
+  },
+  {
+   "t": 1796992919302,
+   "method": "Network.dataReceived",
+   "params": {
+    "dataLength": 470,
+    "encodedDataLength": 0,
+    "requestId": "EEDC9F057DCF8CD384A602C2E23B0606",
+    "timestamp": 705060.309197
+   }
+  },
+  {
+   "t": 1796992919303,
+   "method": "Network.loadingFinished",
+   "params": {
+    "encodedDataLength": 653,
+    "requestId": "EEDC9F057DCF8CD384A602C2E23B0606",
+    "timestamp": 705060.307361
+   }
+  },
+  {
+   "t": 1796992919307,
+   "method": "Page.domContentEventFired",
+   "params": {
+    "timestamp": 705060.310507
+   }
+  },
+  {
+   "t": 1796992919307,
+   "method": "Page.loadEventFired",
+   "params": {
+    "timestamp": 705060.313973
+   }
+  },
+  {
+   "t": 1796992919307,
+   "method": "Page.frameStoppedLoading",
+   "params": {
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38"
+   }
+  },
+  {
+   "t": 1796992919454,
+   "method": "Page.frameRequestedNavigation",
+   "params": {
+    "disposition": "currentTab",
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "reason": "formSubmissionPost",
+    "url": "http://auth.acme.test:4103/login"
+   }
+  },
+  {
+   "t": 1796992919454,
+   "method": "Page.frameScheduledNavigation",
+   "params": {
+    "delay": 0,
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "reason": "formSubmissionPost",
+    "url": "http://auth.acme.test:4103/login"
+   }
+  },
+  {
+   "t": 1796992919455,
+   "method": "Page.frameStartedNavigating",
+   "params": {
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "loaderId": "77B9973CFD39C514F1CEC40554D134E7",
+    "navigationType": "differentDocument",
+    "url": "http://auth.acme.test:4103/login"
+   }
+  },
+  {
+   "t": 1796992919456,
+   "method": "Page.frameStartedLoading",
+   "params": {
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38"
+   }
+  },
+  {
+   "t": 1796992919456,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "documentURL": "http://auth.acme.test:4103/login",
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "hasUserGesture": false,
+    "initiator": {
+     "type": "other"
+    },
+    "loaderId": "77B9973CFD39C514F1CEC40554D134E7",
+    "redirectHasExtraInfo": false,
+    "request": {
+     "hasPostData": true,
+     "headers": {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Origin": "http://auth.acme.test:4103",
+      "Referer": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+     },
+     "initialPriority": "VeryHigh",
+     "isSameSite": true,
+     "method": "POST",
+     "mixedContentType": "none",
+     "postData": "next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1&username=dana&password=typo",
+     "postDataEntries": [
+      {
+       "bytes": "bmV4dD1odHRwJTNBJTJGJTJGYXBwLmFjbWUudGVzdCUzQTQxMDMlMkZwb3J0YWwtYnJva2VuJTNGcm91bmQlM0QxJnVzZXJuYW1lPWRhbmEmcGFzc3dvcmQ9dHlwbw=="
+      }
+     ],
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "url": "http://auth.acme.test:4103/login"
+    },
+    "requestId": "77B9973CFD39C514F1CEC40554D134E7",
+    "timestamp": 705060.463664,
+    "type": "Document",
+    "wallTime": 1796992919.456122
+   }
+  },
+  {
+   "t": 1796992919456,
+   "method": "Page.frameClearedScheduledNavigation",
+   "params": {
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38"
+   }
+  },
+  {
+   "t": 1796992919457,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "associatedCookies": [],
+    "clientSecurityState": {
+     "initiatorIPAddressSpace": "Loopback",
+     "initiatorIsSecureContext": false,
+     "localNetworkAccessRequestPolicy": "Allow"
+    },
+    "connectTiming": {
+     "requestTime": 705060.464077
+    },
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US",
+     "Cache-Control": "max-age=0",
+     "Connection": "keep-alive",
+     "Content-Length": "94",
+     "Content-Type": "application/x-www-form-urlencoded",
+     "Host": "auth.acme.test:4103",
+     "Origin": "http://auth.acme.test:4103",
+     "Referer": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+    },
+    "requestId": "77B9973CFD39C514F1CEC40554D134E7",
+    "siteHasCookieInOtherPartition": false
+   }
+  },
+  {
+   "t": 1796992919457,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "documentURL": "http://auth.acme.test:4103/login?error=1&next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1",
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "hasUserGesture": false,
+    "initiator": {
+     "type": "other"
+    },
+    "loaderId": "77B9973CFD39C514F1CEC40554D134E7",
+    "redirectHasExtraInfo": true,
+    "redirectResponse": {
+     "alternateProtocolUsage": "unspecifiedReason",
+     "charset": "",
+     "connectionId": 29,
+     "connectionReused": true,
+     "encodedDataLength": 231,
+     "fromDiskCache": false,
+     "fromPrefetchCache": false,
+     "fromServiceWorker": false,
+     "headers": {
+      "Connection": "keep-alive",
+      "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+      "Keep-Alive": "timeout=5",
+      "Location": "/login?error=1&next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1",
+      "Transfer-Encoding": "chunked"
+     },
+     "mimeType": "",
+     "protocol": "http/1.1",
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4103,
+     "responseTime": 1796992919457.638,
+     "securityState": "insecure",
+     "status": 303,
+     "statusText": "See Other",
+     "timing": {
+      "connectEnd": -1,
+      "connectStart": -1,
+      "dnsEnd": -1,
+      "dnsStart": -1,
+      "proxyEnd": -1,
+      "proxyStart": -1,
+      "pushEnd": 0,
+      "pushStart": 0,
+      "receiveHeadersEnd": 1.152,
+      "receiveHeadersStart": 1.11,
+      "requestTime": 705060.464077,
+      "sendEnd": 0.322,
+      "sendStart": 0.258,
+      "sslEnd": -1,
+      "sslStart": -1,
+      "workerFetchStart": -1,
+      "workerReady": -1,
+      "workerRespondWithSettled": -1,
+      "workerStart": -1
+     },
+     "url": "http://auth.acme.test:4103/login"
+    },
+    "request": {
+     "headers": {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Origin": "http://auth.acme.test:4103",
+      "Referer": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+     },
+     "initialPriority": "VeryHigh",
+     "isSameSite": true,
+     "method": "GET",
+     "mixedContentType": "none",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "url": "http://auth.acme.test:4103/login?error=1&next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1"
+    },
+    "requestId": "77B9973CFD39C514F1CEC40554D134E7",
+    "timestamp": 705060.465458,
+    "type": "Document",
+    "wallTime": 1796992919.457921
+   }
+  },
+  {
+   "t": 1796992919458,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "blockedCookies": [],
+    "cookiePartitionKey": {
+     "hasCrossSiteAncestor": false,
+     "topLevelSite": "http://acme.test"
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+     "Keep-Alive": "timeout=5",
+     "Location": "/login?error=1&next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1",
+     "Transfer-Encoding": "chunked"
+    },
+    "headersText": "HTTP/1.1 303 See Other\r\nLocation: /login?error=1&next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1\r\nDate: Fri, 11 Dec 2026 12:41:59 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "requestId": "77B9973CFD39C514F1CEC40554D134E7",
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 303
+   }
+  },
+  {
+   "t": 1796992919458,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "associatedCookies": [],
+    "clientSecurityState": {
+     "initiatorIPAddressSpace": "Loopback",
+     "initiatorIsSecureContext": false,
+     "localNetworkAccessRequestPolicy": "Allow"
+    },
+    "connectTiming": {
+     "requestTime": 705060.465609
+    },
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US",
+     "Cache-Control": "max-age=0",
+     "Connection": "keep-alive",
+     "Host": "auth.acme.test:4103",
+     "Referer": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+    },
+    "requestId": "77B9973CFD39C514F1CEC40554D134E7",
+    "siteHasCookieInOtherPartition": false
+   }
+  },
+  {
+   "t": 1796992919458,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "blockedCookies": [],
+    "cookiePartitionKey": {
+     "hasCrossSiteAncestor": false,
+     "topLevelSite": "http://acme.test"
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Content-Type": "text/html; charset=utf-8",
+     "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+     "Keep-Alive": "timeout=5",
+     "Transfer-Encoding": "chunked"
+    },
+    "headersText": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nDate: Fri, 11 Dec 2026 12:41:59 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "requestId": "77B9973CFD39C514F1CEC40554D134E7",
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 200
+   }
+  },
+  {
+   "t": 1796992919458,
+   "method": "Network.responseReceived",
+   "params": {
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "hasExtraInfo": true,
+    "loaderId": "77B9973CFD39C514F1CEC40554D134E7",
+    "requestId": "77B9973CFD39C514F1CEC40554D134E7",
+    "response": {
+     "alternateProtocolUsage": "unspecifiedReason",
+     "charset": "utf-8",
+     "connectionId": 29,
+     "connectionReused": true,
+     "encodedDataLength": 171,
+     "fromDiskCache": false,
+     "fromPrefetchCache": false,
+     "fromServiceWorker": false,
+     "headers": {
+      "Connection": "keep-alive",
+      "Content-Type": "text/html; charset=utf-8",
+      "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+      "Keep-Alive": "timeout=5",
+      "Transfer-Encoding": "chunked"
+     },
+     "mimeType": "text/html",
+     "protocol": "http/1.1",
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4103,
+     "responseTime": 1796992919458.367,
+     "securityState": "insecure",
+     "status": 200,
+     "statusText": "OK",
+     "timing": {
+      "connectEnd": -1,
+      "connectStart": -1,
+      "dnsEnd": -1,
+      "dnsStart": -1,
+      "proxyEnd": -1,
+      "proxyStart": -1,
+      "pushEnd": 0,
+      "pushStart": 0,
+      "receiveHeadersEnd": 0.332,
+      "receiveHeadersStart": 0.308,
+      "requestTime": 705060.465609,
+      "sendEnd": 0.081,
+      "sendStart": 0.055,
+      "sslEnd": -1,
+      "sslStart": -1,
+      "workerFetchStart": -1,
+      "workerReady": -1,
+      "workerRespondWithSettled": -1,
+      "workerStart": -1
+     },
+     "url": "http://auth.acme.test:4103/login?error=1&next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1"
+    },
+    "timestamp": 705060.466131,
+    "type": "Document"
+   }
+  },
+  {
+   "t": 1796992919460,
+   "method": "Page.frameNavigated",
+   "params": {
+    "frame": {
+     "adFrameStatus": {
+      "adFrameType": "none"
+     },
+     "crossOriginIsolatedContextType": "NotIsolated",
+     "domainAndRegistry": "acme.test",
+     "gatedAPIFeatures": [],
+     "id": "8A1C9BE8353F70E2B770E64B41130C38",
+     "loaderId": "77B9973CFD39C514F1CEC40554D134E7",
+     "mimeType": "text/html",
+     "secureContextType": "InsecureScheme",
+     "securityOrigin": "http://auth.acme.test:4103",
+     "securityOriginDetails": {
+      "isLocalhost": false
+     },
+     "url": "http://auth.acme.test:4103/login?error=1&next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1"
+    },
+    "type": "Navigation"
+   }
+  },
+  {
+   "t": 1796992919461,
+   "method": "Network.policyUpdated",
+   "params": {}
+  },
+  {
+   "t": 1796992919462,
+   "method": "Network.dataReceived",
+   "params": {
+    "dataLength": 529,
+    "encodedDataLength": 0,
+    "requestId": "77B9973CFD39C514F1CEC40554D134E7",
+    "timestamp": 705060.467716
+   }
+  },
+  {
+   "t": 1796992919462,
+   "method": "Network.loadingFinished",
+   "params": {
+    "encodedDataLength": 712,
+    "requestId": "77B9973CFD39C514F1CEC40554D134E7",
+    "timestamp": 705060.466044
+   }
+  },
+  {
+   "t": 1796992919462,
+   "method": "Page.domContentEventFired",
+   "params": {
+    "timestamp": 705060.468517
+   }
+  },
+  {
+   "t": 1796992919462,
+   "method": "Page.loadEventFired",
+   "params": {
+    "timestamp": 705060.468719
+   }
+  },
+  {
+   "t": 1796992919462,
+   "method": "Page.frameStoppedLoading",
+   "params": {
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38"
+   }
+  },
+  {
+   "t": 1796992919613,
+   "method": "Page.frameRequestedNavigation",
+   "params": {
+    "disposition": "currentTab",
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "reason": "formSubmissionPost",
+    "url": "http://auth.acme.test:4103/login"
+   }
+  },
+  {
+   "t": 1796992919613,
+   "method": "Page.frameScheduledNavigation",
+   "params": {
+    "delay": 0,
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "reason": "formSubmissionPost",
+    "url": "http://auth.acme.test:4103/login"
+   }
+  },
+  {
+   "t": 1796992919614,
+   "method": "Page.frameStartedNavigating",
+   "params": {
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "loaderId": "A2743502E1E4AC816747F621DB06B25C",
+    "navigationType": "differentDocument",
+    "url": "http://auth.acme.test:4103/login"
+   }
+  },
+  {
+   "t": 1796992919614,
+   "method": "Page.frameStartedLoading",
+   "params": {
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38"
+   }
+  },
+  {
+   "t": 1796992919614,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "documentURL": "http://auth.acme.test:4103/login",
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "hasUserGesture": false,
+    "initiator": {
+     "type": "other"
+    },
+    "loaderId": "A2743502E1E4AC816747F621DB06B25C",
+    "redirectHasExtraInfo": false,
+    "request": {
+     "hasPostData": true,
+     "headers": {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Origin": "http://auth.acme.test:4103",
+      "Referer": "http://auth.acme.test:4103/login?error=1&next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+     },
+     "initialPriority": "VeryHigh",
+     "isSameSite": true,
+     "method": "POST",
+     "mixedContentType": "none",
+     "postData": "next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1&username=dana&password=right-password",
+     "postDataEntries": [
+      {
+       "bytes": "bmV4dD1odHRwJTNBJTJGJTJGYXBwLmFjbWUudGVzdCUzQTQxMDMlMkZwb3J0YWwtYnJva2VuJTNGcm91bmQlM0QxJnVzZXJuYW1lPWRhbmEmcGFzc3dvcmQ9cmlnaHQtcGFzc3dvcmQ="
+      }
+     ],
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "url": "http://auth.acme.test:4103/login"
+    },
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "timestamp": 705060.621791,
+    "type": "Document",
+    "wallTime": 1796992919.61425
+   }
+  },
+  {
+   "t": 1796992919614,
+   "method": "Page.frameClearedScheduledNavigation",
+   "params": {
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38"
+   }
+  },
+  {
+   "t": 1796992919615,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "associatedCookies": [],
+    "clientSecurityState": {
+     "initiatorIPAddressSpace": "Loopback",
+     "initiatorIsSecureContext": false,
+     "localNetworkAccessRequestPolicy": "Allow"
+    },
+    "connectTiming": {
+     "requestTime": 705060.622183
+    },
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US",
+     "Cache-Control": "max-age=0",
+     "Connection": "keep-alive",
+     "Content-Length": "104",
+     "Content-Type": "application/x-www-form-urlencoded",
+     "Host": "auth.acme.test:4103",
+     "Origin": "http://auth.acme.test:4103",
+     "Referer": "http://auth.acme.test:4103/login?error=1&next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D1",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+    },
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "siteHasCookieInOtherPartition": false
+   }
+  },
+  {
+   "t": 1796992919615,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "blockedCookies": [],
+    "cookiePartitionKey": {
+     "hasCrossSiteAncestor": false,
+     "topLevelSite": "http://acme.test"
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+     "Keep-Alive": "timeout=5",
+     "Location": "http://app.acme.test:4103/portal-broken?round=1&code=6ec5cd2bfc57cc27750f3ad1",
+     "Set-Cookie": "auth_session=f19fdf09a62ed2f1fa88b2bdcba3ec8d; Path=/; HttpOnly; SameSite=Lax; Max-Age=3600\nmfa_step=done; Path=/mfa; HttpOnly; SameSite=Lax; Max-Age=600",
+     "Transfer-Encoding": "chunked"
+    },
+    "headersText": "HTTP/1.1 302 Found\r\nLocation: http://app.acme.test:4103/portal-broken?round=1&code=6ec5cd2bfc57cc27750f3ad1\r\nSet-Cookie: auth_session=f19fdf09a62ed2f1fa88b2bdcba3ec8d; Path=/; HttpOnly; SameSite=Lax; Max-Age=3600\r\nSet-Cookie: mfa_step=done; Path=/mfa; HttpOnly; SameSite=Lax; Max-Age=600\r\nDate: Fri, 11 Dec 2026 12:41:59 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 302
+   }
+  },
+  {
+   "t": 1796992919616,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "documentURL": "http://app.acme.test:4103/portal-broken?round=1&code=6ec5cd2bfc57cc27750f3ad1",
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "hasUserGesture": false,
+    "initiator": {
+     "type": "other"
+    },
+    "loaderId": "A2743502E1E4AC816747F621DB06B25C",
+    "redirectHasExtraInfo": true,
+    "redirectResponse": {
+     "alternateProtocolUsage": "unspecifiedReason",
+     "charset": "",
+     "connectionId": 29,
+     "connectionReused": true,
+     "encodedDataLength": 403,
+     "fromDiskCache": false,
+     "fromPrefetchCache": false,
+     "fromServiceWorker": false,
+     "headers": {
+      "Connection": "keep-alive",
+      "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+      "Keep-Alive": "timeout=5",
+      "Location": "http://app.acme.test:4103/portal-broken?round=1&code=6ec5cd2bfc57cc27750f3ad1",
+      "Transfer-Encoding": "chunked"
+     },
+     "mimeType": "",
+     "protocol": "http/1.1",
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4103,
+     "responseTime": 1796992919615.696,
+     "securityState": "insecure",
+     "status": 302,
+     "statusText": "Found",
+     "timing": {
+      "connectEnd": -1,
+      "connectStart": -1,
+      "dnsEnd": -1,
+      "dnsStart": -1,
+      "proxyEnd": -1,
+      "proxyStart": -1,
+      "pushEnd": 0,
+      "pushStart": 0,
+      "receiveHeadersEnd": 1.12,
+      "receiveHeadersStart": 1.062,
+      "requestTime": 705060.622183,
+      "sendEnd": 0.285,
+      "sendStart": 0.218,
+      "sslEnd": -1,
+      "sslStart": -1,
+      "workerFetchStart": -1,
+      "workerReady": -1,
+      "workerRespondWithSettled": -1,
+      "workerStart": -1
+     },
+     "url": "http://auth.acme.test:4103/login"
+    },
+    "request": {
+     "headers": {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Origin": "http://auth.acme.test:4103",
+      "Referer": "http://auth.acme.test:4103/",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+     },
+     "initialPriority": "VeryHigh",
+     "isSameSite": true,
+     "method": "GET",
+     "mixedContentType": "none",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "url": "http://app.acme.test:4103/portal-broken?round=1&code=6ec5cd2bfc57cc27750f3ad1"
+    },
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "timestamp": 705060.623627,
+    "type": "Document",
+    "wallTime": 1796992919.616087
+   }
+  },
+  {
+   "t": 1796992919616,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "associatedCookies": [
+     {
+      "blockedReasons": [
+       "NotOnPath",
+       "DomainMismatch"
+      ],
+      "cookie": {
+       "domain": "auth.acme.test",
+       "expires": 1796993519.615824,
+       "httpOnly": true,
+       "name": "mfa_step",
+       "path": "/mfa",
+       "priority": "Medium",
+       "sameSite": "Lax",
+       "secure": false,
+       "session": false,
+       "size": 12,
+       "sourcePort": 4103,
+       "sourceScheme": "NonSecure",
+       "value": "done"
+      },
+      "exemptionReason": "None"
+     },
+     {
+      "blockedReasons": [
+       "DomainMismatch"
+      ],
+      "cookie": {
+       "domain": "auth.acme.test",
+       "expires": 1796996519.615762,
+       "httpOnly": true,
+       "name": "auth_session",
+       "path": "/",
+       "priority": "Medium",
+       "sameSite": "Lax",
+       "secure": false,
+       "session": false,
+       "size": 44,
+       "sourcePort": 4103,
+       "sourceScheme": "NonSecure",
+       "value": "f19fdf09a62ed2f1fa88b2bdcba3ec8d"
+      },
+      "exemptionReason": "None"
+     }
+    ],
+    "clientSecurityState": {
+     "initiatorIPAddressSpace": "Loopback",
+     "initiatorIsSecureContext": false,
+     "localNetworkAccessRequestPolicy": "Allow"
+    },
+    "connectTiming": {
+     "requestTime": 705060.623743
+    },
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US",
+     "Cache-Control": "max-age=0",
+     "Connection": "keep-alive",
+     "Host": "app.acme.test:4103",
+     "Referer": "http://auth.acme.test:4103/",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+    },
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "siteHasCookieInOtherPartition": false
+   }
+  },
+  {
+   "t": 1796992919616,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "documentURL": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D2",
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "hasUserGesture": false,
+    "initiator": {
+     "type": "other"
+    },
+    "loaderId": "A2743502E1E4AC816747F621DB06B25C",
+    "redirectHasExtraInfo": true,
+    "redirectResponse": {
+     "alternateProtocolUsage": "unspecifiedReason",
+     "charset": "",
+     "connectionId": 24,
+     "connectionReused": true,
+     "encodedDataLength": 245,
+     "fromDiskCache": false,
+     "fromPrefetchCache": false,
+     "fromServiceWorker": false,
+     "headers": {
+      "Connection": "keep-alive",
+      "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+      "Keep-Alive": "timeout=5",
+      "Location": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D2",
+      "Transfer-Encoding": "chunked"
+     },
+     "mimeType": "",
+     "protocol": "http/1.1",
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4103,
+     "responseTime": 1796992919616.478,
+     "securityState": "insecure",
+     "status": 302,
+     "statusText": "Found",
+     "timing": {
+      "connectEnd": -1,
+      "connectStart": -1,
+      "dnsEnd": -1,
+      "dnsStart": -1,
+      "proxyEnd": -1,
+      "proxyStart": -1,
+      "pushEnd": 0,
+      "pushStart": 0,
+      "receiveHeadersEnd": 0.306,
+      "receiveHeadersStart": 0.285,
+      "requestTime": 705060.623743,
+      "sendEnd": 0.08,
+      "sendStart": 0.058,
+      "sslEnd": -1,
+      "sslStart": -1,
+      "workerFetchStart": -1,
+      "workerReady": -1,
+      "workerRespondWithSettled": -1,
+      "workerStart": -1
+     },
+     "url": "http://app.acme.test:4103/portal-broken?round=1&code=6ec5cd2bfc57cc27750f3ad1"
+    },
+    "request": {
+     "headers": {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Origin": "http://auth.acme.test:4103",
+      "Referer": "http://auth.acme.test:4103/",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+     },
+     "initialPriority": "VeryHigh",
+     "isSameSite": true,
+     "method": "GET",
+     "mixedContentType": "none",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "url": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D2"
+    },
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "timestamp": 705060.624209,
+    "type": "Document",
+    "wallTime": 1796992919.616667
+   }
+  },
+  {
+   "t": 1796992919616,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "blockedCookies": [],
+    "cookiePartitionKey": {
+     "hasCrossSiteAncestor": false,
+     "topLevelSite": "http://acme.test"
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+     "Keep-Alive": "timeout=5",
+     "Location": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D2",
+     "Transfer-Encoding": "chunked"
+    },
+    "headersText": "HTTP/1.1 302 Found\r\nLocation: http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D2\r\nDate: Fri, 11 Dec 2026 12:41:59 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 302
+   }
+  },
+  {
+   "t": 1796992919616,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "associatedCookies": [
+     {
+      "blockedReasons": [
+       "NotOnPath"
+      ],
+      "cookie": {
+       "domain": "auth.acme.test",
+       "expires": 1796993519.615824,
+       "httpOnly": true,
+       "name": "mfa_step",
+       "path": "/mfa",
+       "priority": "Medium",
+       "sameSite": "Lax",
+       "secure": false,
+       "session": false,
+       "size": 12,
+       "sourcePort": 4103,
+       "sourceScheme": "NonSecure",
+       "value": "done"
+      },
+      "exemptionReason": "None"
+     },
+     {
+      "blockedReasons": [],
+      "cookie": {
+       "domain": "auth.acme.test",
+       "expires": 1796996519.615762,
+       "httpOnly": true,
+       "name": "auth_session",
+       "path": "/",
+       "priority": "Medium",
+       "sameSite": "Lax",
+       "secure": false,
+       "session": false,
+       "size": 44,
+       "sourcePort": 4103,
+       "sourceScheme": "NonSecure",
+       "value": "f19fdf09a62ed2f1fa88b2bdcba3ec8d"
+      },
+      "exemptionReason": "None"
+     }
+    ],
+    "clientSecurityState": {
+     "initiatorIPAddressSpace": "Loopback",
+     "initiatorIsSecureContext": false,
+     "localNetworkAccessRequestPolicy": "Allow"
+    },
+    "connectTiming": {
+     "requestTime": 705060.624325
+    },
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US",
+     "Cache-Control": "max-age=0",
+     "Connection": "keep-alive",
+     "Cookie": "auth_session=f19fdf09a62ed2f1fa88b2bdcba3ec8d",
+     "Host": "auth.acme.test:4103",
+     "Referer": "http://auth.acme.test:4103/",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+    },
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "siteHasCookieInOtherPartition": false
+   }
+  },
+  {
+   "t": 1796992919617,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "documentURL": "http://app.acme.test:4103/portal-broken?round=2&code=1ef41f47719ce18c553e9f5c",
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "hasUserGesture": false,
+    "initiator": {
+     "type": "other"
+    },
+    "loaderId": "A2743502E1E4AC816747F621DB06B25C",
+    "redirectHasExtraInfo": true,
+    "redirectResponse": {
+     "alternateProtocolUsage": "unspecifiedReason",
+     "charset": "",
+     "connectionId": 29,
+     "connectionReused": true,
+     "encodedDataLength": 223,
+     "fromDiskCache": false,
+     "fromPrefetchCache": false,
+     "fromServiceWorker": false,
+     "headers": {
+      "Connection": "keep-alive",
+      "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+      "Keep-Alive": "timeout=5",
+      "Location": "http://app.acme.test:4103/portal-broken?round=2&code=1ef41f47719ce18c553e9f5c",
+      "Transfer-Encoding": "chunked"
+     },
+     "mimeType": "",
+     "protocol": "http/1.1",
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4103,
+     "responseTime": 1796992919617.069,
+     "securityState": "insecure",
+     "status": 302,
+     "statusText": "Found",
+     "timing": {
+      "connectEnd": -1,
+      "connectStart": -1,
+      "dnsEnd": -1,
+      "dnsStart": -1,
+      "proxyEnd": -1,
+      "proxyStart": -1,
+      "pushEnd": 0,
+      "pushStart": 0,
+      "receiveHeadersEnd": 0.314,
+      "receiveHeadersStart": 0.294,
+      "requestTime": 705060.624325,
+      "sendEnd": 0.07,
+      "sendStart": 0.05,
+      "sslEnd": -1,
+      "sslStart": -1,
+      "workerFetchStart": -1,
+      "workerReady": -1,
+      "workerRespondWithSettled": -1,
+      "workerStart": -1
+     },
+     "url": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D2"
+    },
+    "request": {
+     "headers": {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Origin": "http://auth.acme.test:4103",
+      "Referer": "http://auth.acme.test:4103/",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+     },
+     "initialPriority": "VeryHigh",
+     "isSameSite": true,
+     "method": "GET",
+     "mixedContentType": "none",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "url": "http://app.acme.test:4103/portal-broken?round=2&code=1ef41f47719ce18c553e9f5c"
+    },
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "timestamp": 705060.624813,
+    "type": "Document",
+    "wallTime": 1796992919.617272
+   }
+  },
+  {
+   "t": 1796992919617,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "blockedCookies": [],
+    "cookiePartitionKey": {
+     "hasCrossSiteAncestor": false,
+     "topLevelSite": "http://acme.test"
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+     "Keep-Alive": "timeout=5",
+     "Location": "http://app.acme.test:4103/portal-broken?round=2&code=1ef41f47719ce18c553e9f5c",
+     "Transfer-Encoding": "chunked"
+    },
+    "headersText": "HTTP/1.1 302 Found\r\nLocation: http://app.acme.test:4103/portal-broken?round=2&code=1ef41f47719ce18c553e9f5c\r\nDate: Fri, 11 Dec 2026 12:41:59 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 302
+   }
+  },
+  {
+   "t": 1796992919617,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "associatedCookies": [
+     {
+      "blockedReasons": [
+       "NotOnPath",
+       "DomainMismatch"
+      ],
+      "cookie": {
+       "domain": "auth.acme.test",
+       "expires": 1796993519.615824,
+       "httpOnly": true,
+       "name": "mfa_step",
+       "path": "/mfa",
+       "priority": "Medium",
+       "sameSite": "Lax",
+       "secure": false,
+       "session": false,
+       "size": 12,
+       "sourcePort": 4103,
+       "sourceScheme": "NonSecure",
+       "value": "done"
+      },
+      "exemptionReason": "None"
+     },
+     {
+      "blockedReasons": [
+       "DomainMismatch"
+      ],
+      "cookie": {
+       "domain": "auth.acme.test",
+       "expires": 1796996519.615762,
+       "httpOnly": true,
+       "name": "auth_session",
+       "path": "/",
+       "priority": "Medium",
+       "sameSite": "Lax",
+       "secure": false,
+       "session": false,
+       "size": 44,
+       "sourcePort": 4103,
+       "sourceScheme": "NonSecure",
+       "value": "f19fdf09a62ed2f1fa88b2bdcba3ec8d"
+      },
+      "exemptionReason": "None"
+     }
+    ],
+    "clientSecurityState": {
+     "initiatorIPAddressSpace": "Loopback",
+     "initiatorIsSecureContext": false,
+     "localNetworkAccessRequestPolicy": "Allow"
+    },
+    "connectTiming": {
+     "requestTime": 705060.62492
+    },
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US",
+     "Cache-Control": "max-age=0",
+     "Connection": "keep-alive",
+     "Host": "app.acme.test:4103",
+     "Referer": "http://auth.acme.test:4103/",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+    },
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "siteHasCookieInOtherPartition": false
+   }
+  },
+  {
+   "t": 1796992919617,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "blockedCookies": [],
+    "cookiePartitionKey": {
+     "hasCrossSiteAncestor": false,
+     "topLevelSite": "http://acme.test"
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+     "Keep-Alive": "timeout=5",
+     "Location": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D3",
+     "Transfer-Encoding": "chunked"
+    },
+    "headersText": "HTTP/1.1 302 Found\r\nLocation: http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D3\r\nDate: Fri, 11 Dec 2026 12:41:59 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 302
+   }
+  },
+  {
+   "t": 1796992919617,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "documentURL": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D3",
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "hasUserGesture": false,
+    "initiator": {
+     "type": "other"
+    },
+    "loaderId": "A2743502E1E4AC816747F621DB06B25C",
+    "redirectHasExtraInfo": true,
+    "redirectResponse": {
+     "alternateProtocolUsage": "unspecifiedReason",
+     "charset": "",
+     "connectionId": 24,
+     "connectionReused": true,
+     "encodedDataLength": 245,
+     "fromDiskCache": false,
+     "fromPrefetchCache": false,
+     "fromServiceWorker": false,
+     "headers": {
+      "Connection": "keep-alive",
+      "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+      "Keep-Alive": "timeout=5",
+      "Location": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D3",
+      "Transfer-Encoding": "chunked"
+     },
+     "mimeType": "",
+     "protocol": "http/1.1",
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4103,
+     "responseTime": 1796992919617.653,
+     "securityState": "insecure",
+     "status": 302,
+     "statusText": "Found",
+     "timing": {
+      "connectEnd": -1,
+      "connectStart": -1,
+      "dnsEnd": -1,
+      "dnsStart": -1,
+      "proxyEnd": -1,
+      "proxyStart": -1,
+      "pushEnd": 0,
+      "pushStart": 0,
+      "receiveHeadersEnd": 0.299,
+      "receiveHeadersStart": 0.284,
+      "requestTime": 705060.62492,
+      "sendEnd": 0.074,
+      "sendStart": 0.054,
+      "sslEnd": -1,
+      "sslStart": -1,
+      "workerFetchStart": -1,
+      "workerReady": -1,
+      "workerRespondWithSettled": -1,
+      "workerStart": -1
+     },
+     "url": "http://app.acme.test:4103/portal-broken?round=2&code=1ef41f47719ce18c553e9f5c"
+    },
+    "request": {
+     "headers": {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Origin": "http://auth.acme.test:4103",
+      "Referer": "http://auth.acme.test:4103/",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+     },
+     "initialPriority": "VeryHigh",
+     "isSameSite": true,
+     "method": "GET",
+     "mixedContentType": "none",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "url": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D3"
+    },
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "timestamp": 705060.625409,
+    "type": "Document",
+    "wallTime": 1796992919.617867
+   }
+  },
+  {
+   "t": 1796992919618,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "associatedCookies": [
+     {
+      "blockedReasons": [
+       "NotOnPath"
+      ],
+      "cookie": {
+       "domain": "auth.acme.test",
+       "expires": 1796993519.615824,
+       "httpOnly": true,
+       "name": "mfa_step",
+       "path": "/mfa",
+       "priority": "Medium",
+       "sameSite": "Lax",
+       "secure": false,
+       "session": false,
+       "size": 12,
+       "sourcePort": 4103,
+       "sourceScheme": "NonSecure",
+       "value": "done"
+      },
+      "exemptionReason": "None"
+     },
+     {
+      "blockedReasons": [],
+      "cookie": {
+       "domain": "auth.acme.test",
+       "expires": 1796996519.615762,
+       "httpOnly": true,
+       "name": "auth_session",
+       "path": "/",
+       "priority": "Medium",
+       "sameSite": "Lax",
+       "secure": false,
+       "session": false,
+       "size": 44,
+       "sourcePort": 4103,
+       "sourceScheme": "NonSecure",
+       "value": "f19fdf09a62ed2f1fa88b2bdcba3ec8d"
+      },
+      "exemptionReason": "None"
+     }
+    ],
+    "clientSecurityState": {
+     "initiatorIPAddressSpace": "Loopback",
+     "initiatorIsSecureContext": false,
+     "localNetworkAccessRequestPolicy": "Allow"
+    },
+    "connectTiming": {
+     "requestTime": 705060.625522
+    },
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US",
+     "Cache-Control": "max-age=0",
+     "Connection": "keep-alive",
+     "Cookie": "auth_session=f19fdf09a62ed2f1fa88b2bdcba3ec8d",
+     "Host": "auth.acme.test:4103",
+     "Referer": "http://auth.acme.test:4103/",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+    },
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "siteHasCookieInOtherPartition": false
+   }
+  },
+  {
+   "t": 1796992919618,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "documentURL": "http://app.acme.test:4103/portal-broken?round=3&code=2a74fed9e1de0f2bb5cddd2f",
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "hasUserGesture": false,
+    "initiator": {
+     "type": "other"
+    },
+    "loaderId": "A2743502E1E4AC816747F621DB06B25C",
+    "redirectHasExtraInfo": true,
+    "redirectResponse": {
+     "alternateProtocolUsage": "unspecifiedReason",
+     "charset": "",
+     "connectionId": 29,
+     "connectionReused": true,
+     "encodedDataLength": 223,
+     "fromDiskCache": false,
+     "fromPrefetchCache": false,
+     "fromServiceWorker": false,
+     "headers": {
+      "Connection": "keep-alive",
+      "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+      "Keep-Alive": "timeout=5",
+      "Location": "http://app.acme.test:4103/portal-broken?round=3&code=2a74fed9e1de0f2bb5cddd2f",
+      "Transfer-Encoding": "chunked"
+     },
+     "mimeType": "",
+     "protocol": "http/1.1",
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4103,
+     "responseTime": 1796992919618.234,
+     "securityState": "insecure",
+     "status": 302,
+     "statusText": "Found",
+     "timing": {
+      "connectEnd": -1,
+      "connectStart": -1,
+      "dnsEnd": -1,
+      "dnsStart": -1,
+      "proxyEnd": -1,
+      "proxyStart": -1,
+      "pushEnd": 0,
+      "pushStart": 0,
+      "receiveHeadersEnd": 0.277,
+      "receiveHeadersStart": 0.261,
+      "requestTime": 705060.625522,
+      "sendEnd": 0.091,
+      "sendStart": 0.067,
+      "sslEnd": -1,
+      "sslStart": -1,
+      "workerFetchStart": -1,
+      "workerReady": -1,
+      "workerRespondWithSettled": -1,
+      "workerStart": -1
+     },
+     "url": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D3"
+    },
+    "request": {
+     "headers": {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Origin": "http://auth.acme.test:4103",
+      "Referer": "http://auth.acme.test:4103/",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+     },
+     "initialPriority": "VeryHigh",
+     "isSameSite": true,
+     "method": "GET",
+     "mixedContentType": "none",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "url": "http://app.acme.test:4103/portal-broken?round=3&code=2a74fed9e1de0f2bb5cddd2f"
+    },
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "timestamp": 705060.625931,
+    "type": "Document",
+    "wallTime": 1796992919.618388
+   }
+  },
+  {
+   "t": 1796992919618,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "blockedCookies": [],
+    "cookiePartitionKey": {
+     "hasCrossSiteAncestor": false,
+     "topLevelSite": "http://acme.test"
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+     "Keep-Alive": "timeout=5",
+     "Location": "http://app.acme.test:4103/portal-broken?round=3&code=2a74fed9e1de0f2bb5cddd2f",
+     "Transfer-Encoding": "chunked"
+    },
+    "headersText": "HTTP/1.1 302 Found\r\nLocation: http://app.acme.test:4103/portal-broken?round=3&code=2a74fed9e1de0f2bb5cddd2f\r\nDate: Fri, 11 Dec 2026 12:41:59 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 302
+   }
+  },
+  {
+   "t": 1796992919618,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "associatedCookies": [
+     {
+      "blockedReasons": [
+       "NotOnPath",
+       "DomainMismatch"
+      ],
+      "cookie": {
+       "domain": "auth.acme.test",
+       "expires": 1796993519.615824,
+       "httpOnly": true,
+       "name": "mfa_step",
+       "path": "/mfa",
+       "priority": "Medium",
+       "sameSite": "Lax",
+       "secure": false,
+       "session": false,
+       "size": 12,
+       "sourcePort": 4103,
+       "sourceScheme": "NonSecure",
+       "value": "done"
+      },
+      "exemptionReason": "None"
+     },
+     {
+      "blockedReasons": [
+       "DomainMismatch"
+      ],
+      "cookie": {
+       "domain": "auth.acme.test",
+       "expires": 1796996519.615762,
+       "httpOnly": true,
+       "name": "auth_session",
+       "path": "/",
+       "priority": "Medium",
+       "sameSite": "Lax",
+       "secure": false,
+       "session": false,
+       "size": 44,
+       "sourcePort": 4103,
+       "sourceScheme": "NonSecure",
+       "value": "f19fdf09a62ed2f1fa88b2bdcba3ec8d"
+      },
+      "exemptionReason": "None"
+     }
+    ],
+    "clientSecurityState": {
+     "initiatorIPAddressSpace": "Loopback",
+     "initiatorIsSecureContext": false,
+     "localNetworkAccessRequestPolicy": "Allow"
+    },
+    "connectTiming": {
+     "requestTime": 705060.62603
+    },
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US",
+     "Cache-Control": "max-age=0",
+     "Connection": "keep-alive",
+     "Host": "app.acme.test:4103",
+     "Referer": "http://auth.acme.test:4103/",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+    },
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "siteHasCookieInOtherPartition": false
+   }
+  },
+  {
+   "t": 1796992919618,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "blockedCookies": [],
+    "cookiePartitionKey": {
+     "hasCrossSiteAncestor": false,
+     "topLevelSite": "http://acme.test"
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+     "Keep-Alive": "timeout=5",
+     "Location": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D4",
+     "Transfer-Encoding": "chunked"
+    },
+    "headersText": "HTTP/1.1 302 Found\r\nLocation: http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D4\r\nDate: Fri, 11 Dec 2026 12:41:59 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 302
+   }
+  },
+  {
+   "t": 1796992919619,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "documentURL": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D4",
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "hasUserGesture": false,
+    "initiator": {
+     "type": "other"
+    },
+    "loaderId": "A2743502E1E4AC816747F621DB06B25C",
+    "redirectHasExtraInfo": true,
+    "redirectResponse": {
+     "alternateProtocolUsage": "unspecifiedReason",
+     "charset": "",
+     "connectionId": 24,
+     "connectionReused": true,
+     "encodedDataLength": 245,
+     "fromDiskCache": false,
+     "fromPrefetchCache": false,
+     "fromServiceWorker": false,
+     "headers": {
+      "Connection": "keep-alive",
+      "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+      "Keep-Alive": "timeout=5",
+      "Location": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D4",
+      "Transfer-Encoding": "chunked"
+     },
+     "mimeType": "",
+     "protocol": "http/1.1",
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4103,
+     "responseTime": 1796992919618.764,
+     "securityState": "insecure",
+     "status": 302,
+     "statusText": "Found",
+     "timing": {
+      "connectEnd": -1,
+      "connectStart": -1,
+      "dnsEnd": -1,
+      "dnsStart": -1,
+      "proxyEnd": -1,
+      "proxyStart": -1,
+      "pushEnd": 0,
+      "pushStart": 0,
+      "receiveHeadersEnd": 0.3,
+      "receiveHeadersStart": 0.283,
+      "requestTime": 705060.62603,
+      "sendEnd": 0.061,
+      "sendStart": 0.041,
+      "sslEnd": -1,
+      "sslStart": -1,
+      "workerFetchStart": -1,
+      "workerReady": -1,
+      "workerRespondWithSettled": -1,
+      "workerStart": -1
+     },
+     "url": "http://app.acme.test:4103/portal-broken?round=3&code=2a74fed9e1de0f2bb5cddd2f"
+    },
+    "request": {
+     "headers": {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Origin": "http://auth.acme.test:4103",
+      "Referer": "http://auth.acme.test:4103/",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+     },
+     "initialPriority": "VeryHigh",
+     "isSameSite": true,
+     "method": "GET",
+     "mixedContentType": "none",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "url": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D4"
+    },
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "timestamp": 705060.626506,
+    "type": "Document",
+    "wallTime": 1796992919.618964
+   }
+  },
+  {
+   "t": 1796992919619,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "associatedCookies": [
+     {
+      "blockedReasons": [
+       "NotOnPath"
+      ],
+      "cookie": {
+       "domain": "auth.acme.test",
+       "expires": 1796993519.615824,
+       "httpOnly": true,
+       "name": "mfa_step",
+       "path": "/mfa",
+       "priority": "Medium",
+       "sameSite": "Lax",
+       "secure": false,
+       "session": false,
+       "size": 12,
+       "sourcePort": 4103,
+       "sourceScheme": "NonSecure",
+       "value": "done"
+      },
+      "exemptionReason": "None"
+     },
+     {
+      "blockedReasons": [],
+      "cookie": {
+       "domain": "auth.acme.test",
+       "expires": 1796996519.615762,
+       "httpOnly": true,
+       "name": "auth_session",
+       "path": "/",
+       "priority": "Medium",
+       "sameSite": "Lax",
+       "secure": false,
+       "session": false,
+       "size": 44,
+       "sourcePort": 4103,
+       "sourceScheme": "NonSecure",
+       "value": "f19fdf09a62ed2f1fa88b2bdcba3ec8d"
+      },
+      "exemptionReason": "None"
+     }
+    ],
+    "clientSecurityState": {
+     "initiatorIPAddressSpace": "Loopback",
+     "initiatorIsSecureContext": false,
+     "localNetworkAccessRequestPolicy": "Allow"
+    },
+    "connectTiming": {
+     "requestTime": 705060.626616
+    },
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US",
+     "Cache-Control": "max-age=0",
+     "Connection": "keep-alive",
+     "Cookie": "auth_session=f19fdf09a62ed2f1fa88b2bdcba3ec8d",
+     "Host": "auth.acme.test:4103",
+     "Referer": "http://auth.acme.test:4103/",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+    },
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "siteHasCookieInOtherPartition": false
+   }
+  },
+  {
+   "t": 1796992919619,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "documentURL": "http://app.acme.test:4103/portal-broken?round=4&code=bc836a66bd65dd7605a8a595",
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "hasUserGesture": false,
+    "initiator": {
+     "type": "other"
+    },
+    "loaderId": "A2743502E1E4AC816747F621DB06B25C",
+    "redirectHasExtraInfo": true,
+    "redirectResponse": {
+     "alternateProtocolUsage": "unspecifiedReason",
+     "charset": "",
+     "connectionId": 29,
+     "connectionReused": true,
+     "encodedDataLength": 223,
+     "fromDiskCache": false,
+     "fromPrefetchCache": false,
+     "fromServiceWorker": false,
+     "headers": {
+      "Connection": "keep-alive",
+      "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+      "Keep-Alive": "timeout=5",
+      "Location": "http://app.acme.test:4103/portal-broken?round=4&code=bc836a66bd65dd7605a8a595",
+      "Transfer-Encoding": "chunked"
+     },
+     "mimeType": "",
+     "protocol": "http/1.1",
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4103,
+     "responseTime": 1796992919619.3,
+     "securityState": "insecure",
+     "status": 302,
+     "statusText": "Found",
+     "timing": {
+      "connectEnd": -1,
+      "connectStart": -1,
+      "dnsEnd": -1,
+      "dnsStart": -1,
+      "proxyEnd": -1,
+      "proxyStart": -1,
+      "pushEnd": 0,
+      "pushStart": 0,
+      "receiveHeadersEnd": 0.248,
+      "receiveHeadersStart": 0.234,
+      "requestTime": 705060.626616,
+      "sendEnd": 0.063,
+      "sendStart": 0.048,
+      "sslEnd": -1,
+      "sslStart": -1,
+      "workerFetchStart": -1,
+      "workerReady": -1,
+      "workerRespondWithSettled": -1,
+      "workerStart": -1
+     },
+     "url": "http://auth.acme.test:4103/login?next=http%3A%2F%2Fapp.acme.test%3A4103%2Fportal-broken%3Fround%3D4"
+    },
+    "request": {
+     "headers": {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Origin": "http://auth.acme.test:4103",
+      "Referer": "http://auth.acme.test:4103/",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+     },
+     "initialPriority": "VeryHigh",
+     "isSameSite": true,
+     "method": "GET",
+     "mixedContentType": "none",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "url": "http://app.acme.test:4103/portal-broken?round=4&code=bc836a66bd65dd7605a8a595"
+    },
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "timestamp": 705060.627009,
+    "type": "Document",
+    "wallTime": 1796992919.619465
+   }
+  },
+  {
+   "t": 1796992919619,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "blockedCookies": [],
+    "cookiePartitionKey": {
+     "hasCrossSiteAncestor": false,
+     "topLevelSite": "http://acme.test"
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+     "Keep-Alive": "timeout=5",
+     "Location": "http://app.acme.test:4103/portal-broken?round=4&code=bc836a66bd65dd7605a8a595",
+     "Transfer-Encoding": "chunked"
+    },
+    "headersText": "HTTP/1.1 302 Found\r\nLocation: http://app.acme.test:4103/portal-broken?round=4&code=bc836a66bd65dd7605a8a595\r\nDate: Fri, 11 Dec 2026 12:41:59 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 302
+   }
+  },
+  {
+   "t": 1796992919619,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "associatedCookies": [
+     {
+      "blockedReasons": [
+       "NotOnPath",
+       "DomainMismatch"
+      ],
+      "cookie": {
+       "domain": "auth.acme.test",
+       "expires": 1796993519.615824,
+       "httpOnly": true,
+       "name": "mfa_step",
+       "path": "/mfa",
+       "priority": "Medium",
+       "sameSite": "Lax",
+       "secure": false,
+       "session": false,
+       "size": 12,
+       "sourcePort": 4103,
+       "sourceScheme": "NonSecure",
+       "value": "done"
+      },
+      "exemptionReason": "None"
+     },
+     {
+      "blockedReasons": [
+       "DomainMismatch"
+      ],
+      "cookie": {
+       "domain": "auth.acme.test",
+       "expires": 1796996519.615762,
+       "httpOnly": true,
+       "name": "auth_session",
+       "path": "/",
+       "priority": "Medium",
+       "sameSite": "Lax",
+       "secure": false,
+       "session": false,
+       "size": 44,
+       "sourcePort": 4103,
+       "sourceScheme": "NonSecure",
+       "value": "f19fdf09a62ed2f1fa88b2bdcba3ec8d"
+      },
+      "exemptionReason": "None"
+     }
+    ],
+    "clientSecurityState": {
+     "initiatorIPAddressSpace": "Loopback",
+     "initiatorIsSecureContext": false,
+     "localNetworkAccessRequestPolicy": "Allow"
+    },
+    "connectTiming": {
+     "requestTime": 705060.627093
+    },
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US",
+     "Cache-Control": "max-age=0",
+     "Connection": "keep-alive",
+     "Host": "app.acme.test:4103",
+     "Referer": "http://auth.acme.test:4103/",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.7.0 Safari/537.36"
+    },
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "siteHasCookieInOtherPartition": false
+   }
+  },
+  {
+   "t": 1796992919619,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "blockedCookies": [],
+    "cookiePartitionKey": {
+     "hasCrossSiteAncestor": false,
+     "topLevelSite": "http://acme.test"
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Content-Type": "text/html; charset=utf-8",
+     "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+     "Keep-Alive": "timeout=5",
+     "Transfer-Encoding": "chunked"
+    },
+    "headersText": "HTTP/1.1 401 Unauthorized\r\nContent-Type: text/html; charset=utf-8\r\nDate: Fri, 11 Dec 2026 12:41:59 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 401
+   }
+  },
+  {
+   "t": 1796992919619,
+   "method": "Network.responseReceived",
+   "params": {
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38",
+    "hasExtraInfo": true,
+    "loaderId": "A2743502E1E4AC816747F621DB06B25C",
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "response": {
+     "alternateProtocolUsage": "unspecifiedReason",
+     "charset": "utf-8",
+     "connectionId": 24,
+     "connectionReused": true,
+     "encodedDataLength": 181,
+     "fromDiskCache": false,
+     "fromPrefetchCache": false,
+     "fromServiceWorker": false,
+     "headers": {
+      "Connection": "keep-alive",
+      "Content-Type": "text/html; charset=utf-8",
+      "Date": "Fri, 11 Dec 2026 12:41:59 GMT",
+      "Keep-Alive": "timeout=5",
+      "Transfer-Encoding": "chunked"
+     },
+     "mimeType": "text/html",
+     "protocol": "http/1.1",
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4103,
+     "responseTime": 1796992919619.738,
+     "securityState": "insecure",
+     "status": 401,
+     "statusText": "Unauthorized",
+     "timing": {
+      "connectEnd": -1,
+      "connectStart": -1,
+      "dnsEnd": -1,
+      "dnsStart": -1,
+      "proxyEnd": -1,
+      "proxyStart": -1,
+      "pushEnd": 0,
+      "pushStart": 0,
+      "receiveHeadersEnd": 0.201,
+      "receiveHeadersStart": 0.194,
+      "requestTime": 705060.627093,
+      "sendEnd": 0.05,
+      "sendStart": 0.034,
+      "sslEnd": -1,
+      "sslStart": -1,
+      "workerFetchStart": -1,
+      "workerReady": -1,
+      "workerRespondWithSettled": -1,
+      "workerStart": -1
+     },
+     "url": "http://app.acme.test:4103/portal-broken?round=4&code=bc836a66bd65dd7605a8a595"
+    },
+    "timestamp": 705060.627494,
+    "type": "Document"
+   }
+  },
+  {
+   "t": 1796992919621,
+   "method": "Page.frameNavigated",
+   "params": {
+    "frame": {
+     "adFrameStatus": {
+      "adFrameType": "none"
+     },
+     "crossOriginIsolatedContextType": "NotIsolated",
+     "domainAndRegistry": "acme.test",
+     "gatedAPIFeatures": [],
+     "id": "8A1C9BE8353F70E2B770E64B41130C38",
+     "loaderId": "A2743502E1E4AC816747F621DB06B25C",
+     "mimeType": "text/html",
+     "secureContextType": "InsecureScheme",
+     "securityOrigin": "http://app.acme.test:4103",
+     "securityOriginDetails": {
+      "isLocalhost": false
+     },
+     "url": "http://app.acme.test:4103/portal-broken?round=4&code=bc836a66bd65dd7605a8a595"
+    },
+    "type": "Navigation"
+   }
+  },
+  {
+   "t": 1796992919621,
+   "method": "Network.policyUpdated",
+   "params": {}
+  },
+  {
+   "t": 1796992919622,
+   "method": "Network.dataReceived",
+   "params": {
+    "dataLength": 211,
+    "encodedDataLength": 0,
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "timestamp": 705060.629042
+   }
+  },
+  {
+   "t": 1796992919623,
+   "method": "Network.loadingFinished",
+   "params": {
+    "encodedDataLength": 403,
+    "requestId": "A2743502E1E4AC816747F621DB06B25C",
+    "timestamp": 705060.627379
+   }
+  },
+  {
+   "t": 1796992919623,
+   "method": "Page.domContentEventFired",
+   "params": {
+    "timestamp": 705060.62988
+   }
+  },
+  {
+   "t": 1796992919623,
+   "method": "Page.loadEventFired",
+   "params": {
+    "timestamp": 705060.629993
+   }
+  },
+  {
+   "t": 1796992919623,
+   "method": "Page.frameStoppedLoading",
+   "params": {
+    "frameId": "8A1C9BE8353F70E2B770E64B41130C38"
+   }
+  }
+ ]
+}

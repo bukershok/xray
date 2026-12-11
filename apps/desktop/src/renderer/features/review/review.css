@@ -1,0 +1,142 @@
+.review {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.review-head {
+  flex: none;
+  min-height: var(--titlebar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+.review-head-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.review-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.review-title {
+  font-size: var(--text-lg);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.title-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+.title-btn svg {
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity var(--fast) var(--ease);
+}
+.title-btn:hover svg,
+.title-btn:focus-visible svg {
+  opacity: 1;
+}
+.title-input {
+  width: 360px;
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+.review-meta {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+.review-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex: none;
+}
+
+/* The page scrolls only when the window is too short for the panes; the panes scroll themselves. */
+.review-scroll {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5) var(--space-4);
+}
+.review-tabs {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.review-body {
+  flex: 1 0 420px;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.split {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: var(--space-3);
+}
+.split-left,
+.split-right {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.split-left {
+  flex: 1 1 400px;
+}
+.split-right {
+  flex: 1.1 1 440px;
+}
+.split-wide .split-left {
+  flex: 2 1 560px;
+  border: 0;
+  background: transparent;
+}
+.split-wide .split-right {
+  flex: 1 1 380px;
+}
+
+.review-loading {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-5);
+}
+.skeleton {
+  border-radius: var(--radius-lg);
+  background: linear-gradient(90deg, var(--panel) 0%, var(--panel-2) 50%, var(--panel) 100%);
+  background-size: 200% 100%;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+.skeleton-title {
+  height: 24px;
+  width: 260px;
+}
+.skeleton-banner {
+  height: 96px;
+}
+.skeleton-body {
+  flex: 1;
+}

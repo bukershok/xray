@@ -1,0 +1,163 @@
+import {
+  CODE_FILES,
+  cookie,
+  cookieGroup,
+  cookieMatch,
+  cookiePrefix,
+  header,
+  headerPrefix,
+  host,
+  path,
+} from '../signals';
+import type { Fingerprint } from '../types';
+
+export const FRAMEWORKS: readonly Fingerprint[] = [
+  {
+    id: 'php',
+    name: 'PHP',
+    category: 'framework',
+    what: 'Programming language for web servers',
+    signals: [header('x-powered-by', /^php(?:\/(\d+(?:\.\d+)*))?/i), cookie('PHPSESSID')],
+  },
+  {
+    id: 'aspnet',
+    name: 'ASP.NET',
+    category: 'framework',
+    what: 'Microsoft web framework',
+    signals: [
+      header('x-aspnet-version', /^(\d+(?:\.\d+)*)/),
+      header('x-aspnetmvc-version'),
+      header('x-powered-by', /^asp\.net\b/i),
+      cookie('ASP.NET_SessionId'),
+    ],
+  },
+  {
+    id: 'java-servlet',
+    name: 'Java servlet',
+    category: 'framework',
+    what: 'Java web application',
+    signals: [cookie('JSESSIONID')],
+  },
+  {
+    id: 'express',
+    name: 'Express',
+    category: 'framework',
+    what: 'Node.js web framework',
+    signals: [header('x-powered-by', /^express$/i), cookie('connect.sid', { likely: true })],
+  },
+  {
+    id: 'laravel',
+    name: 'Laravel',
+    category: 'framework',
+    what: 'PHP web framework',
+    signals: [cookie('laravel_session')],
+  },
+  {
+    id: 'rails',
+    name: 'Ruby on Rails',
+    category: 'framework',
+    what: 'Ruby web framework',
+    signals: [cookieMatch(/^_[a-z0-9_]+_session$/i, '_…_session', { likely: true })],
+  },
+  {
+    id: 'django',
+    name: 'Django',
+    category: 'framework',
+    what: 'Python web framework',
+    signals: [cookieGroup(['csrftoken', 'sessionid'], { likely: true })],
+  },
+  {
+    id: 'nextjs',
+    name: 'Next.js',
+    category: 'framework',
+    what: 'React framework for websites',
+    signals: [
+      header('x-powered-by', /^next\.js(?:\s+(\d+(?:\.\d+)*))?/i),
+      header('x-nextjs-cache'),
+      path(/^\/_next\//),
+    ],
+  },
+  {
+    id: 'nuxt',
+    name: 'Nuxt',
+    category: 'framework',
+    what: 'Vue framework for websites',
+    signals: [header('x-powered-by', /^nuxt\b/i), path(/^\/_nuxt\//)],
+  },
+  {
+    id: 'sveltekit',
+    name: 'SvelteKit',
+    category: 'framework',
+    what: 'Svelte framework for websites',
+    signals: [path(/^\/_app\/immutable\//, { likely: true })],
+  },
+  {
+    id: 'astro',
+    name: 'Astro',
+    category: 'framework',
+    what: 'Framework for content websites',
+    signals: [path(/^\/_astro\//, { likely: true })],
+  },
+  {
+    id: 'wordpress',
+    name: 'WordPress',
+    category: 'framework',
+    what: 'Website and blog system',
+    signals: [
+      cookiePrefix('wordpress_'),
+      cookiePrefix('wp-settings-'),
+      path(/^\/wp-(?:content|includes)\//),
+      path(/^\/wp-json\//),
+    ],
+  },
+  {
+    id: 'drupal',
+    name: 'Drupal',
+    category: 'framework',
+    what: 'Website content system',
+    signals: [header('x-generator', /^drupal(?:\s+(\d+))?/i), headerPrefix('x-drupal-')],
+  },
+  {
+    id: 'shopify',
+    name: 'Shopify',
+    category: 'framework',
+    what: 'Online shop platform',
+    signals: [headerPrefix('x-shopify-'), host('cdn.shopify.com')],
+  },
+  {
+    id: 'react',
+    name: 'React',
+    category: 'framework',
+    what: 'Library for building web pages',
+    signals: [
+      path(/\/react(?:-dom)?[@/](\d+\.\d+\.\d+)\//i, { types: CODE_FILES }),
+      path(/\/react(?:-dom)?\.(?:production|development)(?:\.min)?\.js$/i, {
+        types: CODE_FILES,
+        likely: true,
+      }),
+    ],
+  },
+  {
+    id: 'vue',
+    name: 'Vue.js',
+    category: 'framework',
+    what: 'Library for building web pages',
+    signals: [
+      path(/\/vue[@/](\d+\.\d+\.\d+)\//i, { types: CODE_FILES }),
+      path(/\/vue(?:\.global|\.runtime)?(?:\.prod)?(?:\.min)?\.js$/i, {
+        types: CODE_FILES,
+        likely: true,
+      }),
+    ],
+  },
+  {
+    id: 'angularjs',
+    name: 'AngularJS',
+    category: 'framework',
+    what: 'Older Google library for building web pages',
+    signals: [
+      path(/\/angular(?:\.?js)?[@/](1\.\d+\.\d+)\//i, { types: CODE_FILES }),
+      path(/\/angular(?:\.min)?\.js$/i, { types: CODE_FILES, likely: true }),
+    ],
+  },
+];
