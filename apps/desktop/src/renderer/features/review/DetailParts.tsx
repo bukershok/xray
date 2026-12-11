@@ -50,47 +50,54 @@ function valueText(v: unknown): string {
   return JSON.stringify(v);
 }
 
+type JwtItem = Extract<DecodedItem, { kind: 'jwt' }>;
+type SamlResponseItem = Extract<DecodedItem, { kind: 'saml-response' }>;
+
+function DecodedJwt({ item }: { item: JwtItem }) {
+  const exp =
+    typeof item.claims['exp'] === 'number' ? new Date(item.claims['exp'] * 1000) : undefined;
+  return (
+    <Section
+      title={item.label}
+      aside={
+        exp && (
+          <span className={exp.getTime() < Date.now() ? 'chip chip-critical' : 'chip'}>
+            expires {exp.toLocaleString()}
+          </span>
+        )
+      }
+    >
+      <Rows rows={Object.entries(item.claims).map(([k, v]) => [k, valueText(v)])} />
+    </Section>
+  );
+}
+
+function DecodedSamlResponse({ item }: { item: SamlResponseItem }) {
+  const f = item.facts;
+  return (
+    <Section title={item.label}>
+      <Rows
+        rows={[
+          ['Issuer', f.issuer ?? '—'],
+          ['Destination', f.destination ?? '—'],
+          ['Audience', f.audience ?? '—'],
+          ['Subject', f.subject ?? '—'],
+          ['Status', f.statusCode?.split(':').pop() ?? '—'],
+          ['Valid until', f.notOnOrAfter ?? '—'],
+          ['Signature', f.hasSignature ? 'present (not verified)' : 'missing'],
+          ...Object.entries(f.attributes).map(([k, v]): [string, string] => [
+            `Attribute ${k}`,
+            v.join(', '),
+          ]),
+        ]}
+      />
+    </Section>
+  );
+}
+
 export function Decoded({ item }: { item: DecodedItem }) {
-  if (item.kind === 'jwt') {
-    const exp =
-      typeof item.claims['exp'] === 'number' ? new Date(item.claims['exp'] * 1000) : undefined;
-    return (
-      <Section
-        title={item.label}
-        aside={
-          exp && (
-            <span className={exp.getTime() < Date.now() ? 'chip chip-critical' : 'chip'}>
-              expires {exp.toLocaleString()}
-            </span>
-          )
-        }
-      >
-        <Rows rows={Object.entries(item.claims).map(([k, v]) => [k, valueText(v)])} />
-      </Section>
-    );
-  }
-  if (item.kind === 'saml-response') {
-    const f = item.facts;
-    return (
-      <Section title={item.label}>
-        <Rows
-          rows={[
-            ['Issuer', f.issuer ?? '—'],
-            ['Destination', f.destination ?? '—'],
-            ['Audience', f.audience ?? '—'],
-            ['Subject', f.subject ?? '—'],
-            ['Status', f.statusCode?.split(':').pop() ?? '—'],
-            ['Valid until', f.notOnOrAfter ?? '—'],
-            ['Signature', f.hasSignature ? 'present (not verified)' : 'missing'],
-            ...Object.entries(f.attributes).map(([k, v]): [string, string] => [
-              `Attribute ${k}`,
-              v.join(', '),
-            ]),
-          ]}
-        />
-      </Section>
-    );
-  }
+  if (item.kind === 'jwt') return <DecodedJwt item={item} />;
+  if (item.kind === 'saml-response') return <DecodedSamlResponse item={item} />;
   return (
     <Section title={item.label}>
       <Rows

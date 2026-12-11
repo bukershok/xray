@@ -1,5 +1,7 @@
 import { expect, it } from 'vitest';
-import { reportFor } from './fake-session';
+import { fakeRecording, reportFor } from './fake-session';
+import { analyze } from '../findings';
+import { toShareFile } from '../share';
 import { STAGE } from './labels';
 import {
   auth0Pkce,
@@ -118,4 +120,25 @@ it('reports an error answer and a missing state', () => {
   expect(tones(flow, 'bad').some((t) => t.includes('access_denied'))).toBe(true);
   expect(tones(flow, 'warn').some((t) => t.includes('No state'))).toBe(true);
   expect(tones(flow, 'warn').some((t) => t.includes('No PKCE'))).toBe(true);
+});
+
+it('finds a sign-in form whose fields use short names, like acct and pw', () => {
+  const site = 'https://forum.example.com';
+  const recording = fakeRecording([
+    { url: `${site}/login` },
+    {
+      url: `${site}/login`,
+      postData: 'goto=news&acct=planted-user-7&pw=planted-pass-7%24',
+      redirectTo: `${site}/news`,
+      sets: ['user'],
+    },
+    { url: `${site}/news`, hop: true },
+  ]);
+  const flow = reportFor(recording).flows[0];
+  expect(flow?.protocol).toBe('password');
+  expect(fact(flow, 'Password sent')).toBe('1');
+  expect(analyze(recording).story.steps[1]?.title).toMatch(/sent your password/);
+  const shared = toShareFile(recording).text;
+  expect(shared).not.toContain('planted-user-7');
+  expect(shared).not.toContain('planted-pass-7');
 });

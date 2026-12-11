@@ -2,7 +2,7 @@ import type { Exchange, Recording } from '../model';
 import { hostOf, pathOf } from '../sites';
 import { buildStory, stepKey, type Step, type Story } from '../story';
 import { align } from './align';
-import { diffFacts } from './diff';
+import { diffFacts, type Emit } from './diff';
 import { factsOf } from './facts';
 import { pairHosts } from './hosts';
 import type { AlignedRow, Comparison, Difference } from './types';
@@ -23,6 +23,34 @@ function keyFor(step: Pick<Step, 'method' | 'host' | 'path'>, host: string): str
   return stepKey({ method: step.method, host, path: normalizePath(step.path) });
 }
 
+function redirectKey(ex: Exchange | undefined, map: (h: string) => string): string {
+  return ex?.redirectTo
+    ? `${map(hostOf(ex.redirectTo))}${normalizePath(pathOf(ex.redirectTo))}`
+    : '';
+}
+
+/** Both recordings, prepared for row-by-row comparison. */
+interface Sides {
+  sa: Story;
+  sb: Story;
+  aKeys: string[];
+  bKeys: string[];
+  exA: Map<string, Exchange>;
+  exB: Map<string, Exchange>;
+  mapB: (host: string) => string;
+}
+
+interface Repeated {
+  row: number;
+  step: Step;
+}
+
+interface Aligned {
+  rows: AlignedRow[];
+  differences: Difference[];
+  repeated: Repeated[];
+}
+
 export function compareRecordings(
   a: Recording,
   b: Recording,
@@ -32,24 +60,34 @@ export function compareRecordings(
   const sb = stories?.b ?? buildStory(b);
   const { pairs, bToA } = pairHosts(sa, sb);
   const mapB = (host: string) => bToA.get(host) ?? host;
-  const aKeys = sa.steps.map((s) => keyFor(s, s.host));
-  const bKeys = sb.steps.map((s) => keyFor(s, mapB(s.host)));
-  const exA = new Map(a.exchanges.map((e) => [e.id, e]));
-  const exB = new Map(b.exchanges.map((e) => [e.id, e]));
+  const sides: Sides = {
+    sa,
+    sb,
+    aKeys: sa.steps.map((s) => keyFor(s, s.host)),
+    bKeys: sb.steps.map((s) => keyFor(s, mapB(s.host))),
+    exA: new Map(a.exchanges.map((e) => [e.id, e])),
+    exB: new Map(b.exchanges.map((e) => [e.id, e])),
+    mapB,
+  };
+  const { rows, differences, repeated } = alignRows(sides);
+  addLoopDifference(sides, rows, differences, repeated);
 
-  const redirectKey = (ex: Exchange | undefined, map: (h: string) => string) =>
-    ex?.redirectTo ? `${map(hostOf(ex.redirectTo))}${normalizePath(pathOf(ex.redirectTo))}` : '';
+  const first = [...differences].sort((x, y) => x.row - y.row).find((d) => d.weight >= 2);
+  differences.sort((x, y) => y.weight - x.weight || x.row - y.row);
+  return { rows, differences, first, hosts: pairs };
+}
 
+function alignRows(s: Sides): Aligned {
   const rows: AlignedRow[] = [];
   const differences: Difference[] = [];
-  const repeated: { row: number; step: Step }[] = [];
+  const repeated: Repeated[] = [];
 
-  for (const [i, j] of align(aKeys, bKeys)) {
-    const stepA = i === undefined ? undefined : sa.steps[i];
-    const stepB = j === undefined ? undefined : sb.steps[j];
+  for (const [i, j] of align(s.aKeys, s.bKeys)) {
+    const stepA = i === undefined ? undefined : s.sa.steps[i];
+    const stepB = j === undefined ? undefined : s.sb.steps[j];
     const row = rows.length;
     const before = differences.length;
-    const emit = (d: Omit<Difference, 'id' | 'row' | 'aStepId' | 'bStepId'>) =>
+    const emit: Emit = (d) => {
       differences.push({
         ...d,
         id: `${row}:${d.kind}:${d.label}`,
@@ -57,63 +95,78 @@ export function compareRecordings(
         aStepId: stepA?.id,
         bStepId: stepB?.id,
       });
+    };
 
     if (stepA && stepB) {
-      const fa = factsOf(
-        exA.get(stepA.id)!,
-        redirectKey(exA.get(stepA.id), (h) => h),
-      );
-      const fb = factsOf(exB.get(stepB.id)!, redirectKey(exB.get(stepB.id), mapB));
-      diffFacts(fa, fb, emit);
+      diffSteps(s, stepA, stepB, emit);
     } else if (stepA?.repeatOf || stepB?.repeatOf) {
       repeated.push({ row, step: (stepA ?? stepB)! });
-    } else if (stepA) {
-      emit({
-        kind: 'step-extra',
-        weight: 2,
-        label: 'Step only in the first recording',
-        a: stepA.title,
-        b: '—',
-      });
-    } else if (stepB) {
-      emit({
-        kind: 'step-missing',
-        weight: 2,
-        label: 'Step only in the second recording',
-        a: '—',
-        b: stepB.title,
-      });
+    } else {
+      emitOneSided(stepA, stepB, emit);
     }
     rows.push({
       a: stepA,
       b: stepB,
-      key: stepA ? aKeys[i!]! : bKeys[j!]!,
+      key: stepA ? s.aKeys[i!]! : s.bKeys[j!]!,
       differs: differences.length > before,
     });
   }
+  return { rows, differences, repeated };
+}
 
-  if (repeated.length) {
-    const first = repeated[0]!;
-    const inA = !!rows[first.row]?.a;
-    const loop = (inA ? sa : sb).loop;
-    const text = loop
-      ? `steps ${loop.firstIndex} to ${loop.firstIndex + loop.length - 1} run ${loop.times} times`
-      : 'repeats steps';
-    differences.push({
-      id: `${first.row}:loop`,
-      kind: 'loop',
+function diffSteps(s: Sides, stepA: Step, stepB: Step, emit: Emit): void {
+  const fa = factsOf(
+    s.exA.get(stepA.id)!,
+    redirectKey(s.exA.get(stepA.id), (h) => h),
+  );
+  const fb = factsOf(s.exB.get(stepB.id)!, redirectKey(s.exB.get(stepB.id), s.mapB));
+  diffFacts(fa, fb, emit);
+}
+
+function emitOneSided(stepA: Step | undefined, stepB: Step | undefined, emit: Emit): void {
+  if (stepA) {
+    emit({
+      kind: 'step-extra',
       weight: 2,
-      row: first.row,
-      aStepId: inA ? first.step.id : undefined,
-      bStepId: inA ? undefined : first.step.id,
-      label: 'Loop',
-      a: inA ? text : 'no loop',
-      b: inA ? 'no loop' : text,
+      label: 'Step only in the first recording',
+      a: stepA.title,
+      b: '—',
     });
-    for (const r of repeated) if (rows[r.row]) rows[r.row]!.differs = true;
+  } else if (stepB) {
+    emit({
+      kind: 'step-missing',
+      weight: 2,
+      label: 'Step only in the second recording',
+      a: '—',
+      b: stepB.title,
+    });
   }
+}
 
-  const first = [...differences].sort((x, y) => x.row - y.row).find((d) => d.weight >= 2);
-  differences.sort((x, y) => y.weight - x.weight || x.row - y.row);
-  return { rows, differences, first, hosts: pairs };
+/** Repeated steps are reported once, as a single loop difference. */
+function addLoopDifference(
+  s: Sides,
+  rows: AlignedRow[],
+  differences: Difference[],
+  repeated: Repeated[],
+): void {
+  if (!repeated.length) return;
+  const first = repeated[0]!;
+  const inA = !!rows[first.row]?.a;
+  const loop = (inA ? s.sa : s.sb).loop;
+  const text = loop
+    ? `steps ${loop.firstIndex} to ${loop.firstIndex + loop.length - 1} run ${loop.times} times`
+    : 'repeats steps';
+  differences.push({
+    id: `${first.row}:loop`,
+    kind: 'loop',
+    weight: 2,
+    row: first.row,
+    aStepId: inA ? first.step.id : undefined,
+    bStepId: inA ? undefined : first.step.id,
+    label: 'Loop',
+    a: inA ? text : 'no loop',
+    b: inA ? 'no loop' : text,
+  });
+  for (const r of repeated) if (rows[r.row]) rows[r.row]!.differs = true;
 }

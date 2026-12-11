@@ -17,5 +17,3 @@ export const TOKEN_PARAMS = new Set([
   'assertion',
 ]);
 
-/** Form fields that hold a password. */
-export const PASSWORD_FIELDS = /^(pass(word)?|pwd|passwd|secret)$/i;

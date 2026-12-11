@@ -27,6 +27,14 @@ export default tseslint.config(
     },
   },
   {
+    // Small functions are easier to read and test. Tests may hold long setup and data.
+    files: ['**/*.{ts,tsx}'],
+    ignores: ['**/*.test.{ts,tsx}', '**/*.spec.{ts,tsx}', '**/e2e/**', '**/test/**'],
+    rules: {
+      'max-lines-per-function': ['error', { max: 50, skipBlankLines: true, skipComments: true }],
+    },
+  },
+  {
     // Only the apps may use Electron.
     files: ['apps/**/*.{ts,tsx}'],
     rules: { 'no-restricted-imports': 'off' },

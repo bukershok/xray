@@ -38,14 +38,11 @@ function RecordingItem({
   );
 }
 
-export function Sidebar({ onNew }: { onNew: () => void }) {
-  const { state, open, importFile } = useStore();
-  const [query, setQuery] = useState('');
-  const live = state.live?.active;
-
-  const groups = useMemo(() => {
+/** Recordings that match the search, grouped by day. */
+function useGroups(recordings: RecordingSummary[], query: string) {
+  return useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = state.recordings.filter(
+    const list = recordings.filter(
       (r) =>
         !q ||
         r.name.toLowerCase().includes(q) ||
@@ -58,7 +55,80 @@ export function Sidebar({ onNew }: { onNew: () => void }) {
       out.set(g, [...(out.get(g) ?? []), r]);
     }
     return [...out.entries()];
-  }, [state.recordings, query]);
+  }, [recordings, query]);
+}
+
+function SidebarActions({
+  onNew,
+  query,
+  onQuery,
+}: {
+  onNew: () => void;
+  query: string;
+  onQuery: (q: string) => void;
+}) {
+  const { state } = useStore();
+  const live = state.live?.active;
+  return (
+    <div className="sidebar-actions">
+      {live ? (
+        <button className="btn live-pill" onClick={onNew}>
+          <span className="live-dot" />
+          Recording in progress
+        </button>
+      ) : (
+        <button className="btn btn-primary new-btn" onClick={onNew}>
+          <Icon name="plus" size={15} />
+          New recording
+          <span className="kbd new-kbd">{shortcut('N')}</span>
+        </button>
+      )}
+      <label className="search">
+        <Icon name="search" size={14} />
+        <span className="visually-hidden">Search recordings</span>
+        <input
+          className="search-input"
+          placeholder="Search recordings"
+          value={query}
+          onChange={(e) => onQuery(e.target.value)}
+        />
+      </label>
+    </div>
+  );
+}
+
+function RecordingList({ query }: { query: string }) {
+  const { state, open } = useStore();
+  const groups = useGroups(state.recordings, query);
+  return (
+    <div className="rec-list scroll">
+      {groups.length === 0 && (
+        <p className="rec-empty">
+          {query ? 'No recordings match.' : 'Your recordings will appear here.'}
+        </p>
+      )}
+      {groups.map(([group, items]) => (
+        <section key={group} className="rec-group">
+          <h2 className="eyebrow rec-group-title">{group}</h2>
+          {items.map((r) => (
+            <RecordingItem
+              key={r.id}
+              r={r}
+              active={
+                state.selectedId === r.id && (state.view === 'review' || state.view === 'compare')
+              }
+              onOpen={() => void open(r.id)}
+            />
+          ))}
+        </section>
+      ))}
+    </div>
+  );
+}
+
+export function Sidebar({ onNew }: { onNew: () => void }) {
+  const { importFile } = useStore();
+  const [query, setQuery] = useState('');
 
   return (
     <nav className="sidebar" aria-label="Recordings">
@@ -68,55 +138,8 @@ export function Sidebar({ onNew }: { onNew: () => void }) {
           <span>Xray</span>
         </div>
       </div>
-
-      <div className="sidebar-actions">
-        {live ? (
-          <button className="btn live-pill" onClick={onNew}>
-            <span className="live-dot" />
-            Recording in progress
-          </button>
-        ) : (
-          <button className="btn btn-primary new-btn" onClick={onNew}>
-            <Icon name="plus" size={15} />
-            New recording
-            <span className="kbd new-kbd">{shortcut('N')}</span>
-          </button>
-        )}
-        <label className="search">
-          <Icon name="search" size={14} />
-          <span className="visually-hidden">Search recordings</span>
-          <input
-            className="search-input"
-            placeholder="Search recordings"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </label>
-      </div>
-
-      <div className="rec-list scroll">
-        {groups.length === 0 && (
-          <p className="rec-empty">
-            {query ? 'No recordings match.' : 'Your recordings will appear here.'}
-          </p>
-        )}
-        {groups.map(([group, items]) => (
-          <section key={group} className="rec-group">
-            <h2 className="eyebrow rec-group-title">{group}</h2>
-            {items.map((r) => (
-              <RecordingItem
-                key={r.id}
-                r={r}
-                active={
-                  state.selectedId === r.id && (state.view === 'review' || state.view === 'compare')
-                }
-                onOpen={() => void open(r.id)}
-              />
-            ))}
-          </section>
-        ))}
-      </div>
-
+      <SidebarActions onNew={onNew} query={query} onQuery={setQuery} />
+      <RecordingList query={query} />
       <div className="sidebar-foot">
         <button className="btn btn-ghost btn-sm foot-btn" onClick={() => void importFile()}>
           <Icon name="import" size={14} />

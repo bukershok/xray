@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import { parseFormBody } from '../decode';
-import { PASSWORD_FIELDS } from '../knowledge';
-import { displayPath } from '../masking';
+import { displayPath, isSignInSecret } from '../masking';
 import { hostOf, originOf, pathOf } from '../sites';
 import type { Exchange } from '../model';
 
@@ -38,7 +37,7 @@ export function fragmentParams(url: string | undefined): URLSearchParams {
 }
 
 export function hasPasswordField(params: URLSearchParams | null): boolean {
-  return !!params && [...params.keys()].some((k) => PASSWORD_FIELDS.test(k));
+  return !!params && [...params.keys()].some(isSignInSecret);
 }
 
 /** True for a full web address; redirect and ACS values can be anything. */

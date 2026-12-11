@@ -1,0 +1,36 @@
+# Runs every merge check on Mac, Windows and Linux (CLAUDE.md, Process).
+# Before the first push, pin each action to a full commit id instead of a tag.
+name: checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=moderate
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npx prettier --check .
+      - run: npm test
+      - run: npm run build
+      - name: End-to-end tests (Linux needs a virtual screen)
+        if: runner.os == 'Linux'
+        run: xvfb-run --auto-servernum npm run e2e
+      - name: End-to-end tests
+        if: runner.os != 'Linux'
+        run: npm run e2e

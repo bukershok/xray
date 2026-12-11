@@ -1,10 +1,17 @@
 import type { Difference } from './types';
 import type { StepFacts } from './facts';
 
-type Emit = (d: Omit<Difference, 'id' | 'row' | 'aStepId' | 'bStepId'>) => void;
+export type Emit = (d: Omit<Difference, 'id' | 'row' | 'aStepId' | 'bStepId'>) => void;
 
 /** Lists how two aligned steps differ. */
 export function diffFacts(a: StepFacts, b: StepFacts, emit: Emit): void {
+  diffCookiesSet(a, b, emit);
+  diffCookiesRefused(a, b, emit);
+  diffCookiesSent(a, b, emit);
+  diffRequest(a, b, emit);
+}
+
+function diffCookiesSet(a: StepFacts, b: StepFacts, emit: Emit): void {
   const names = new Set([...a.cookiesSet.keys(), ...b.cookiesSet.keys()]);
   for (const name of names) {
     const ca = a.cookiesSet.get(name);
@@ -31,12 +38,18 @@ export function diffFacts(a: StepFacts, b: StepFacts, emit: Emit): void {
         });
     }
   }
+}
+
+function diffCookiesRefused(a: StepFacts, b: StepFacts, emit: Emit): void {
   for (const name of new Set([...a.cookiesRefused.keys(), ...b.cookiesRefused.keys()])) {
     const ra = a.cookiesRefused.get(name) ?? 'stored';
     const rb = b.cookiesRefused.get(name) ?? 'stored';
     if (ra !== rb)
       emit({ kind: 'cookie-refused', weight: 3, label: `Cookie ${name} stored`, a: ra, b: rb });
   }
+}
+
+function diffCookiesSent(a: StepFacts, b: StepFacts, emit: Emit): void {
   for (const name of new Set([
     ...a.cookiesWithheld.keys(),
     ...b.cookiesWithheld.keys(),
@@ -56,6 +69,9 @@ export function diffFacts(a: StepFacts, b: StepFacts, emit: Emit): void {
       });
     }
   }
+}
+
+function diffRequest(a: StepFacts, b: StepFacts, emit: Emit): void {
   if (a.loginDetails !== b.loginDetails) {
     emit({
       kind: 'login-details',

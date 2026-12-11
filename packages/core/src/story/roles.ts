@@ -1,6 +1,6 @@
 import type { Exchange } from '../model';
 import { parseFormBody } from '../decode';
-import { PASSWORD_FIELDS } from '../knowledge';
+import { isSignInSecret } from '../masking';
 import { searchParamsOf, siteOf } from '../sites';
 import type { SiteRole } from './types';
 
@@ -9,7 +9,7 @@ function isLoginRequest(ex: Exchange): boolean {
   if (q.has('SAMLRequest')) return true;
   if (q.has('client_id') && (q.has('response_type') || q.has('redirect_uri'))) return true;
   const form = parseFormBody(ex.postData);
-  return !!form && [...form.keys()].some((k) => PASSWORD_FIELDS.test(k));
+  return !!form && [...form.keys()].some(isSignInSecret);
 }
 
 /** Labels each site: the app (where the visit started), a login provider, or another site. */

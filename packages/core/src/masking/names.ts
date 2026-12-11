@@ -70,6 +70,7 @@ const PERSON_WORDS = new Set([
   'address',
   'card',
   'account',
+  'acct',
   'ssn',
   'dob',
   'birthday',
@@ -101,6 +102,14 @@ export function classifyField(name: string): FieldClass {
   if (matches(name, TOKEN_WORDS, TOKEN_PARTS)) return 'token';
   if (matches(name, PERSON_WORDS, PERSON_PARTS)) return 'person';
   return 'unknown';
+}
+
+// Card checks are secret, but sending one is a payment, not a sign-in.
+const PAYMENT_SECRETS = new Set(['cvv', 'cvc']);
+
+/** True for a field that carries a sign-in secret: a password, passcode or one-time code. */
+export function isSignInSecret(name: string): boolean {
+  return classifyField(name) === 'password' && !wordsOf(name).some((w) => PAYMENT_SECRETS.has(w));
 }
 
 export function isSamlField(name: string): boolean {

@@ -98,8 +98,10 @@ function reducer(state: State, action: Action): State {
 
 let toastId = 0;
 
-function useActions(dispatch: React.Dispatch<Action>, state: State) {
-  const toast = useCallback(
+type ShowToast = (tone: Toast['tone'], text: string) => void;
+
+function useToast(dispatch: React.Dispatch<Action>): ShowToast {
+  return useCallback(
     (tone: Toast['tone'], text: string) => {
       const id = ++toastId;
       dispatch({ type: 'toast', toast: { id, tone, text } });
@@ -107,12 +109,10 @@ function useActions(dispatch: React.Dispatch<Action>, state: State) {
     },
     [dispatch],
   );
+}
 
-  const refresh = useCallback(async () => {
-    dispatch({ type: 'recordings', recordings: await api.listRecordings() });
-  }, [dispatch]);
-
-  const open = useCallback(
+function useOpen(dispatch: React.Dispatch<Action>, toast: ShowToast) {
+  return useCallback(
     async (id: string) => {
       dispatch({ type: 'select', id });
       try {
@@ -124,9 +124,11 @@ function useActions(dispatch: React.Dispatch<Action>, state: State) {
     },
     [dispatch, toast],
   );
+}
 
-  const exportCurrent = useCallback(
-    async (id = state.selectedId) => {
+function useExportCurrent(selectedId: string | undefined, toast: ShowToast) {
+  return useCallback(
+    async (id = selectedId) => {
       if (!id) return;
       try {
         const result = await api.exportRecording(id);
@@ -140,10 +142,16 @@ function useActions(dispatch: React.Dispatch<Action>, state: State) {
         toast('critical', `Could not save the copy. ${errorText(e)}`);
       }
     },
-    [state.selectedId, toast],
+    [selectedId, toast],
   );
+}
 
-  const importFile = useCallback(
+function useImportFile(
+  open: (id: string) => Promise<void>,
+  refresh: () => Promise<void>,
+  toast: ShowToast,
+) {
+  return useCallback(
     async (file?: File) => {
       try {
         const result = file ? await api.importDroppedFile(file) : await api.importRecording();
@@ -160,6 +168,18 @@ function useActions(dispatch: React.Dispatch<Action>, state: State) {
     },
     [open, refresh, toast],
   );
+}
+
+function useActions(dispatch: React.Dispatch<Action>, state: State) {
+  const toast = useToast(dispatch);
+
+  const refresh = useCallback(async () => {
+    dispatch({ type: 'recordings', recordings: await api.listRecordings() });
+  }, [dispatch]);
+
+  const open = useOpen(dispatch, toast);
+  const exportCurrent = useExportCurrent(state.selectedId, toast);
+  const importFile = useImportFile(open, refresh, toast);
 
   const runCompare = useCallback(
     async (a: string, b: string) => {

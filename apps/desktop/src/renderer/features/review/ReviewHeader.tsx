@@ -79,17 +79,15 @@ function StatusChip({ review }: { review: ReviewModel }) {
   );
 }
 
-/** Name, status and facts of the recording, and what you can do with it. */
-export function ReviewHeader({ review }: { review: ReviewModel }) {
+function ReviewActions({ id }: { id: string }) {
   const { state, dispatch, exportCurrent, refresh, toast } = useStore();
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const { summary, recording, analysis } = review;
-  useEffect(() => setConfirmDelete(false), [summary.id]);
+  useEffect(() => setConfirmDelete(false), [id]);
 
   async function remove() {
     if (!confirmDelete) return setConfirmDelete(true);
     try {
-      await api.deleteRecording(summary.id);
+      await api.deleteRecording(id);
       await refresh();
       dispatch({ type: 'review', review: undefined });
       dispatch({ type: 'view', view: 'home' });
@@ -98,6 +96,37 @@ export function ReviewHeader({ review }: { review: ReviewModel }) {
       toast('critical', `Could not delete the recording. ${errorText(e)}`);
     }
   }
+
+  return (
+    <div className="review-actions no-drag">
+      <button
+        className="btn btn-sm"
+        onClick={() => dispatch({ type: 'picker', open: true })}
+        disabled={state.recordings.length < 2}
+      >
+        <Icon name="compare" size={14} />
+        Compare
+      </button>
+      <button className="btn btn-sm" onClick={() => void exportCurrent(id)}>
+        <Icon name="share" size={14} />
+        Share masked copy
+      </button>
+      <button
+        className={confirmDelete ? 'btn btn-sm btn-danger' : 'btn btn-sm btn-ghost btn-icon'}
+        onClick={() => void remove()}
+        onBlur={() => setConfirmDelete(false)}
+        aria-label="Delete recording"
+      >
+        <Icon name="trash" size={14} />
+        {confirmDelete && 'Delete?'}
+      </button>
+    </div>
+  );
+}
+
+/** Name, status and facts of the recording, and what you can do with it. */
+export function ReviewHeader({ review }: { review: ReviewModel }) {
+  const { summary, recording, analysis } = review;
 
   return (
     <header className="review-head drag">
@@ -124,29 +153,7 @@ export function ReviewHeader({ review }: { review: ReviewModel }) {
           {formatDateTime(recording.startedAt)}
         </p>
       </div>
-      <div className="review-actions no-drag">
-        <button
-          className="btn btn-sm"
-          onClick={() => dispatch({ type: 'picker', open: true })}
-          disabled={state.recordings.length < 2}
-        >
-          <Icon name="compare" size={14} />
-          Compare
-        </button>
-        <button className="btn btn-sm" onClick={() => void exportCurrent(summary.id)}>
-          <Icon name="share" size={14} />
-          Share masked copy
-        </button>
-        <button
-          className={confirmDelete ? 'btn btn-sm btn-danger' : 'btn btn-sm btn-ghost btn-icon'}
-          onClick={() => void remove()}
-          onBlur={() => setConfirmDelete(false)}
-          aria-label="Delete recording"
-        >
-          <Icon name="trash" size={14} />
-          {confirmDelete && 'Delete?'}
-        </button>
-      </div>
+      <ReviewActions id={summary.id} />
     </header>
   );
 }

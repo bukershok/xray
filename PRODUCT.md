@@ -53,23 +53,37 @@ An extension is easier to install. That is why "attach to Chrome" mode exists.
 Also in version 1, because the mockup shows them and they reuse the same data:
 flow strip, step detail, a simple flow map, and Restricted mode (section 9).
 
-Also in version 1, because people asked for them while using it: four tabs that
-read the same recording from another angle.
-
-- **Sign-in**: which protocol ran (SAML, OpenID Connect, OAuth 2.0 or a password
-  form), which login provider (Auth0, Okta, Entra ID, Google and others), and
-  each stage of it, linked to its steps.
-- **APIs**: every API the pages called, grouped by server, with the direction
-  (which page called which API), endpoints, answers and how each call signed in.
-- **Security**: for each server, whether the traffic was encrypted, the TLS
-  version, the Diffie-Hellman group used to agree the key, the cipher and the
-  certificate; every cookie (who set it, protection, lifetime, where it was
-  sent); every token, followed from place to place; what was saved in storage.
-- **Tech**: the technologies the site uses, each with its evidence.
-
-: one column per site, time going down, one arrow per
+The flow map is swim lanes: one column per site, time going down, one arrow per
 step. It shows the same steps as the story, so a person sees at a glance which
 site sent the browser where. It needs no new library (decision 004).
+
+Version 1 stays these five items.
+
+## 6a. Version 1.1 (asked for while using version 1)
+
+These read the same recording from other angles. They come after version 1
+and do not change its five items.
+
+1. **Sign-in tab**: which protocol ran (SAML, OpenID Connect, OAuth 2.0 or a
+   password form), which login provider (Auth0, Okta, Entra ID, Google and
+   others), and each stage of it, linked to its steps.
+2. **APIs tab**: every API the pages called, grouped by server, with the
+   direction (which page called which API), endpoints, answers and how each
+   call signed in.
+3. **Security tab**: for each server, whether the traffic was encrypted, the
+   TLS version, the Diffie-Hellman group, the cipher and the certificate chain;
+   the security headers of each page; every cookie (who set it, protection,
+   lifetime, where it was sent); every token, followed from place to place;
+   what was saved in storage.
+4. **Tech tab**: the technologies the site uses, each with its evidence.
+5. **Security findings**: checks built on the Security tab (password sent
+   without encryption, login cookie without Secure, missing HSTS).
+6. **Compare the new tabs**: differences in sign-in, cookies, security headers
+   and APIs between a working and a broken run.
+7. **HAR import**: explain a network recording exported from any browser.
+8. **Report export**: a masked Markdown report for a ticket.
+9. **Copy as cURL**: a request as a masked command, to repeat it by hand.
+10. **Request filter**: find requests by host, address, status or type.
 
 ## 7. Backlog
 
@@ -77,7 +91,6 @@ site sent the browser where. It needs no new library (decision 004).
 
 - Flow map, version 2: hidden-step arrows (tokens and cookies that move with
   no step of their own), zoom, and a picture export.
-- HAR import: explain a network recording exported from any browser.
 - Ask Claude (bring your own key), level 1: read and explain masked data.
 - Environment labels: staging, production, and a compare between them.
 - CORS explainer: pair the check request with the real request.

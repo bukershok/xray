@@ -10,6 +10,48 @@ const HANDSHAKE_INTRO =
 const STORAGE_INTRO =
   "Xray's recording browser keeps cookies and storage in memory only. They are gone when the recording stops; only the encrypted recording on this computer keeps a copy.";
 
+function ConnectionsBlock({ report, links }: { report: SecurityReport; links: Links }) {
+  const old = !report.hosts.some((h) => h.tls) && report.hosts.some((h) => h.encrypted);
+  return (
+    <Block title="Connections and encryption" intro={HANDSHAKE_INTRO}>
+      {old && (
+        <Empty>
+          This recording was made before Xray saved encryption details. Record the site again to see
+          them.
+        </Empty>
+      )}
+      <div className="ins-grid">
+        {report.hosts.map((h) => (
+          <ConnectionCard key={h.host} host={h} links={links} />
+        ))}
+      </div>
+    </Block>
+  );
+}
+
+function StorageBlock({ storage }: { storage: SecurityReport['storage'] }) {
+  return (
+    <Block title="Saved in the browser">
+      {storage.length ? (
+        <ul className="ins-storage">
+          {storage.map((s, i) => (
+            <li key={`${s.origin}|${s.key}|${i}`}>
+              <span className="chip">
+                {s.area === 'local' ? 'Local storage' : 'Session storage'}
+              </span>
+              <span className="mono">{s.key}</span>
+              <span className="ins-sub mono">{s.origin}</span>
+              {s.holdsToken && <span className="chip chip-warning">token</span>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <Empty>The site saved nothing in local or session storage.</Empty>
+      )}
+    </Block>
+  );
+}
+
 export function SecurityView({
   report,
   links,
@@ -19,22 +61,9 @@ export function SecurityView({
   links: Links;
   masked: boolean;
 }) {
-  const old = !report.hosts.some((h) => h.tls) && report.hosts.some((h) => h.encrypted);
   return (
     <InsightPage label="Security">
-      <Block title="Connections and encryption" intro={HANDSHAKE_INTRO}>
-        {old && (
-          <Empty>
-            This recording was made before Xray saved encryption details. Record the site again to
-            see them.
-          </Empty>
-        )}
-        <div className="ins-grid">
-          {report.hosts.map((h) => (
-            <ConnectionCard key={h.host} host={h} links={links} />
-          ))}
-        </div>
-      </Block>
+      <ConnectionsBlock report={report} links={links} />
       <Block title="Cookies" intro={STORAGE_INTRO}>
         {report.cookies.length ? (
           <CookieTable cookies={report.cookies} links={links} />
@@ -56,24 +85,7 @@ export function SecurityView({
           <Empty>No tokens in this session.</Empty>
         )}
       </Block>
-      <Block title="Saved in the browser">
-        {report.storage.length ? (
-          <ul className="ins-storage">
-            {report.storage.map((s, i) => (
-              <li key={`${s.origin}|${s.key}|${i}`}>
-                <span className="chip">
-                  {s.area === 'local' ? 'Local storage' : 'Session storage'}
-                </span>
-                <span className="mono">{s.key}</span>
-                <span className="ins-sub mono">{s.origin}</span>
-                {s.holdsToken && <span className="chip chip-warning">token</span>}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <Empty>The site saved nothing in local or session storage.</Empty>
-        )}
-      </Block>
+      <StorageBlock storage={report.storage} />
     </InsightPage>
   );
 }

@@ -7,6 +7,7 @@ import {
   requestWillBeSent,
   responseExtraInfo,
   responseReceived,
+  type CdpResponse,
   type RequestExtraInfo,
   type ResponseExtraInfo,
 } from './cdp-events';
@@ -47,104 +48,104 @@ function applyResponseExtra(ex: Exchange, extra: ResponseExtraInfo | undefined):
   ex.cookiesSet = cookiesFromResponse(extra);
 }
 
-/**
- * Turns raw CDP network events into one Exchange per request hop.
- * A redirect chain shares one request id, so each hop becomes its own Exchange.
- * Extra-info events carry cookies and arrive in hop order, so they are matched by position.
- */
-export function buildExchanges(events: RawEvent[]): Exchange[] {
-  const exchanges: Exchange[] = [];
-  const hopsById = new Map<string, Exchange[]>();
-  const reqExtra = new Map<string, RequestExtraInfo[]>();
-  const resExtra = new Map<string, ResponseExtraInfo[]>();
+/** Events gathered so far, grouped by request id. */
+interface Collected {
+  exchanges: Exchange[];
+  hopsById: Map<string, Exchange[]>;
+  reqExtra: Map<string, RequestExtraInfo[]>;
+  resExtra: Map<string, ResponseExtraInfo[]>;
+}
 
-  const push = <T>(map: Map<string, T[]>, id: string, item: T) => {
-    const list = map.get(id);
-    if (list) list.push(item);
-    else map.set(id, [item]);
+function pushTo<T>(map: Map<string, T[]>, id: string, item: T): void {
+  const list = map.get(id);
+  if (list) list.push(item);
+  else map.set(id, [item]);
+}
+
+function setResponse(ex: Exchange, r: CdpResponse): void {
+  ex.response = {
+    status: r.status,
+    statusText: r.statusText,
+    headers: lowerKeys(r.headers),
+    mimeType: r.mimeType,
   };
+  ex.connection = connectionOf(r);
+}
 
-  for (const event of events) {
-    switch (event.method) {
-      case 'Network.requestWillBeSent': {
-        const p = requestWillBeSent.safeParse(event.params);
-        if (!p.success) break;
-        const e = p.data;
-        const hops = hopsById.get(e.requestId) ?? [];
-        const previous = hops.at(-1);
-        if (previous && e.redirectResponse) {
-          previous.response = {
-            status: e.redirectResponse.status,
-            statusText: e.redirectResponse.statusText,
-            headers: lowerKeys(e.redirectResponse.headers),
-            mimeType: e.redirectResponse.mimeType,
-          };
-          previous.connection = connectionOf(e.redirectResponse);
-          previous.redirectTo = e.request.url;
-        }
-        const ex: Exchange = {
-          id: `${e.requestId}:${hops.length}`,
-          requestId: e.requestId,
-          hop: hops.length,
-          url: e.request.url,
-          method: e.request.method,
-          resourceType: e.type,
-          initiatorType: e.initiator.type,
-          initiatorUrl: e.initiator.url,
-          startedAt: Math.round(e.wallTime * 1000),
-          requestHeaders: lowerKeys(e.request.headers),
-          postData: e.request.postData,
-          cookiesSent: [],
-          cookiesSet: [],
-        };
-        hops.push(ex);
-        hopsById.set(e.requestId, hops);
-        exchanges.push(ex);
-        break;
-      }
-      case 'Network.requestWillBeSentExtraInfo': {
-        const p = requestExtraInfo.safeParse(event.params);
-        if (p.success) push(reqExtra, p.data.requestId, p.data);
-        break;
-      }
-      case 'Network.responseReceivedExtraInfo': {
-        const p = responseExtraInfo.safeParse(event.params);
-        if (p.success) push(resExtra, p.data.requestId, p.data);
-        break;
-      }
-      case 'Network.responseReceived': {
-        const p = responseReceived.safeParse(event.params);
-        const last = p.success ? hopsById.get(p.data.requestId)?.at(-1) : undefined;
-        if (p.success && last) {
-          last.response = {
-            status: p.data.response.status,
-            statusText: p.data.response.statusText,
-            headers: lowerKeys(p.data.response.headers),
-            mimeType: p.data.response.mimeType,
-          };
-          last.connection = connectionOf(p.data.response);
-        }
-        break;
-      }
-      case 'Network.loadingFailed': {
-        const p = loadingFailed.safeParse(event.params);
-        const last = p.success ? hopsById.get(p.data.requestId)?.at(-1) : undefined;
-        if (p.success && last) {
-          last.failure = {
-            errorText: p.data.errorText,
-            corsError: p.data.corsErrorStatus?.corsError,
-            blockedReason: p.data.blockedReason,
-            canceled: p.data.canceled,
-          };
-        }
-        break;
-      }
-    }
+function onRequestWillBeSent(c: Collected, params: unknown): void {
+  const p = requestWillBeSent.safeParse(params);
+  if (!p.success) return;
+  const e = p.data;
+  const hops = c.hopsById.get(e.requestId) ?? [];
+  const previous = hops.at(-1);
+  if (previous && e.redirectResponse) {
+    setResponse(previous, e.redirectResponse);
+    previous.redirectTo = e.request.url;
   }
+  const ex: Exchange = {
+    id: `${e.requestId}:${hops.length}`,
+    requestId: e.requestId,
+    hop: hops.length,
+    url: e.request.url,
+    method: e.request.method,
+    resourceType: e.type,
+    initiatorType: e.initiator.type,
+    initiatorUrl: e.initiator.url,
+    startedAt: Math.round(e.wallTime * 1000),
+    requestHeaders: lowerKeys(e.request.headers),
+    postData: e.request.postData,
+    cookiesSent: [],
+    cookiesSet: [],
+  };
+  hops.push(ex);
+  c.hopsById.set(e.requestId, hops);
+  c.exchanges.push(ex);
+}
 
-  for (const [id, hops] of hopsById) {
-    const requests = reqExtra.get(id) ?? [];
-    const responses = [...(resExtra.get(id) ?? [])];
+function onResponseReceived(c: Collected, params: unknown): void {
+  const p = responseReceived.safeParse(params);
+  const last = p.success ? c.hopsById.get(p.data.requestId)?.at(-1) : undefined;
+  if (p.success && last) setResponse(last, p.data.response);
+}
+
+function onLoadingFailed(c: Collected, params: unknown): void {
+  const p = loadingFailed.safeParse(params);
+  const last = p.success ? c.hopsById.get(p.data.requestId)?.at(-1) : undefined;
+  if (p.success && last) {
+    last.failure = {
+      errorText: p.data.errorText,
+      corsError: p.data.corsErrorStatus?.corsError,
+      blockedReason: p.data.blockedReason,
+      canceled: p.data.canceled,
+    };
+  }
+}
+
+function collect(c: Collected, event: RawEvent): void {
+  switch (event.method) {
+    case 'Network.requestWillBeSent':
+      return onRequestWillBeSent(c, event.params);
+    case 'Network.requestWillBeSentExtraInfo': {
+      const p = requestExtraInfo.safeParse(event.params);
+      if (p.success) pushTo(c.reqExtra, p.data.requestId, p.data);
+      return;
+    }
+    case 'Network.responseReceivedExtraInfo': {
+      const p = responseExtraInfo.safeParse(event.params);
+      if (p.success) pushTo(c.resExtra, p.data.requestId, p.data);
+      return;
+    }
+    case 'Network.responseReceived':
+      return onResponseReceived(c, event.params);
+    case 'Network.loadingFailed':
+      return onLoadingFailed(c, event.params);
+  }
+}
+
+function applyExtras(c: Collected): void {
+  for (const [id, hops] of c.hopsById) {
+    const requests = c.reqExtra.get(id) ?? [];
+    const responses = [...(c.resExtra.get(id) ?? [])];
     hops.forEach((hop, i) => {
       applyRequestExtra(hop, requests[i]);
       // Match responses in order, skipping any whose status does not fit this hop.
@@ -154,6 +155,21 @@ export function buildExchanges(events: RawEvent[]): Exchange[] {
       if (hop.response) applyResponseExtra(hop, responses.shift());
     });
   }
+}
 
-  return exchanges.sort((a, b) => a.startedAt - b.startedAt);
+/**
+ * Turns raw CDP network events into one Exchange per request hop.
+ * A redirect chain shares one request id, so each hop becomes its own Exchange.
+ * Extra-info events carry cookies and arrive in hop order, so they are matched by position.
+ */
+export function buildExchanges(events: RawEvent[]): Exchange[] {
+  const c: Collected = {
+    exchanges: [],
+    hopsById: new Map(),
+    reqExtra: new Map(),
+    resExtra: new Map(),
+  };
+  for (const event of events) collect(c, event);
+  applyExtras(c);
+  return c.exchanges.sort((a, b) => a.startedAt - b.startedAt);
 }

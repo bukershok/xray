@@ -31,15 +31,10 @@ const STEPS = [
   },
 ];
 
-export function HomeView() {
-  const { state, dispatch, open } = useStore();
-  const [url, setUrl] = useState('');
-  const [mode, setMode] = useState<RecordingMode>('normal');
+function useStartCapture(url: string, mode: RecordingMode) {
+  const { dispatch } = useStore();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const input = useRef<HTMLInputElement>(null);
-
-  useEffect(() => input.current?.focus(), []);
 
   async function start(e: FormEvent) {
     e.preventDefault();
@@ -59,8 +54,129 @@ export function HomeView() {
     }
   }
 
-  const recent = state.recordings.slice(0, 4);
+  return { error, setError, busy, start };
+}
 
+function ModeRow({
+  mode,
+  onChange,
+}: {
+  mode: RecordingMode;
+  onChange: (m: RecordingMode) => void;
+}) {
+  return (
+    <div className="mode-row">
+      <Segmented
+        label="Browser mode"
+        value={mode}
+        onChange={onChange}
+        options={[
+          { value: 'normal', label: 'Normal' },
+          { value: 'restricted', label: 'Restricted' },
+        ]}
+      />
+      <p className="mode-help">
+        {mode === 'restricted' && <Icon name="shield" size={14} />}
+        {MODE_HELP[mode]}
+      </p>
+    </div>
+  );
+}
+
+function StartForm() {
+  const [url, setUrl] = useState('');
+  const [mode, setMode] = useState<RecordingMode>('normal');
+  const { error, setError, busy, start } = useStartCapture(url, mode);
+  const input = useRef<HTMLInputElement>(null);
+
+  useEffect(() => input.current?.focus(), []);
+
+  return (
+    <form
+      className={mode === 'restricted' ? 'start-card start-card-restricted' : 'start-card'}
+      onSubmit={start}
+      noValidate
+    >
+      <label htmlFor="start-url" className="visually-hidden">
+        Web address
+      </label>
+      <div className="url-row">
+        <span className="url-icon">
+          <Icon name="globe" size={16} />
+        </span>
+        <input
+          id="start-url"
+          ref={input}
+          className="url-input"
+          placeholder="app.example.com/login"
+          value={url}
+          onChange={(e) => {
+            setUrl(e.target.value);
+            setError('');
+          }}
+          spellCheck={false}
+          autoComplete="off"
+        />
+        <button className="btn btn-primary start-btn" type="submit" disabled={busy}>
+          <span className="rec-glyph" />
+          {busy ? 'Starting…' : 'Start recording'}
+        </button>
+      </div>
+      {error && (
+        <p className="start-error" role="alert">
+          {error}
+        </p>
+      )}
+      <ModeRow mode={mode} onChange={setMode} />
+    </form>
+  );
+}
+
+function HowSteps() {
+  return (
+    <ol className="how">
+      {STEPS.map((s) => (
+        <li key={s.n} className="how-step">
+          <span className="how-n mono">{s.n}</span>
+          <span>
+            <span className="how-title">{s.title}</span>
+            <span className="how-text">{s.text}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Recent recordings shown on the start page. */
+const MAX_RECENT = 4;
+
+function RecentList() {
+  const { state, open } = useStore();
+  const recent = state.recordings.slice(0, MAX_RECENT);
+  if (recent.length === 0) return null;
+  return (
+    <section className="recent">
+      <h2 className="eyebrow">Recent</h2>
+      <div className="recent-grid">
+        {recent.map((r) => (
+          <button key={r.id} className="recent-card" onClick={() => void open(r.id)}>
+            <span
+              className={`mark ${r.status === 'problem' ? 'mark-critical' : r.status === 'warning' ? 'mark-warning' : 'mark-good'}`}
+            />
+            <span className="recent-text">
+              <span className="recent-name">{r.name}</span>
+              <span className="recent-headline">{r.headline}</span>
+            </span>
+            <Icon name="arrowRight" size={15} />
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function HomeView() {
   return (
     <div className="home scroll">
       <div className="home-inner fade-in">
@@ -72,90 +188,9 @@ export function HomeView() {
             explains it.
           </p>
         </header>
-
-        <form
-          className={mode === 'restricted' ? 'start-card start-card-restricted' : 'start-card'}
-          onSubmit={start}
-          noValidate
-        >
-          <label htmlFor="start-url" className="visually-hidden">
-            Web address
-          </label>
-          <div className="url-row">
-            <span className="url-icon">
-              <Icon name="globe" size={16} />
-            </span>
-            <input
-              id="start-url"
-              ref={input}
-              className="url-input"
-              placeholder="app.example.com/login"
-              value={url}
-              onChange={(e) => {
-                setUrl(e.target.value);
-                setError('');
-              }}
-              spellCheck={false}
-              autoComplete="off"
-            />
-            <button className="btn btn-primary start-btn" type="submit" disabled={busy}>
-              <span className="rec-glyph" />
-              {busy ? 'Starting…' : 'Start recording'}
-            </button>
-          </div>
-          {error && (
-            <p className="start-error" role="alert">
-              {error}
-            </p>
-          )}
-          <div className="mode-row">
-            <Segmented
-              label="Browser mode"
-              value={mode}
-              onChange={setMode}
-              options={[
-                { value: 'normal', label: 'Normal' },
-                { value: 'restricted', label: 'Restricted' },
-              ]}
-            />
-            <p className="mode-help">
-              {mode === 'restricted' && <Icon name="shield" size={14} />}
-              {MODE_HELP[mode]}
-            </p>
-          </div>
-        </form>
-
-        <ol className="how">
-          {STEPS.map((s) => (
-            <li key={s.n} className="how-step">
-              <span className="how-n mono">{s.n}</span>
-              <span>
-                <span className="how-title">{s.title}</span>
-                <span className="how-text">{s.text}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
-
-        {recent.length > 0 && (
-          <section className="recent">
-            <h2 className="eyebrow">Recent</h2>
-            <div className="recent-grid">
-              {recent.map((r) => (
-                <button key={r.id} className="recent-card" onClick={() => void open(r.id)}>
-                  <span
-                    className={`mark ${r.status === 'problem' ? 'mark-critical' : r.status === 'warning' ? 'mark-warning' : 'mark-good'}`}
-                  />
-                  <span className="recent-text">
-                    <span className="recent-name">{r.name}</span>
-                    <span className="recent-headline">{r.headline}</span>
-                  </span>
-                  <Icon name="arrowRight" size={15} />
-                </button>
-              ))}
-            </div>
-          </section>
-        )}
+        <StartForm />
+        <HowSteps />
+        <RecentList />
       </div>
     </div>
   );

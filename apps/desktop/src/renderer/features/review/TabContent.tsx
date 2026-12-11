@@ -61,42 +61,65 @@ function linkLabel(stepIndex: Map<string, number>) {
   };
 }
 
-export function TabContent({ ctx }: { ctx: TabContext }) {
+function StoryTab({ ctx }: { ctx: TabContext }) {
   const { review, selected, setSelected, severities } = ctx;
-  const { analysis, recording, insights } = review;
-  const story = analysis.story;
+  const story = review.analysis.story;
+  return (
+    <>
+      <FlowStrip
+        story={story}
+        severities={severities}
+        selectedId={selected}
+        onSelect={setSelected}
+      />
+      <Split ctx={ctx}>
+        <StoryList
+          story={story}
+          severities={severities}
+          selectedId={selected}
+          onSelect={setSelected}
+        />
+      </Split>
+    </>
+  );
+}
+
+function MapTab({ ctx }: { ctx: TabContext }) {
+  return (
+    <Split ctx={ctx} wide>
+      <FlowMap
+        story={ctx.review.analysis.story}
+        severities={ctx.severities}
+        selectedId={ctx.selected}
+        onSelect={ctx.setSelected}
+      />
+    </Split>
+  );
+}
+
+function RequestsTab({ ctx }: { ctx: TabContext }) {
+  const { recording, analysis } = ctx.review;
+  return (
+    <Split ctx={ctx}>
+      <RequestsTable
+        exchanges={recording.exchanges}
+        story={analysis.story}
+        selectedId={ctx.selected}
+        startedAt={recording.startedAt}
+        onSelect={ctx.setSelected}
+      />
+    </Split>
+  );
+}
+
+export function TabContent({ ctx }: { ctx: TabContext }) {
+  const { analysis, recording, insights } = ctx.review;
   const links = { onShow: ctx.show, label: linkLabel(ctx.stepIndex) };
   switch (ctx.tab) {
     case 'story':
-      return (
-        <>
-          <FlowStrip
-            story={story}
-            severities={severities}
-            selectedId={selected}
-            onSelect={setSelected}
-          />
-          <Split ctx={ctx}>
-            <StoryList
-              story={story}
-              severities={severities}
-              selectedId={selected}
-              onSelect={setSelected}
-            />
-          </Split>
-        </>
-      );
+      return <StoryTab ctx={ctx} />;
     case 'map':
-      return (
-        <Split ctx={ctx} wide>
-          <FlowMap
-            story={story}
-            severities={severities}
-            selectedId={selected}
-            onSelect={setSelected}
-          />
-        </Split>
-      );
+      return <MapTab ctx={ctx} />;
     case 'signin':
       return <SignInView report={insights.signIn} links={links} />;
     case 'apis':
@@ -108,16 +131,6 @@ export function TabContent({ ctx }: { ctx: TabContext }) {
     case 'findings':
       return <FindingsList analysis={analysis} onShowStep={ctx.show} />;
     case 'requests':
-      return (
-        <Split ctx={ctx}>
-          <RequestsTable
-            exchanges={recording.exchanges}
-            story={story}
-            selectedId={selected}
-            startedAt={recording.startedAt}
-            onSelect={setSelected}
-          />
-        </Split>
-      );
+      return <RequestsTab ctx={ctx} />;
   }
 }
