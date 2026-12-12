@@ -1,6 +1,9 @@
 import type { ApiAuth, ApiHost, ApiReport } from '@xray/core';
 import { plural } from '../../format';
-import { Block, Empty, InsightPage, StepLinks, type Links } from './parts';
+import { Block, byParty, Empty, Fold, InsightPage, StepLinks, type Links } from './parts';
+
+/** The fold names this many other sites before "…". */
+const NAMED_SITES = 3;
 
 const AUTH: Record<ApiAuth, string> = {
   'bearer-jwt': 'Bearer JWT',
@@ -76,7 +79,40 @@ function HostCard({ host: h, links }: { host: ApiHost; links: Links }) {
   );
 }
 
+function siteName(site: string): string {
+  return site.replace(/^[a-z]+:\/\//i, '');
+}
+
+function sitesOf(hosts: ApiHost[]): string[] {
+  return [...new Set(hosts.map((h) => siteName(h.site)))];
+}
+
+function callsOf(hosts: ApiHost[]): number {
+  return hosts.reduce((n, h) => n + h.calls, 0);
+}
+
+/** e.g. "44 calls to this site's own APIs, 60 calls to 18 other sites, 1 failed." */
+function summary(own: ApiHost[], other: ApiHost[]): string {
+  const parts: string[] = [];
+  if (own.length) parts.push(`${plural(callsOf(own), 'call')} to this site's own APIs`);
+  if (other.length) {
+    parts.push(
+      `${plural(callsOf(other), 'call')} to ${plural(sitesOf(other).length, 'other site')}`,
+    );
+  }
+  const failed = [...own, ...other].reduce((n, h) => n + h.failed, 0);
+  if (failed) parts.push(`${failed} failed`);
+  return `${parts.join(', ')}.`;
+}
+
+function otherLabel(other: ApiHost[]): string {
+  const sites = sitesOf(other);
+  const named = sites.slice(0, NAMED_SITES).join(', ');
+  return `${plural(sites.length, 'other site')} (${named}${sites.length > NAMED_SITES ? ', …' : ''})`;
+}
+
 export function ApisView({ report, links }: { report: ApiReport; links: Links }) {
+  const { own, other } = byParty(report.hosts);
   return (
     <InsightPage label="APIs">
       <Block
@@ -85,9 +121,19 @@ export function ApisView({ report, links }: { report: ApiReport; links: Links })
         aside={<span className="ins-sub">{plural(report.totalCalls, 'call')}</span>}
       >
         {report.hosts.length ? (
-          report.hosts.map((h) => <HostCard key={h.host} host={h} links={links} />)
+          <p className="ins-summary">{summary(own, other)}</p>
         ) : (
           <Empty>The pages made no API calls.</Empty>
+        )}
+        {own.map((h) => (
+          <HostCard key={h.host} host={h} links={links} />
+        ))}
+        {other.length > 0 && (
+          <Fold label={otherLabel(other)}>
+            {other.map((h) => (
+              <HostCard key={h.host} host={h} links={links} />
+            ))}
+          </Fold>
         )}
       </Block>
     </InsightPage>

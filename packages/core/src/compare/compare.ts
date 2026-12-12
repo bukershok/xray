@@ -5,6 +5,8 @@ import { align } from './align';
 import { diffFacts, type Emit } from './diff';
 import { factsOf } from './facts';
 import { pairHosts } from './hosts';
+import { compareInsights } from './insight-diff';
+import { byImportance, pickFirst } from './rank';
 import type { AlignedRow, Comparison, Difference } from './types';
 
 /** Replaces id-like path segments, so /orders/8812 and /orders/9910 match. */
@@ -72,9 +74,10 @@ export function compareRecordings(
   const { rows, differences, repeated } = alignRows(sides);
   addLoopDifference(sides, rows, differences, repeated);
 
-  const first = [...differences].sort((x, y) => x.row - y.row).find((d) => d.weight >= 2);
-  differences.sort((x, y) => y.weight - x.weight || x.row - y.row);
-  return { rows, differences, first, hosts: pairs };
+  const insights = compareInsights({ a, b, stories: { a: sa, b: sb }, bToA, rows });
+  const first = pickFirst(differences, insights);
+  differences.sort(byImportance);
+  return { rows, differences, first, hosts: pairs, insights };
 }
 
 function alignRows(s: Sides): Aligned {

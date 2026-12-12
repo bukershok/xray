@@ -1,5 +1,9 @@
 import type { CookieRecord } from '@xray/core';
-import { StepLinks, type Links } from './parts';
+import { plural } from '../../format';
+import { byParty, Empty, Fold, Help, StepLinks, type Links } from './parts';
+
+const MEMORY_HELP =
+  "Xray's recording browser keeps cookies and storage in memory only. They are gone when the recording stops; only the encrypted recording on this computer keeps a copy.";
 
 function Flags({ c }: { c: CookieRecord }) {
   return (
@@ -20,8 +24,8 @@ function Flags({ c }: { c: CookieRecord }) {
   );
 }
 
-/** Every cookie: who set it, how it is protected, how long it lives, and where it went. */
-export function CookieTable({ cookies, links }: { cookies: CookieRecord[]; links: Links }) {
+/** Cookies: who set each one, how it is protected, how long it lives, and where it went. */
+function CookieTable({ cookies, links }: { cookies: CookieRecord[]; links: Links }) {
   return (
     <div className="ins-table-wrap">
       <table className="table ins-table">
@@ -66,5 +70,22 @@ export function CookieTable({ cookies, links }: { cookies: CookieRecord[]; links
         </tbody>
       </table>
     </div>
+  );
+}
+
+/** The site's own cookies first, login cookies on top; cookies of other sites folded away. */
+export function CookiesPart({ cookies, links }: { cookies: CookieRecord[]; links: Links }) {
+  if (!cookies.length) return <Empty>No cookies in this session.</Empty>;
+  const { own, other } = byParty(cookies);
+  return (
+    <>
+      <Help>{MEMORY_HELP}</Help>
+      {own.length > 0 && <CookieTable cookies={own} links={links} />}
+      {other.length > 0 && (
+        <Fold label={`${plural(other.length, 'cookie')} from other sites`}>
+          <CookieTable cookies={other} links={links} />
+        </Fold>
+      )}
+    </>
   );
 }

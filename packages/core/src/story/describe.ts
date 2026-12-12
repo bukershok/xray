@@ -1,12 +1,6 @@
 import type { Exchange } from '../model';
 import { bearerJwt, decodeJwt, jwtExpiry, parseFormBody } from '../decode';
-import {
-  corsReason,
-  netErrorText,
-  sendReason,
-  storeReason,
-  withheldReason,
-} from '../knowledge';
+import { corsReason, netErrorText, sendReason, storeReason, withheldReason } from '../knowledge';
 import { isSignInSecret } from '../masking';
 import { displayPath } from '../masking';
 import { hostOf, originOf, searchParamsOf } from '../sites';

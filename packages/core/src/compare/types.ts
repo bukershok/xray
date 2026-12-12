@@ -12,7 +12,16 @@ export type DiffKind =
   | 'login-details'
   | 'step-missing'
   | 'step-extra'
-  | 'loop';
+  | 'loop'
+  | 'sign-in'
+  | 'sign-in-stage'
+  | 'sign-in-address'
+  | 'encryption'
+  | 'tls'
+  | 'header'
+  | 'api-missing'
+  | 'api-failed'
+  | 'api-auth';
 
 export interface Difference {
   id: string;
@@ -26,6 +35,18 @@ export interface Difference {
   label: string;
   a: string;
   b: string;
+}
+
+/** The parts of the insights that are compared, as headed in the compare screen. */
+export type InsightGroup = 'sign-in' | 'cookies' | 'security' | 'apis';
+
+/** A difference in what the runs show beyond their steps: sign-in, cookies, security, APIs. */
+export interface InsightDifference extends Omit<Difference, 'row'> {
+  group: InsightGroup;
+  /** One plain sentence: why this may matter. */
+  note: string;
+  /** Aligned row of the linked step, when the difference has one. */
+  row?: number;
 }
 
 export interface AlignedRow {
@@ -44,7 +65,12 @@ export interface Comparison {
   rows: AlignedRow[];
   /** Ranked: state differences first, then by position. */
   differences: Difference[];
-  /** The earliest difference that matters (weight 2 or more). */
-  first?: Difference;
+  /**
+   * The earliest step difference that matters (weight 2 or more), unless an insight difference
+   * weighs more: then the most important insight difference.
+   */
+  first?: Difference | InsightDifference;
   hosts: HostPair[];
+  /** Differences in sign-in, cookies, security and APIs. Ranked like the step differences. */
+  insights: InsightDifference[];
 }

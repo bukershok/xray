@@ -1,4 +1,5 @@
 import type { AlignedRow, Difference, Step } from '@xray/core';
+import { weightMark } from './marks';
 
 function Cell({ step, side }: { step?: Step; side: 'a' | 'b' }) {
   if (!step)
@@ -21,9 +22,7 @@ function DiffChips({ diffs }: { diffs: Difference[] }) {
     <div className="cmp-diffs">
       {diffs.map((d) => (
         <span key={d.id} className="cmp-diff-chip">
-          <span
-            className={`mark ${d.weight === 3 ? 'mark-critical' : d.weight === 2 ? 'mark-warning' : 'mark-neutral'}`}
-          />
+          <span className={weightMark(d.weight)} />
           {d.label}: <b className="mono">{d.a}</b> vs <b className="mono">{d.b}</b>
         </span>
       ))}

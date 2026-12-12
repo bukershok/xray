@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { RecordingSummary } from '../../../shared/ipc';
 import { useStore } from '../../state/store';
 import { CompareBanner } from './CompareBanner';
+import { CompareInsights } from './CompareInsights';
 import { CompareTable } from './CompareTable';
 import './compare.css';
 
@@ -82,6 +83,13 @@ export function CompareView() {
           headB={{ label: labelB, host: b.host }}
           activeRow={activeRow}
           onActivate={setActiveRow}
+        />
+        <CompareInsights
+          insights={comparison.insights}
+          rows={comparison.rows}
+          labelA={labelA}
+          labelB={labelB}
+          onPick={pick}
         />
       </div>
     </div>

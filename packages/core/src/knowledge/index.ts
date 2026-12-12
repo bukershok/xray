@@ -9,3 +9,4 @@ export {
 export { corsReason } from './cors-errors';
 export { TOKEN_PARAMS } from './params';
 export { netErrorText } from './net-errors';
+export { isTrackerHost, isPublicKeyParam } from './trackers';

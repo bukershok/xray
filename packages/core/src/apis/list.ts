@@ -1,5 +1,5 @@
 import type { Exchange, Recording } from '../model';
-import { hostOf, siteOf } from '../sites';
+import { hostOf, partyOf, partyRank, siteOf } from '../sites';
 import type { Story } from '../story';
 import { authOf } from './auth';
 import { withGraphqlOperation } from './graphql';
@@ -39,13 +39,13 @@ function addDistinct<T>(list: T[], items: T[]): void {
   for (const item of items) if (!list.includes(item)) list.push(item);
 }
 
-function newHost(url: string, startSite: string): HostEntry {
+function newHost(url: string, startUrl: string): HostEntry {
   const site = webSiteOf(url);
   return {
     report: {
       host: hostOf(url),
       site,
-      party: site === startSite ? 'first' : 'third',
+      party: partyOf(url.replace(SOCKET_SCHEME, 'http$1:'), startUrl),
       calledFrom: [],
       kinds: [],
       calls: 0,
@@ -98,8 +98,7 @@ function finish(entries: HostEntry[]): ApiHost[] {
     ...report,
     endpoints: [...endpoints.values()].sort((a, b) => b.calls - a.calls),
   }));
-  const partyRank = (h: ApiHost) => (h.party === 'first' ? 0 : 1);
-  return hosts.sort((a, b) => partyRank(a) - partyRank(b) || b.calls - a.calls);
+  return hosts.sort((a, b) => partyRank(a.party) - partyRank(b.party) || b.calls - a.calls);
 }
 
 /**
@@ -107,7 +106,6 @@ function finish(entries: HostEntry[]): ApiHost[] {
  * each one. Sorts are stable, so ties keep the order of first call.
  */
 export function listApis(recording: Recording, story: Story): ApiReport {
-  const startSite = webSiteOf(recording.startUrl);
   const pageOf = pageHostFinder(recording, story);
   const entries = new Map<string, HostEntry>();
   const byTime = [...recording.exchanges].sort((a, b) => a.startedAt - b.startedAt);
@@ -118,7 +116,7 @@ export function listApis(recording: Recording, story: Story): ApiReport {
     const host = hostOf(ex.url);
     let entry = entries.get(host);
     if (!entry) {
-      entry = newHost(ex.url, startSite);
+      entry = newHost(ex.url, recording.startUrl);
       entries.set(host, entry);
     }
     addToHost(entry, ex, kind, pageOf(ex));

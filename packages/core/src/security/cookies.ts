@@ -2,17 +2,19 @@ import { cookieDomain, cookieLifetimeSeconds, describeLifetime, setCookieKey } f
 import { looksLikeSessionCookie, storeReason, withheldReason } from '../knowledge';
 import type { Exchange, Recording, SentCookie, SetCookie } from '../model';
 import { hostnameOf, hostOf } from '../sites';
+import { partyOf, partyRank } from '../sites';
 import type { CookieRecord } from './types';
 
 /** What the browser does when a cookie names no SameSite. */
 const DEFAULT_SAME_SITE = 'Lax (browser default)';
 
-function fromSet(c: SetCookie, ex: Exchange): CookieRecord {
+function fromSet(c: SetCookie, ex: Exchange, startUrl: string): CookieRecord {
   const a = c.attributes;
   const reason = c.blockedReasons[0];
+  const domain = cookieDomain(a['domain'], hostnameOf(ex.url));
   return {
     name: c.name,
-    domain: cookieDomain(a['domain'], hostnameOf(ex.url)),
+    domain,
     path: a['path'] || '/',
     setByHost: hostOf(ex.url),
     setExchangeId: ex.id,
@@ -25,14 +27,16 @@ function fromSet(c: SetCookie, ex: Exchange): CookieRecord {
     keptBackCount: 0,
     sentTo: [],
     login: looksLikeSessionCookie(c.name),
+    party: partyOf(domain, startUrl),
   };
 }
 
 /** A cookie the browser sent that no answer in the recording set: a script on the page made it. */
-function fromSent(c: SentCookie, ex: Exchange): CookieRecord {
+function fromSent(c: SentCookie, ex: Exchange, startUrl: string): CookieRecord {
+  const domain = cookieDomain(c.domain, '');
   return {
     name: c.name,
-    domain: cookieDomain(c.domain, ''),
+    domain,
     path: c.path,
     firstSentExchangeId: ex.id,
     httpOnly: c.httpOnly,
@@ -43,6 +47,7 @@ function fromSent(c: SentCookie, ex: Exchange): CookieRecord {
     keptBackCount: 0,
     sentTo: [],
     login: looksLikeSessionCookie(c.name),
+    party: partyOf(domain, startUrl),
   };
 }
 
@@ -57,13 +62,13 @@ function countSent(record: CookieRecord, c: SentCookie, ex: Exchange): void {
   }
 }
 
-/** Every cookie of the session: who set it, how it is protected, and where it was sent. */
+/** Every cookie of the session: who set it, how it is protected, and where it was sent. The site's own come first, login cookies on top. */
 export function cookieInventory(recording: Recording): CookieRecord[] {
   const jar = new Map<string, CookieRecord>();
   for (const ex of recording.exchanges) {
     for (const c of ex.cookiesSent) {
       const key = `${c.name}|${cookieDomain(c.domain, '')}`;
-      const record = jar.get(key) ?? fromSent(c, ex);
+      const record = jar.get(key) ?? fromSent(c, ex, recording.startUrl);
       jar.set(key, record);
       countSent(record, c, ex);
     }
@@ -72,12 +77,14 @@ export function cookieInventory(recording: Recording): CookieRecord[] {
       const seen = jar.get(key);
       // The first Set-Cookie tells where the cookie came from; later ones only update it.
       if (!seen || !seen.setExchangeId) {
-        const record = fromSet(c, ex);
+        const record = fromSet(c, ex, recording.startUrl);
         jar.set(key, seen ? { ...record, ...counts(seen) } : record);
       }
     }
   }
-  return [...jar.values()].sort((a, b) => Number(b.login) - Number(a.login));
+  return [...jar.values()].sort(
+    (a, b) => partyRank(a.party) - partyRank(b.party) || Number(b.login) - Number(a.login),
+  );
 }
 
 function counts(r: CookieRecord): Pick<CookieRecord, 'sentCount' | 'keptBackCount' | 'sentTo'> {

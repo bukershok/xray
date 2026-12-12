@@ -27,6 +27,8 @@ interface State {
   live?: LiveState;
   compare?: CompareModel;
   comparePickerOpen: boolean;
+  /** The recording being recorded again: when the new run stops, the two are compared. */
+  rerunOf?: string;
   toasts: Toast[];
 }
 
@@ -38,6 +40,7 @@ type Action =
   | { type: 'live'; live?: LiveState }
   | { type: 'compare'; compare?: CompareModel }
   | { type: 'picker'; open: boolean }
+  | { type: 'rerun'; of?: string }
   | { type: 'openFailed'; id: string }
   | { type: 'toast'; toast: Toast }
   | { type: 'dismiss'; id: number };
@@ -87,6 +90,8 @@ function reducer(state: State, action: Action): State {
         view: action.compare ? 'compare' : state.view,
         comparePickerOpen: false,
       };
+    case 'rerun':
+      return { ...state, rerunOf: action.of };
     case 'picker':
       return { ...state, comparePickerOpen: action.open };
     case 'toast':
@@ -146,6 +151,13 @@ function useExportCurrent(selectedId: string | undefined, toast: ShowToast) {
   );
 }
 
+function importedText(source: 'share' | 'har', skipped: number): string {
+  if (source === 'share')
+    return 'Shared recording opened. Its secret values were masked by the sender.';
+  const left = skipped ? ` ${skipped} entries were not web requests and were left out.` : '';
+  return `HAR file opened. It has no cookie decisions, storage or encryption details.${left}`;
+}
+
 function useImportFile(
   open: (id: string) => Promise<void>,
   refresh: () => Promise<void>,
@@ -161,7 +173,7 @@ function useImportFile(
         }
         await refresh();
         await open(result.id);
-        toast('good', 'Shared recording opened. Its secret values were masked by the sender.');
+        toast('good', importedText(result.source, result.skipped ?? 0));
       } catch (e) {
         toast('critical', `Could not open the file. ${errorText(e)}`);
       }
@@ -192,7 +204,20 @@ function useActions(dispatch: React.Dispatch<Action>, state: State) {
     [dispatch, toast],
   );
 
-  return { toast, refresh, open, exportCurrent, importFile, runCompare };
+  const recordAgain = useCallback(
+    async (summary: RecordingSummary) => {
+      try {
+        await api.startCapture({ url: summary.startUrl, mode: summary.mode });
+        dispatch({ type: 'rerun', of: summary.id });
+        dispatch({ type: 'view', view: 'record' });
+      } catch (e) {
+        toast('critical', `Could not start the recording. ${errorText(e)}`);
+      }
+    },
+    [dispatch, toast],
+  );
+
+  return { toast, refresh, open, exportCurrent, importFile, runCompare, recordAgain };
 }
 
 type Ctx = { state: State; dispatch: React.Dispatch<Action> } & ReturnType<typeof useActions>;

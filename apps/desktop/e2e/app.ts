@@ -70,7 +70,7 @@ export async function expectViewOverSlot(app: ElectronApplication, win: Page): P
 }
 
 /** Waits until the recorded page stops making requests: the request count holds still. */
-async function waitUntilQuiet(win: Page): Promise<void> {
+export async function waitUntilQuiet(win: Page): Promise<void> {
   const count = win.getByRole('complementary', { name: 'Live story' }).locator('.live-count');
   let last = '';
   await expect

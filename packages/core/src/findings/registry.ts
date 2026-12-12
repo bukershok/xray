@@ -3,7 +3,10 @@ import { cookieWithheld } from './rules/cookie-withheld';
 import { corsBlocked } from './rules/cors-blocked';
 import { errorStatus } from './rules/error-status';
 import { expiredTokenSent } from './rules/expired-token-sent';
+import { loginCookieNotSecure } from './rules/login-cookie-not-secure';
 import { longLivedSession } from './rules/long-lived-session';
+import { missingHsts } from './rules/missing-hsts';
+import { passwordOverHttp } from './rules/password-over-http';
 import { redirectLoop } from './rules/redirect-loop';
 import { samlResponse } from './rules/saml-response';
 import { sessionCookieReadable } from './rules/session-cookie-readable';
@@ -24,4 +27,7 @@ export const RULES: readonly Rule[] = [
   longLivedSession,
   sessionCookieReadable,
   tokenInStorage,
+  passwordOverHttp,
+  loginCookieNotSecure,
+  missingHsts,
 ];

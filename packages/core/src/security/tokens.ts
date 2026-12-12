@@ -3,6 +3,7 @@ import { decodeJwt, looksLikeJwt, parseFormBody } from '../decode';
 import { TOKEN_PARAMS } from '../knowledge';
 import type { Exchange, Recording } from '../model';
 import { hostOf, pathOf, searchParamsOf } from '../sites';
+import { partyOf, partyRank } from '../sites';
 import type { TokenPlace, TokenRecord } from './types';
 
 const TAG_LENGTH = 6;
@@ -16,6 +17,8 @@ interface Sighting {
   place: TokenPlace;
   name: string;
   where: string;
+  /** Host or origin where it was seen, to tell the site's own from others. */
+  host: string;
   exchangeId?: string;
   at: number;
 }
@@ -50,7 +53,7 @@ function bodyParams(body: string | undefined): Array<[string, string]> {
 
 function fromExchange(ex: Exchange): Sighting[] {
   const host = hostOf(ex.url);
-  const base = { exchangeId: ex.id, at: ex.startedAt };
+  const base = { exchangeId: ex.id, at: ex.startedAt, host };
   const where = `${host}${pathOf(ex.url)}`;
   const found: Sighting[] = [
     ...fromParams(searchParamsOf(ex.url), {
@@ -97,6 +100,7 @@ function fromStorage(recording: Recording): Sighting[] {
       place: 'storage' as const,
       name: s.key,
       where: `${s.area === 'local' ? 'Local' : 'Session'} storage of ${s.origin}`,
+      host: s.origin,
       at: s.writtenAt,
     }));
 }
@@ -116,11 +120,12 @@ function newRecord(value: string, tag: string): TokenRecord {
     issuer: claim(claims, 'iss'),
     audience: claim(claims, 'aud'),
     expiresAt: typeof exp === 'number' ? exp * MS_PER_SECOND : undefined,
+    party: 'third',
     seen: [],
   };
 }
 
-/** Every token of the session, followed from place to place by a hash of its value. */
+/** Every token of the session, followed from place to place by a hash of its value. The site's own come first. */
 export function tokenInventory(recording: Recording): TokenRecord[] {
   const sightings = [...recording.exchanges.flatMap(fromExchange), ...fromStorage(recording)];
   const byTag = new Map<string, TokenRecord>();
@@ -128,6 +133,7 @@ export function tokenInventory(recording: Recording): TokenRecord[] {
     const tag = createHash('sha256').update(s.value).digest('hex').slice(0, TAG_LENGTH);
     const record = byTag.get(tag) ?? newRecord(s.value, tag);
     byTag.set(tag, record);
+    if (partyOf(s.host, recording.startUrl) === 'first') record.party = 'first';
     record.seen.push({
       place: s.place,
       name: s.name,
@@ -136,5 +142,5 @@ export function tokenInventory(recording: Recording): TokenRecord[] {
       at: s.at,
     });
   }
-  return [...byTag.values()];
+  return [...byTag.values()].sort((a, b) => partyRank(a.party) - partyRank(b.party));
 }

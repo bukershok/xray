@@ -35,17 +35,52 @@ function RequestRow({
   );
 }
 
-function useFiltered(exchanges: Exchange[], filter: string): Exchange[] {
+const API_TYPES = new Set(['Fetch', 'XHR', 'WebSocket', 'EventSource']);
+const FAILED_FROM = 400;
+
+/** Quick filters: each keeps the requests a person usually looks for first. */
+const KINDS = {
+  all: { label: 'All', keep: () => true },
+  pages: { label: 'Pages', keep: (e: Exchange) => e.resourceType === 'Document' },
+  api: { label: 'API calls', keep: (e: Exchange) => API_TYPES.has(e.resourceType) },
+  failed: {
+    label: 'Failed',
+    keep: (e: Exchange) =>
+      (e.response?.status ?? 0) >= FAILED_FROM || (!!e.failure && !e.failure.canceled),
+  },
+  sent: { label: 'Sent data', keep: (e: Exchange) => !!e.postData },
+} as const;
+type Kind = keyof typeof KINDS;
+
+function useFiltered(exchanges: Exchange[], filter: string, kind: Kind): Exchange[] {
   return useMemo(() => {
     const q = filter.trim().toLowerCase();
-    return exchanges.filter(
-      (e) =>
-        !q ||
-        e.url.toLowerCase().includes(q) ||
-        e.resourceType.toLowerCase().includes(q) ||
-        String(e.response?.status ?? '').includes(q),
-    );
-  }, [exchanges, filter]);
+    const matches = (e: Exchange) =>
+      !q ||
+      e.url.toLowerCase().includes(q) ||
+      e.method.toLowerCase() === q ||
+      e.resourceType.toLowerCase().includes(q) ||
+      String(e.response?.status ?? '').includes(q);
+    return exchanges.filter((e) => KINDS[kind].keep(e) && matches(e));
+  }, [exchanges, filter, kind]);
+}
+
+function KindButtons({ kind, onChange }: { kind: Kind; onChange: (k: Kind) => void }) {
+  return (
+    <div className="req-kinds" role="group" aria-label="Show">
+      {(Object.keys(KINDS) as Kind[]).map((k) => (
+        <button
+          key={k}
+          type="button"
+          className={k === kind ? 'chip req-kind req-kind-on' : 'chip req-kind'}
+          aria-pressed={k === kind}
+          onClick={() => onChange(k)}
+        >
+          {KINDS[k].label}
+        </button>
+      ))}
+    </div>
+  );
 }
 
 export function RequestsTable({
@@ -62,8 +97,9 @@ export function RequestsTable({
   onSelect: (id: string) => void;
 }) {
   const [filter, setFilter] = useState('');
+  const [kind, setKind] = useState<Kind>('all');
   const steps = useMemo(() => new Map(story.steps.map((s) => [s.id, s.index])), [story]);
-  const rows = useFiltered(exchanges, filter);
+  const rows = useFiltered(exchanges, filter, kind);
 
   return (
     <div className="requests">
@@ -74,10 +110,11 @@ export function RequestsTable({
         <input
           id="req-filter"
           className="input"
-          placeholder="Filter by address, type or status"
+          placeholder="Filter by address, method, type or status"
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
         />
+        <KindButtons kind={kind} onChange={setKind} />
         <span className="requests-count mono">
           {rows.length} / {exchanges.length}
         </span>

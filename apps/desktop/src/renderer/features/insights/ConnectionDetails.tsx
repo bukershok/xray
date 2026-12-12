@@ -1,5 +1,4 @@
 import type { HostConnection } from '@xray/core';
-import { Icon } from '../../components/Icon';
 import { plural } from '../../format';
 import { Facts, Notes, StepLinks, type Links } from './parts';
 
@@ -36,37 +35,29 @@ function handshakeText(h: HostConnection): string {
   return `${plural(h.handshakes.length, 'handshake')} on ${plural(h.connections, 'connection')}.${ms}`;
 }
 
-/** One host: whether its traffic was encrypted, how the keys were agreed, and its certificate. */
-export function ConnectionCard({ host: h, links }: { host: HostConnection; links: Links }) {
+function factRows(h: HostConnection): Array<[string, string]> {
+  const rows: Array<[string, string]> = [
+    ['Requests', `${h.requests}${h.httpVersion ? ` over ${h.httpVersion}` : ''}`],
+  ];
+  if (h.ip) rows.push(['Address', `${h.ip}${h.port ? `:${h.port}` : ''}`]);
+  if (!h.tls) return rows;
+  rows.push(
+    [
+      'Key agreement',
+      `${h.tls.keyExchangeGroup ?? h.tls.keyExchange} · ${h.keyExchangeText ?? ''}`,
+    ],
+    ['Encryption', `${h.tls.cipher} · ${h.cipherText ?? ''}`],
+  );
+  if (h.signatureText) rows.push(['Server proof', h.signatureText]);
+  rows.push(['Handshake', handshakeText(h)]);
+  return rows;
+}
+
+/** One host in full: how the keys were agreed, its certificate, and what to look at. */
+export function ConnectionDetails({ host: h, links }: { host: HostConnection; links: Links }) {
   return (
-    <article className={h.encrypted ? 'ins-card' : 'ins-card ins-card-plain'}>
-      <header className="ins-card-head">
-        <Icon name={h.encrypted ? 'lock' : 'alert'} size={16} />
-        <h3 className="ins-card-title mono">{h.host}</h3>
-        <span className={h.encrypted ? 'chip chip-good' : 'chip'}>
-          {h.encrypted ? (h.tls?.protocol ?? 'Encrypted') : 'Not encrypted'}
-        </span>
-        <span className="ins-card-meta">
-          {plural(h.requests, 'request')}
-          {h.ip && ` · ${h.ip}${h.port ? `:${h.port}` : ''}`}
-          {h.httpVersion && ` · ${h.httpVersion}`}
-        </span>
-      </header>
-      {h.tls && (
-        <Facts
-          rows={[
-            [
-              'Key agreement',
-              `${h.tls.keyExchangeGroup ?? h.tls.keyExchange} · ${h.keyExchangeText ?? ''}`,
-            ],
-            ['Encryption', `${h.tls.cipher} · ${h.cipherText ?? ''}`],
-            ...(h.signatureText
-              ? ([['Server proof', h.signatureText]] as Array<[string, string]>)
-              : []),
-            ['Handshake', handshakeText(h)],
-          ]}
-        />
-      )}
+    <div className="ins-expand-body">
+      <Facts rows={factRows(h)} />
       {h.certificate && (
         <details className="ins-details">
           <summary>Certificate</summary>
@@ -81,6 +72,6 @@ export function ConnectionCard({ host: h, links }: { host: HostConnection; links
         links={links}
         max={2}
       />
-    </article>
+    </div>
   );
 }

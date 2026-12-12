@@ -97,6 +97,27 @@ const CASES: Array<{
     severity: 'warning',
     title: /access_token/,
   },
+  {
+    rule: 'password-over-http',
+    fires: 'sso-subdomain-working',
+    silent: 'tls-secure-page',
+    severity: 'warning',
+    title: /password is sent to auth\.acme\.test:4103 without encryption/,
+  },
+  {
+    rule: 'login-cookie-not-secure',
+    fires: 'tls-legacy-page',
+    silent: 'tls-secure-page',
+    severity: 'warning',
+    title: /legacy_session login cookie/,
+  },
+  {
+    rule: 'missing-hsts',
+    fires: 'tls-legacy-page',
+    silent: 'tls-secure-page',
+    severity: 'warning',
+    title: /secure\.acme\.test:4443 does not tell the browser to always use https/,
+  },
 ];
 
 describe('rules', () => {

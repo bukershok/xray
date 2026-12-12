@@ -1,91 +1,83 @@
-import type { SecurityReport } from '@xray/core';
-import { ConnectionCard } from './ConnectionCard';
-import { CookieTable } from './CookieTable';
-import { Block, Empty, InsightPage, type Links } from './parts';
-import { TokenList } from './TokenList';
+import { useState } from 'react';
+import './security.css';
+import type { SecurityPart, SecurityReport } from '@xray/core';
+import { ConnectionsPart } from './ConnectionsPart';
+import { CookiesPart } from './CookieTable';
+import { HeadersPart } from './HeadersPart';
+import { InsightPage, type Links } from './parts';
+import { PART_LABEL, SecurityOverview } from './SecurityOverview';
+import { StoragePart } from './StoragePart';
+import { SubTabs, type SubTab } from './SubTabs';
+import { TokensPart } from './TokenList';
 
-const HANDSHAKE_INTRO =
-  'Each new connection starts with a TLS handshake. The browser and the server use Diffie-Hellman key agreement to make a shared secret key without ever sending it, and the server proves who it is with its certificate. The secret key never leaves the browser, so no tool can show it; Xray shows how it was made.';
+type View = 'overview' | SecurityPart;
 
-const STORAGE_INTRO =
-  "Xray's recording browser keeps cookies and storage in memory only. They are gone when the recording stops; only the encrypted recording on this computer keeps a copy.";
+const COUNT: Record<SecurityPart, (r: SecurityReport) => number> = {
+  connections: (r) => r.hosts.length,
+  headers: (r) => r.headers.length,
+  cookies: (r) => r.cookies.length,
+  tokens: (r) => r.tokens.length,
+  storage: (r) => r.storage.length,
+};
 
-function ConnectionsBlock({ report, links }: { report: SecurityReport; links: Links }) {
-  const old = !report.hosts.some((h) => h.tls) && report.hosts.some((h) => h.encrypted);
-  return (
-    <Block title="Connections and encryption" intro={HANDSHAKE_INTRO}>
-      {old && (
-        <Empty>
-          This recording was made before Xray saved encryption details. Record the site again to see
-          them.
-        </Empty>
-      )}
-      <div className="ins-grid">
-        {report.hosts.map((h) => (
-          <ConnectionCard key={h.host} host={h} links={links} />
-        ))}
-      </div>
-    </Block>
+const PARTS = Object.keys(COUNT) as SecurityPart[];
+
+function subTabs(report: SecurityReport): SubTab<View>[] {
+  const problems = new Set(
+    report.overview.filter((l) => l.tone === 'bad' || l.tone === 'warn').map((l) => l.part),
   );
+  return [
+    { value: 'overview', label: 'Overview' },
+    ...PARTS.map((p) => ({
+      value: p,
+      label: PART_LABEL[p],
+      count: COUNT[p](report),
+      problem: problems.has(p),
+    })),
+  ];
 }
 
-function StorageBlock({ storage }: { storage: SecurityReport['storage'] }) {
-  return (
-    <Block title="Saved in the browser">
-      {storage.length ? (
-        <ul className="ins-storage">
-          {storage.map((s, i) => (
-            <li key={`${s.origin}|${s.key}|${i}`}>
-              <span className="chip">
-                {s.area === 'local' ? 'Local storage' : 'Session storage'}
-              </span>
-              <span className="mono">{s.key}</span>
-              <span className="ins-sub mono">{s.origin}</span>
-              {s.holdsToken && <span className="chip chip-warning">token</span>}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <Empty>The site saved nothing in local or session storage.</Empty>
-      )}
-    </Block>
-  );
+function PartView({ view, ...props }: Props & { view: View; onOpen: (v: View) => void }) {
+  const { report, links, masked } = props;
+  switch (view) {
+    case 'overview':
+      return <SecurityOverview lines={report.overview} links={links} onOpen={props.onOpen} />;
+    case 'connections':
+      return <ConnectionsPart report={report} links={links} />;
+    case 'headers':
+      return <HeadersPart pages={report.headers} links={links} />;
+    case 'cookies':
+      return <CookiesPart cookies={report.cookies} links={links} />;
+    case 'tokens':
+      return <TokensPart tokens={report.tokens} links={links} masked={masked} />;
+    case 'storage':
+      return <StoragePart storage={report.storage} />;
+  }
 }
 
-export function SecurityView({
-  report,
-  links,
-  masked,
-}: {
+interface Props {
   report: SecurityReport;
   links: Links;
   masked: boolean;
-}) {
+}
+
+/** How the session was protected, split into parts. Opens on a short overview. */
+export function SecurityView(props: Props) {
+  const [view, setView] = useState<View>('overview');
   return (
     <InsightPage label="Security">
-      <ConnectionsBlock report={report} links={links} />
-      <Block title="Cookies" intro={STORAGE_INTRO}>
-        {report.cookies.length ? (
-          <CookieTable cookies={report.cookies} links={links} />
-        ) : (
-          <Empty>No cookies in this session.</Empty>
-        )}
-      </Block>
-      <Block
-        title="Tokens"
-        intro={
-          masked
-            ? 'This is a shared copy: token values were masked, so the same token may show as several.'
-            : 'Each token is followed by a short tag made from its value, so you can see where it went without showing it.'
-        }
+      <SubTabs
+        label="Security parts"
+        tabs={subTabs(props.report)}
+        value={view}
+        onChange={setView}
+      />
+      <section
+        className="ins-block"
+        aria-label={view === 'overview' ? 'Overview' : PART_LABEL[view]}
       >
-        {report.tokens.length ? (
-          <TokenList tokens={report.tokens} links={links} />
-        ) : (
-          <Empty>No tokens in this session.</Empty>
-        )}
-      </Block>
-      <StorageBlock storage={report.storage} />
+        <PartView {...props} view={view} onOpen={setView} />
+      </section>
     </InsightPage>
   );
 }

@@ -1,6 +1,9 @@
-import type { Difference } from '@xray/core';
+import type { Difference, InsightDifference } from '@xray/core';
 import { Icon } from '../../components/Icon';
 import { plural } from '../../format';
+import { weightMark } from './marks';
+
+type First = Difference | InsightDifference;
 
 /** Differences listed beside the first one; the table below shows them all. */
 const MAX_DIFFS_SHOWN = 7;
@@ -8,9 +11,7 @@ const MAX_DIFFS_SHOWN = 7;
 function DiffLine({ d, onPick, active }: { d: Difference; onPick: () => void; active: boolean }) {
   return (
     <button className={active ? 'diff diff-on' : 'diff'} onClick={onPick}>
-      <span
-        className={`mark ${d.weight === 3 ? 'mark-critical' : d.weight === 2 ? 'mark-warning' : 'mark-neutral'}`}
-      />
+      <span className={weightMark(d.weight)} />
       <span className="diff-text">
         <span className="diff-label">{d.label}</span>
         <span className="diff-values mono">
@@ -28,7 +29,7 @@ interface Labels {
   labelB: string;
 }
 
-function FirstValues({ first, labelA, labelB }: { first: Difference } & Labels) {
+function FirstValues({ first, labelA, labelB }: { first: First } & Labels) {
   return (
     <div className="first-values">
       <div className="first-side first-a">
@@ -44,11 +45,20 @@ function FirstValues({ first, labelA, labelB }: { first: Difference } & Labels) 
   );
 }
 
+function bannerBody(first: First | undefined, failingFirst: boolean): string {
+  const fix = 'Change the failing run to match the working one here first.';
+  if (first && 'group' in first) return failingFirst ? `${first.note} ${fix}` : first.note;
+  if (first && failingFirst) return `${fix} Later differences are often caused by this one.`;
+  return first
+    ? 'This is the earliest place where the two runs differ in a way that matters.'
+    : 'If one run still fails, the cause is likely on the server, not in what the browser sent.';
+}
+
 function BannerMain({
   first,
   failingFirst,
   ...labels
-}: { first?: Difference; failingFirst: boolean } & Labels) {
+}: { first?: First; failingFirst: boolean } & Labels) {
   return (
     <div className="cmp-banner-main">
       <p className="cmp-banner-eyebrow">
@@ -59,13 +69,7 @@ function BannerMain({
         {first ? first.label : 'Both runs follow the same steps with the same settings.'}
       </h2>
       {first && <FirstValues first={first} {...labels} />}
-      <p className="cmp-banner-body">
-        {first && failingFirst
-          ? 'Change the failing run to match the working one here first. Later differences are often caused by this one.'
-          : first
-            ? 'This is the earliest place where the two runs differ in a way that matters.'
-            : 'If one run still fails, the cause is likely on the server, not in what the browser sent.'}
-      </p>
+      <p className="cmp-banner-body">{bannerBody(first, failingFirst)}</p>
     </div>
   );
 }
@@ -102,7 +106,7 @@ export function CompareBanner({
   activeRow,
   onPick,
 }: {
-  first?: Difference;
+  first?: First;
   differences: Difference[];
   failingFirst: boolean;
 } & Labels &

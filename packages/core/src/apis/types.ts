@@ -1,3 +1,4 @@
+import type { Party } from '../sites';
 /** How a call proved who is asking. 'none' when nothing was sent. */
 export type ApiAuth = 'bearer-jwt' | 'bearer' | 'cookie' | 'api-key' | 'basic' | 'none';
 
@@ -27,7 +28,7 @@ export interface ApiHost {
   /** As siteOf gives it. For ws:// and wss:// the matching http:// or https:// site, so a socket on the page's own site is first party. */
   site: string;
   /** 'first' when the API is on the same site as the page that started the recording (recording.startUrl), else 'third'. */
-  party: 'first' | 'third';
+  party: Party;
   /** Hosts of the pages that called this API (from initiatorUrl, else the last Document before the call). Direction: page → API. */
   calledFrom: string[];
   kinds: ApiKind[];

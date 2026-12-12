@@ -16,4 +16,3 @@ export const TOKEN_PARAMS = new Set([
   'client_secret',
   'assertion',
 ]);
-

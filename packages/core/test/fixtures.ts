@@ -14,6 +14,7 @@ export const FIXTURES = [
   'sso-subdomain-working',
   'sso-subdomain-broken',
   'tls-secure-page',
+  'tls-legacy-page',
 ] as const;
 
 export type FixtureName = (typeof FIXTURES)[number];

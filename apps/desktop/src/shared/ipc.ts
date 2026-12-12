@@ -37,6 +37,13 @@ export const boundsInput = z
   })
   .nullable();
 export const importPathInput = z.object({ path: z.string().min(1).max(4096) });
+export const copyRequestInput = z.object({
+  id: z.string().min(1).max(100),
+  exchangeId: z.string().min(1).max(200),
+  format: z.enum(['curl', 'raw']),
+  /** Real values: a local clipboard copy the person confirmed. Never logged, never saved. */
+  real: z.boolean(),
+});
 
 /** Invoke channels: name → [input schema or null]. */
 export const CHANNELS = {
@@ -47,6 +54,8 @@ export const CHANNELS = {
   'recordings:export': idInput,
   'recordings:import': null,
   'recordings:import-path': importPathInput,
+  'recordings:report': idInput,
+  'request:copy': copyRequestInput,
   'compare:run': compareInput,
   'capture:start': startCaptureInput,
   'capture:stop': null,
@@ -112,7 +121,10 @@ export interface LiveState {
 }
 
 export type ExportResult = { saved: false } | { saved: true; path: string; summary: MaskSummary };
-export type ImportResult = { imported: false; error?: string } | { imported: true; id: string };
+export type ImportResult =
+  | { imported: false; error?: string }
+  | { imported: true; id: string; source: 'share' | 'har'; skipped?: number };
+export type ReportResult = { saved: false } | { saved: true; path: string };
 
 /** What the window can call. Implemented by the preload script. */
 export interface XrayApi {
@@ -123,6 +135,8 @@ export interface XrayApi {
   exportRecording(id: string): Promise<ExportResult>;
   importRecording(): Promise<ImportResult>;
   importDroppedFile(file: File): Promise<ImportResult>;
+  saveReport(id: string): Promise<ReportResult>;
+  copyRequest(input: z.infer<typeof copyRequestInput>): Promise<void>;
   compare(a: string, b: string): Promise<CompareModel>;
   startCapture(input: z.infer<typeof startCaptureInput>): Promise<void>;
   stopCapture(): Promise<RecordingSummary>;

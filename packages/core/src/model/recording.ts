@@ -134,6 +134,11 @@ export const recordingSchema = z.object({
   browser: z.string(),
   /** True for a masked copy made for sharing. */
   masked: z.boolean(),
+  /**
+   * Where the data came from. A HAR file has no cookie block reasons, storage or TLS details, so
+   * their absence means "not available", not "fine". Older recordings have none: from the browser.
+   */
+  source: z.enum(['browser', 'har']).optional(),
   exchanges: z.array(exchangeSchema),
   storage: z.array(storageItemSchema),
   downloads: z.array(downloadSchema),

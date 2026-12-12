@@ -18,7 +18,7 @@ function useElapsed(startedAt: number | undefined): string {
 }
 
 function useStopControls(): StopControls {
-  const { dispatch, refresh, open, toast } = useStore();
+  const { state, dispatch, refresh, open, runCompare, toast } = useStore();
   const [stopping, setStopping] = useState(false);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
 
@@ -27,7 +27,10 @@ function useStopControls(): StopControls {
     try {
       const summary = await api.stopCapture();
       await refresh();
-      await open(summary.id);
+      const before = state.rerunOf;
+      dispatch({ type: 'rerun', of: undefined });
+      if (before) await runCompare(before, summary.id);
+      else await open(summary.id);
     } catch (e) {
       toast('critical', `Could not stop the recording. ${errorText(e)}`);
     } finally {
@@ -39,6 +42,7 @@ function useStopControls(): StopControls {
     if (!confirmDiscard) return setConfirmDiscard(true);
     try {
       await api.cancelCapture();
+      dispatch({ type: 'rerun', of: undefined });
       dispatch({ type: 'live', live: undefined });
       dispatch({ type: 'view', view: 'home' });
     } catch (e) {

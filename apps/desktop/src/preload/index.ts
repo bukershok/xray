@@ -20,6 +20,8 @@ const api: XrayApi = {
   importRecording: () => invoke('recordings:import'),
   importDroppedFile: (file) =>
     invoke('recordings:import-path', { path: webUtils.getPathForFile(file) }),
+  saveReport: (id) => invoke('recordings:report', { id }),
+  copyRequest: (input) => invoke('request:copy', input),
   compare: (a, b) => invoke('compare:run', { a, b }),
   startCapture: (input) => invoke('capture:start', input),
   stopCapture: () => invoke('capture:stop'),

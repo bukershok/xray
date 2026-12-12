@@ -79,6 +79,48 @@ function StatusChip({ review }: { review: ReviewModel }) {
   );
 }
 
+function RecordAgainButton({ id }: { id: string }) {
+  const { state, recordAgain } = useStore();
+  const summary = state.recordings.find((r) => r.id === id);
+  return (
+    <button
+      className="btn btn-sm"
+      onClick={() => summary && void recordAgain(summary)}
+      disabled={!summary || summary.imported}
+      title={
+        summary?.imported
+          ? 'A shared copy has its addresses masked, so it cannot be recorded again.'
+          : 'Record the same address again, then compare the new run with this one.'
+      }
+    >
+      <Icon name="reload" size={14} />
+      Record again
+    </button>
+  );
+}
+
+function ReportButton({ id }: { id: string }) {
+  const { toast } = useStore();
+  async function save() {
+    try {
+      const result = await api.saveReport(id);
+      if (result.saved) toast('good', 'Report saved. Secret values are hidden in it.');
+    } catch (e) {
+      toast('critical', `Could not save the report. ${errorText(e)}`);
+    }
+  }
+  return (
+    <button
+      className="btn btn-sm"
+      onClick={() => void save()}
+      title="A Markdown report for a ticket: verdict, steps, findings. Secrets are hidden."
+    >
+      <Icon name="file" size={14} />
+      Report
+    </button>
+  );
+}
+
 function ReviewActions({ id }: { id: string }) {
   const { state, dispatch, exportCurrent, refresh, toast } = useStore();
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -99,6 +141,7 @@ function ReviewActions({ id }: { id: string }) {
 
   return (
     <div className="review-actions no-drag">
+      <RecordAgainButton id={id} />
       <button
         className="btn btn-sm"
         onClick={() => dispatch({ type: 'picker', open: true })}
@@ -111,6 +154,7 @@ function ReviewActions({ id }: { id: string }) {
         <Icon name="share" size={14} />
         Share masked copy
       </button>
+      <ReportButton id={id} />
       <button
         className={confirmDelete ? 'btn btn-sm btn-danger' : 'btn btn-sm btn-ghost btn-icon'}
         onClick={() => void remove()}

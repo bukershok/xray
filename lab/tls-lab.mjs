@@ -51,10 +51,22 @@ function makeCertificate() {
   return pair;
 }
 
+// An older part of the site with two common mistakes: the login cookie has no Secure attribute,
+// and the page has no Strict-Transport-Security header.
+const LEGACY_PAGE = `<!doctype html><title>Legacy lab</title><h2>Legacy lab</h2>`;
+
 function handler(req, res) {
   if (req.url === '/api/me') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     return res.end(JSON.stringify({ user: 'lab-user' }));
+  }
+  if (req.url === '/legacy') {
+    res.writeHead(200, {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Set-Cookie':
+        'legacy_session=lab-legacy-session-0123456789; Path=/; HttpOnly; SameSite=Lax; Max-Age=3600',
+    });
+    return res.end(LEGACY_PAGE);
   }
   res.writeHead(200, {
     'Content-Type': 'text/html; charset=utf-8',

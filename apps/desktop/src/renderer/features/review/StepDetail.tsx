@@ -3,8 +3,10 @@ import type { DecodedItem, Exchange, Finding, Step } from '@xray/core';
 import { Segmented } from '../../components/Segmented';
 import { formatOffset } from '../../format';
 import { CookieTables } from './CookieTables';
+import { CopyRequest } from './CopyRequest';
 import { DetailOverview, type StepLinking } from './DetailOverview';
 import { BodyText, headerRows, Rows, Section } from './DetailParts';
+import { SentFields, sentFields } from './SentFields';
 import { KIND_LABEL, ROLE_LABEL } from './labels';
 import './detail.css';
 
@@ -41,8 +43,15 @@ function DetailHead({ exchange, step, level }: { exchange: Exchange; step?: Step
 }
 
 function RequestTab({ exchange, canReveal }: { exchange: Exchange; canReveal: boolean }) {
+  const fields = sentFields(exchange);
   return (
     <div className="detail-body">
+      <CopyRequest exchangeId={exchange.id} canReveal={canReveal} />
+      {fields && fields.length > 0 && (
+        <Section title="What you sent">
+          <SentFields fields={fields} canReveal={canReveal} />
+        </Section>
+      )}
       <Section title="Headers">
         <Rows rows={headerRows(exchange.requestHeaders, canReveal)} />
       </Section>

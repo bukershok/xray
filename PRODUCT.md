@@ -84,6 +84,33 @@ and do not change its five items.
 8. **Report export**: a masked Markdown report for a ticket.
 9. **Copy as cURL**: a request as a masked command, to repeat it by hand.
 10. **Request filter**: find requests by host, address, status or type.
+11. **Record again**: record the same address again, then compare the new run
+    with the old one, to see if a fix worked.
+12. **What you sent**: the fields of a form or JSON body, each with what it
+    likely holds (username, password, token), secret values hidden until
+    clicked.
+
+## 6b. Version 1.2
+
+1. **Leak finder**: tokens, session cookies and emails that reached another
+   site (in an address, the Referer header, a body, or an analytics call).
+2. **Passive security check**: what a tester looks at first, from one
+   recording, without sending anything: state-changing forms without CSRF
+   protection, likely open redirects, pages that can be framed, weak JWT
+   signing.
+3. **Session clock**: a timeline of when each token and cookie was created and
+   when it expires, to explain "why was I logged out".
+4. **Playback**: play the flow map step by step with captions, and save it as
+   a video. Masked, so it is safe for teaching.
+5. **Explain with Claude**: ask about a recording with your own API key. Only
+   the masked copy is sent. The key lives in the system keychain.
+6. **Send to Caido or Burp**: a request as raw HTTP or a HAR file for a proxy
+   tool.
+7. **Privacy check**: trackers that ran before consent, personal data sent to
+   analytics.
+8. **Passkey explainer**: WebAuthn sign-ins in the Sign-in tab.
+9. **Interface polish**: a command menu (Cmd+K), keyboard shortcuts, and a
+   design pass over every screen.
 
 ## 7. Backlog
 
@@ -91,7 +118,6 @@ and do not change its five items.
 
 - Flow map, version 2: hidden-step arrows (tokens and cookies that move with
   no step of their own), zoom, and a picture export.
-- Ask Claude (bring your own key), level 1: read and explain masked data.
 - Environment labels: staging, production, and a compare between them.
 - CORS explainer: pair the check request with the real request.
 
@@ -121,7 +147,6 @@ and do not change its five items.
   descriptions, tool definitions that change after approval, secrets in
   arguments or results, over-broad permissions. Check existing tools and
   the current MCP specification before building.
-- Export to Burp and Caido.
 
 ### Ideas (not yet judged)
 
@@ -129,11 +154,9 @@ and do not change its five items.
 - Audit evidence report (cookie settings, session lifetime, second factor).
 - Vendor review sheet for a new SaaS product.
 - Permission review for "Sign in with Google or Microsoft" consent screens.
-- Privacy check: trackers before consent, personal data in requests.
 - Third-party script watch.
 - Decoders for WebSocket, GraphQL and gRPC-web traffic.
 - API description built from recorded traffic.
-- Passkey flow explainer.
 - Mobile attach (phone browser, in-app web views).
 - Local virtual machine sandbox for companies that forbid cloud use.
 - Team workspace for shared recordings (needs a server; conflicts with the

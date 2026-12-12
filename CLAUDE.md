@@ -64,6 +64,9 @@ shared abstraction costs more than a little duplication.
   Never a general "read file" or "run command" action.
 - Recorded content is untrusted: render as text, never as HTML, never run it.
 - Every export, log line and AI call passes through the masking module.
+  One exception, chosen by the owner (2026-12-12): "Copy with real values" for a
+  single request (cURL or raw HTTP, for a proxy tool). It needs a confirm each
+  time, goes only to the clipboard, and is never logged or saved to a file.
 - Never log secrets. Keys live only in the system keychain.
 - Few dependencies, locked versions, vulnerability check on every change.
 

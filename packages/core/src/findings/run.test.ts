@@ -20,12 +20,27 @@ describe('analyze', () => {
 
   it('has no problems for a working sign-in across two hosts of one site', () => {
     const a = analyze(loadFixture('sso-subdomain-working'));
-    expect(a.counts.critical + a.counts.warning).toBe(0);
+    expect(a.counts.critical).toBe(0);
+    // The lab signs in over plain http on acme.test, so the only warning is the password.
+    const warnings = a.findings.filter((f) => f.severity === 'warning');
+    expect(warnings.map((f) => f.ruleId)).toEqual(['password-over-http']);
+  });
+
+  it('finds only the missing Secure attribute and HSTS on the legacy https page', () => {
+    const a = analyze(loadFixture('tls-legacy-page'));
+    expect(a.diagnosis).toBeUndefined();
+    const warnings = a.findings.filter((f) => f.severity === 'warning');
+    expect(warnings.map((f) => f.ruleId).sort()).toEqual([
+      'login-cookie-not-secure',
+      'missing-hsts',
+    ]);
   });
 
   it('has no critical findings for the working login', () => {
     const a = analyze(loadFixture('saml-prod-working'));
     expect(a.diagnosis).toBeUndefined();
     expect(a.counts.pass).toBeGreaterThan(0);
+    // Its password goes to 127.0.0.1 over http: loopback, so no password-over-http warning.
+    expect(a.counts.warning).toBe(0);
   });
 });

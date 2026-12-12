@@ -60,3 +60,16 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.req-kinds {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+.req-kind {
+  cursor: pointer;
+}
+.req-kind-on {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+}

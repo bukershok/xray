@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
+import type { Party } from '@xray/core';
 import { Icon } from '../../components/Icon';
 import './insights.css';
+import './folds.css';
 
 /** How a tab links a request back to the story or the full list. */
 export interface Links {
@@ -10,7 +12,8 @@ export interface Links {
 
 export type Tone = 'good' | 'warn' | 'bad' | 'neutral';
 
-const MARK: Record<Tone, string> = {
+/** The severity mark for each tone. */
+export const TONE_MARK: Record<Tone, string> = {
   good: 'mark mark-good',
   warn: 'mark mark-warning',
   bad: 'mark mark-critical',
@@ -45,7 +48,7 @@ export function Notes({ notes }: { notes: Array<{ tone: Tone; text: string }> })
     <ul className="ins-notes">
       {notes.map((n, i) => (
         <li key={`${i}-${n.text}`} className={`ins-note ins-note-${n.tone}`}>
-          <span className={MARK[n.tone]} />
+          <span className={TONE_MARK[n.tone]} />
           {n.text}
         </li>
       ))}
@@ -101,4 +104,32 @@ export function InsightPage({ label, children }: { label: string; children: Reac
       {children}
     </div>
   );
+}
+
+/** A longer explanation, closed until the reader asks for it. */
+export function Help({ children }: { children: ReactNode }) {
+  return (
+    <details className="ins-help">
+      <summary>What is this?</summary>
+      <p className="ins-intro">{children}</p>
+    </details>
+  );
+}
+
+/** Items from other sites, folded away under one line. */
+export function Fold({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <details className="ins-fold">
+      <summary>{label}</summary>
+      <div className="ins-fold-body">{children}</div>
+    </details>
+  );
+}
+
+/** Splits items into the site's own and those of other sites, keeping their order. */
+export function byParty<T extends { party: Party }>(items: T[]): { own: T[]; other: T[] } {
+  return {
+    own: items.filter((i) => i.party === 'first'),
+    other: items.filter((i) => i.party === 'third'),
+  };
 }

@@ -1,5 +1,5 @@
 import type { Exchange, Recording, TlsDetails } from '../model';
-import { hostnameOf, hostOf } from '../sites';
+import { hostOf, isLoopback } from '../sites';
 import {
   cipherWords,
   isOldProtocol,
@@ -7,12 +7,12 @@ import {
   keyExchangeWords,
   signatureWords,
 } from './tls-words';
+import { partyOf, partyRank } from '../sites';
 import type { HostConnection, SecurityNote } from './types';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** A certificate this close to its end date is worth a look. */
 const CERT_WARN_DAYS = 14;
-const LOCAL_HOST = /^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$|\.localhost$/;
 
 function isEncrypted(url: string): boolean {
   return /^(https|wss):/i.test(url);
@@ -66,27 +66,40 @@ function describeTls(entry: HostConnection, tls: TlsDetails, at: number): void {
   entry.notes.push(...tlsNotes(tls, daysLeft, selfSigned));
 }
 
-function newEntry(ex: Exchange): HostConnection {
+function newEntry(ex: Exchange, startUrl: string): HostConnection {
   const host = hostOf(ex.url);
   const encrypted = isEncrypted(ex.url);
-  const local = LOCAL_HOST.test(hostnameOf(ex.url));
   const notes: SecurityNote[] = [];
-  if (!encrypted && !local) {
+  if (!encrypted && !isLoopback(ex.url)) {
     notes.push({
       tone: 'bad',
       text: 'Plain HTTP: not encrypted. Anyone on the network could read or change this traffic.',
     });
   }
-  return { host, encrypted, handshakes: [], connections: 0, requests: 0, exchangeIds: [], notes };
+  return {
+    host,
+    party: partyOf(host, startUrl),
+    encrypted,
+    handshakes: [],
+    connections: 0,
+    requests: 0,
+    exchangeIds: [],
+    notes,
+  };
 }
 
-/** Groups every request by host and tells how each connection was protected. */
+/** Plain HTTP to another computer: anyone on the network could read it. */
+export function sentInTheClear(h: HostConnection): boolean {
+  return !h.encrypted && !isLoopback(`http://${h.host}`);
+}
+
+/** Groups every request by host and tells how each connection was protected. The site's own hosts come first. */
 export function listConnections(recording: Recording): HostConnection[] {
   const byHost = new Map<string, HostConnection>();
   const connectionIds = new Map<string, Set<string>>();
   for (const ex of recording.exchanges) {
     if (!/^(https?|wss?):/i.test(ex.url)) continue;
-    const entry = byHost.get(hostOf(ex.url)) ?? newEntry(ex);
+    const entry = byHost.get(hostOf(ex.url)) ?? newEntry(ex, recording.startUrl);
     byHost.set(entry.host, entry);
     entry.requests++;
     entry.exchangeIds.push(ex.id);
@@ -102,5 +115,5 @@ export function listConnections(recording: Recording): HostConnection[] {
     if (c.tls && !entry.tls) describeTls(entry, c.tls, ex.startedAt);
   }
   for (const entry of byHost.values()) entry.connections = connectionIds.get(entry.host)?.size ?? 0;
-  return [...byHost.values()];
+  return [...byHost.values()].sort((a, b) => partyRank(a.party) - partyRank(b.party));
 }

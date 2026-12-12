@@ -143,12 +143,26 @@ const SESSION_WORD = /^(sess(ion)?(id)?|\w*sessid|\w*sid)$/;
 // Anti-forgery cookies are meant to be read by scripts and are not a login.
 const CSRF_NAME = /csrf|xsrf/i;
 
+/** Session ids are long random strings; a plain value shorter than this is a flag, not a login. */
+const MIN_SESSION_VALUE_LENGTH = 16;
+const FLAG_VALUES = new Set(['yes', 'no', 'true', 'false', 'on', 'off', '0', '1']);
+// Plain letters and digits only: masked copies hide values behind bullets ("••••#ab12"), and a
+// hidden value must still count as a possible session, so it never matches this.
+const PLAIN_VALUE = /^[A-Za-z0-9_-]*$/;
+
+/** True for a value such as "no" or "1": a cookie that only remembers a choice or a state. */
+function isFlagValue(value: string): boolean {
+  if (FLAG_VALUES.has(value.toLowerCase())) return true;
+  return value.length < MIN_SESSION_VALUE_LENGTH && PLAIN_VALUE.test(value);
+}
+
 /**
  * A rough guess at whether a cookie keeps someone signed in. Whole words count, so "sidebar" and
- * "author" do not.
+ * "author" do not. When the value is known, a short flag such as logged_in=no is not a session.
  */
-export function looksLikeSessionCookie(name: string): boolean {
+export function looksLikeSessionCookie(name: string, value?: string): boolean {
   if (CSRF_NAME.test(name)) return false;
+  if (value !== undefined && isFlagValue(value)) return false;
   const words = name
     .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
     .toLowerCase()

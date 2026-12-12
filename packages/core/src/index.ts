@@ -56,3 +56,22 @@ export type {
 } from './security';
 export type { SignInFlow, SignInProtocol, SignInReport, SignInStage } from './signin';
 export type { TechCategory, TechHit, TechReport } from './tech';
+export type {
+  HeaderCheck,
+  HeaderState,
+  OverviewLine,
+  PageHeaders,
+  Party,
+  SecurityHeaderId,
+  SecurityPart,
+} from './security';
+export type { InsightDifference, InsightGroup } from './compare';
+export {
+  harToRecording,
+  MAX_HAR_CHARACTERS,
+  MAX_HAR_ENTRIES,
+  type HarMeta,
+  type HarResult,
+} from './har';
+export { markdownReport } from './report';
+export { curlCommand, rawHttpRequest, type CopyOptions } from './curl';

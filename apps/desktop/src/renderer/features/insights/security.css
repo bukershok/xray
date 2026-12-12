@@ -1,0 +1,53 @@
+/* Sub-tabs inside a tab, and the dot that marks a part with a problem. */
+.ins-subtabs {
+  align-self: flex-start;
+  flex-wrap: wrap;
+}
+.ins-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--warning);
+}
+.ins-overview {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.ins-overview .ins-note {
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: var(--text-md);
+}
+.ins-overview-text {
+  max-width: 90ch;
+}
+.ins-warn {
+  color: var(--warning-ink);
+}
+
+.ins-checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.ins-check {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+.ins-check .chip {
+  justify-self: start;
+}
+.ins-value {
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}

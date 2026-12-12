@@ -17,7 +17,7 @@ export function sessionCookiesBySite(exchanges: Exchange[]): Map<string, Session
   const bySite = new Map<string, SessionCookieSet[]>();
   for (const ex of exchanges) {
     for (const c of ex.cookiesSet) {
-      if (c.blockedReasons.length || !looksLikeSessionCookie(c.name)) continue;
+      if (c.blockedReasons.length || !looksLikeSessionCookie(c.name, c.value)) continue;
       const key = setCookieKey(c.name, c.attributes['domain'], ex.url);
       if (seen.has(key)) continue;
       seen.add(key);

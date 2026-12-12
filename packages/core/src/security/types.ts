@@ -1,4 +1,7 @@
 import type { Certificate, TlsDetails } from '../model';
+import type { Party } from '../sites';
+
+export type { Party } from '../sites';
 
 export type NoteTone = 'good' | 'warn' | 'bad' | 'neutral';
 export interface SecurityNote {
@@ -9,6 +12,7 @@ export interface SecurityNote {
 /** Every connection the browser made to one host, and how it was protected. */
 export interface HostConnection {
   host: string;
+  party: Party;
   /** False for plain http:// and ws:// traffic: anyone on the network could read it. */
   encrypted: boolean;
   ip?: string;
@@ -49,6 +53,8 @@ export interface CookieRecord {
   /** The hosts it was sent to. */
   sentTo: string[];
   login: boolean;
+  /** By the cookie's domain. */
+  party: Party;
 }
 
 export type TokenPlace = 'address' | 'header' | 'body' | 'storage' | 'cookie';
@@ -62,6 +68,8 @@ export interface TokenRecord {
   issuer?: string;
   audience?: string;
   expiresAt?: number;
+  /** 'first' when any place it was seen belongs to the site the recording started on. */
+  party: Party;
   seen: Array<{ place: TokenPlace; name: string; where: string; exchangeId?: string; at: number }>;
 }
 
@@ -72,11 +80,53 @@ export interface StoredItem {
   key: string;
   holdsToken: boolean;
   at: number;
+  /** By the origin that saved it. */
+  party: Party;
+}
+
+/** The security headers Xray checks on each page. */
+export type SecurityHeaderId =
+  'hsts' | 'csp' | 'frame' | 'nosniff' | 'referrer' | 'permissions' | 'coop';
+
+/** 'not-needed' is HSTS on a plain HTTP page: browsers ignore it there. */
+export type HeaderState = 'present' | 'missing' | 'not-needed';
+
+export interface HeaderCheck {
+  id: SecurityHeaderId;
+  state: HeaderState;
+  /** Only for CSP and HSTS, cut short. Server settings, not secrets. */
+  value?: string;
+}
+
+/** One page of the site's own that the browser loaded, and the security headers it sent. */
+export interface PageHeaders {
+  exchangeId: string;
+  /** Host and path only: the query can hold tokens. */
+  page: string;
+  encrypted: boolean;
+  checks: HeaderCheck[];
+  missing: SecurityHeaderId[];
+}
+
+/** The parts of the security report, as the window shows them. */
+export type SecurityPart = 'connections' | 'headers' | 'cookies' | 'tokens' | 'storage';
+
+/** One short line of the overview: a problem or a plain fact, and where to read more. */
+export interface OverviewLine {
+  tone: NoteTone;
+  text: string;
+  part: SecurityPart;
+  exchangeId?: string;
 }
 
 export interface SecurityReport {
+  /** Problems first. */
+  overview: OverviewLine[];
+  /** The site's own hosts first. */
   hosts: HostConnection[];
+  /** The site's own first, login cookies on top. */
   cookies: CookieRecord[];
   tokens: TokenRecord[];
   storage: StoredItem[];
+  headers: PageHeaders[];
 }
