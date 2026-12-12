@@ -1,7 +1,8 @@
-import { useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
+import { useOverlay } from '../../components/overlay';
 import { MapGrid, type MapProps } from './MapGrid';
-import { stepDelay, type Speed } from './playback';
+import { stepDelay, type PlaybackAction, type Speed } from './playback';
 import { onPlaybackKey } from './playback-keys';
 import { PlaybackBar } from './PlaybackBar';
 import { PlaybackCaption } from './PlaybackCaption';
@@ -11,14 +12,35 @@ import { VIDEO_HEIGHT, VIDEO_WIDTH } from './video-recorder';
 import './playback.css';
 
 const VIDEO_RATIO = VIDEO_WIDTH / VIDEO_HEIGHT;
+const noop = () => undefined;
 
 /** Animation lengths follow the speed; the recorded layout takes the video's shape. */
 function wrapStyle(speed: Speed): CSSProperties {
   return { '--step-ms': `${stepDelay(speed)}ms`, '--video-ratio': VIDEO_RATIO } as CSSProperties;
 }
 
+/** "Play map" from the command menu: start playing and take the keys (Space, ← and →). */
+function useAutoplay(
+  autoplay: boolean,
+  dispatch: (a: PlaybackAction) => void,
+  stage: RefObject<HTMLDivElement | null>,
+  done: () => void,
+) {
+  useEffect(() => {
+    if (!autoplay) return;
+    dispatch({ type: 'play' });
+    stage.current?.focus();
+    done();
+  }, [autoplay, dispatch, stage, done]);
+}
+
+interface Autoplay {
+  autoplay?: boolean;
+  onAutoplayed?: () => void;
+}
+
 /** The flow map with playback: steps appear one by one with a caption, or as a video. */
-export function FlowMap(props: MapProps) {
+export function FlowMap({ autoplay = false, onAutoplayed, ...props }: MapProps & Autoplay) {
   const { story, severities } = props;
   const playback = usePlayback(story);
   const { state, frame, dispatch } = playback;
@@ -28,6 +50,8 @@ export function FlowMap(props: MapProps) {
   const step = frame && story.steps.find((s) => s.id === frame.stepId);
   const presenting = video.phase === 'recording';
   useFollowRow(stage, frame?.rowId, state.at);
+  useOverlay(presenting);
+  useAutoplay(autoplay, dispatch, stage, onAutoplayed ?? noop);
 
   const content = (
     <div

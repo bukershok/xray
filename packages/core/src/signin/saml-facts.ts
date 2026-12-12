@@ -1,3 +1,4 @@
+import { readableTime } from '../time';
 import type { Draft } from './drafts';
 import { shortStatus, yesNo } from './labels';
 import { isWebAddress, where } from './params';
@@ -36,7 +37,7 @@ function responseFacts(facts: Facts, draft: Draft): void {
   add(facts, 'Audience', f?.audience);
   const destination = f?.destination;
   add(facts, 'Response addressed to', isWebAddress(destination) ? where(destination) : undefined);
-  add(facts, 'Valid until', f?.notOnOrAfter);
+  add(facts, 'Valid until', f?.notOnOrAfter && readableTime(f.notOnOrAfter));
   if (!f) add(facts, 'Response readable', 'no: it could not be decoded');
 }
 

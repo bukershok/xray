@@ -4,6 +4,8 @@ export interface SegmentOption<T extends string> {
   value: T;
   label: string;
   count?: number;
+  /** A tooltip, for example the option's keyboard shortcut. */
+  title?: string;
 }
 
 export function Segmented<T extends string>({
@@ -25,6 +27,7 @@ export function Segmented<T extends string>({
           type="button"
           role="tab"
           aria-selected={o.value === value}
+          title={o.title}
           className={o.value === value ? 'segment segment-on' : 'segment'}
           onClick={() => onChange(o.value)}
         >

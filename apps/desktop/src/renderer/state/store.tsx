@@ -182,17 +182,7 @@ function useImportFile(
   );
 }
 
-function useActions(dispatch: React.Dispatch<Action>, state: State) {
-  const toast = useToast(dispatch);
-
-  const refresh = useCallback(async () => {
-    dispatch({ type: 'recordings', recordings: await api.listRecordings() });
-  }, [dispatch]);
-
-  const open = useOpen(dispatch, toast);
-  const exportCurrent = useExportCurrent(state.selectedId, toast);
-  const importFile = useImportFile(open, refresh, toast);
-
+function useCompareActions(dispatch: React.Dispatch<Action>, toast: ShowToast) {
   const runCompare = useCallback(
     async (a: string, b: string) => {
       try {
@@ -216,8 +206,45 @@ function useActions(dispatch: React.Dispatch<Action>, state: State) {
     },
     [dispatch, toast],
   );
+  return { runCompare, recordAgain };
+}
 
-  return { toast, refresh, open, exportCurrent, importFile, runCompare, recordAgain };
+function useSaveReport(toast: ShowToast) {
+  return useCallback(
+    async (id: string) => {
+      try {
+        const result = await api.saveReport(id);
+        if (result.saved) toast('good', 'Report saved. Secret values are hidden in it.');
+      } catch (e) {
+        toast('critical', `Could not save the report. ${errorText(e)}`);
+      }
+    },
+    [toast],
+  );
+}
+
+function useActions(dispatch: React.Dispatch<Action>, state: State) {
+  const toast = useToast(dispatch);
+
+  const refresh = useCallback(async () => {
+    dispatch({ type: 'recordings', recordings: await api.listRecordings() });
+  }, [dispatch]);
+
+  const open = useOpen(dispatch, toast);
+  const exportCurrent = useExportCurrent(state.selectedId, toast);
+  const importFile = useImportFile(open, refresh, toast);
+  const saveReport = useSaveReport(toast);
+  const live = !!state.live?.active;
+  // A recording in progress is the new recording: go back to it instead of starting another.
+  const newRecording = useCallback(
+    () => dispatch({ type: 'view', view: live ? 'record' : 'home' }),
+    [dispatch, live],
+  );
+
+  return {
+    ...{ toast, refresh, open, exportCurrent, importFile, saveReport, newRecording },
+    ...useCompareActions(dispatch, toast),
+  };
 }
 
 type Ctx = { state: State; dispatch: React.Dispatch<Action> } & ReturnType<typeof useActions>;

@@ -54,7 +54,10 @@ export function TechView({ report, links }: { report: TechReport; links: Links }
   return (
     <InsightPage label="Technologies">
       {report.items.length === 0 && (
-        <Empty>No known technologies were seen. Xray only sees what the network shows.</Empty>
+        <Empty>
+          No known technologies were seen. Xray only sees what the network shows, so tools that
+          leave no trace in requests, headers or cookies are not listed.
+        </Empty>
       )}
       {own.length > 0 && <h2 className="ins-group-title">This site</h2>}
       <TechGroups items={own} links={links} />

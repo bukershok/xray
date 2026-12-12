@@ -3,6 +3,7 @@ import { API_KEY_SHAPE, MAX_API_KEY_LENGTH } from '../../../shared/channels';
 import type { AiModelId, AiSettings } from '../../../shared/ipc';
 import { api, errorText } from '../../api';
 import { Icon } from '../../components/Icon';
+import { useOverlay } from '../../components/overlay';
 import { closeSettings, setSettings } from './ask-store';
 import './settings.css';
 
@@ -142,6 +143,7 @@ function DialogFoot({
 /** The Claude settings: the API key (write only) and the model. */
 export function SettingsDialog({ settings }: { settings: AiSettings }) {
   const form = useSave(settings);
+  useOverlay();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && closeSettings();
     window.addEventListener('keydown', onKey);

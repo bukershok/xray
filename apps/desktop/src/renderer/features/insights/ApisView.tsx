@@ -123,7 +123,10 @@ export function ApisView({ report, links }: { report: ApiReport; links: Links })
         {report.hosts.length ? (
           <p className="ins-summary">{summary(own, other)}</p>
         ) : (
-          <Empty>The pages made no API calls.</Empty>
+          <Empty>
+            The pages made no API calls. If you expected some, record again and open the part of the
+            app that loads data.
+          </Empty>
         )}
         {own.map((h) => (
           <HostCard key={h.host} host={h} links={links} />

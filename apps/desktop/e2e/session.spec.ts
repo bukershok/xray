@@ -3,7 +3,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { startLab } from '../../../lab/server.mjs';
-import { browserView, expectViewOverSlot, launchApp, newDataFolder, record, SHOTS } from './app';
+import {
+  browserView,
+  expectViewOverSlot,
+  launchApp,
+  newDataFolder,
+  openCompare,
+  record,
+  SHOTS,
+} from './app';
 
 let stopLab: () => Promise<unknown>;
 test.beforeAll(() => {
@@ -42,7 +50,7 @@ test('records a broken login, explains it, and compares it with a working one', 
     .first()
     .click();
   await win.getByRole('region', { name: 'Diagnosis' }).waitFor();
-  await win.getByRole('button', { name: 'Compare', exact: true }).click();
+  await openCompare(win);
   await win.screenshot({ path: join(SHOTS, 'compare-picker.png') });
   await win.getByRole('dialog').getByRole('button', { name: 'Compare', exact: true }).click();
   const first = win.getByRole('region', { name: 'First difference' });
@@ -57,7 +65,7 @@ test('records a broken login, explains it, and compares it with a working one', 
     .getByRole('button', { name: /localhost:4101/ })
     .click();
   await win.getByRole('region', { name: 'Diagnosis' }).waitFor();
-  await win.getByRole('button', { name: 'Compare', exact: true }).click();
+  await openCompare(win);
   await win.getByRole('dialog').getByRole('button', { name: 'Compare', exact: true }).click();
   await expect(first).toContainText('Failing run');
   await expect(first.locator('.first-a')).toContainText('Strict');
@@ -94,7 +102,7 @@ test('records a broken login, explains it, and compares it with a working one', 
     .getByRole('button', { name: /localhost:4100/ })
     .click();
   await win.getByRole('region', { name: 'Diagnosis' }).waitFor();
-  await win.getByRole('button', { name: 'Compare', exact: true }).click();
+  await openCompare(win);
   await win.getByRole('dialog').getByRole('button', { name: 'Compare', exact: true }).click();
   await win.emulateMedia({ colorScheme: 'dark' });
   await win.screenshot({ path: join(SHOTS, 'compare-dark.png') });

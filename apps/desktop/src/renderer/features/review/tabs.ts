@@ -5,24 +5,42 @@ export type ReviewTab =
   'story' | 'map' | 'signin' | 'apis' | 'security' | 'tech' | 'findings' | 'requests' | 'ask';
 
 /** The tabs of a review, in reading order: what happened, how, then the raw list. */
-export function tabOptions({
-  analysis,
-  recording,
-  insights,
-}: ReviewModel): SegmentOption<ReviewTab>[] {
-  return [
-    { value: 'story', label: 'Story', count: analysis.story.steps.length },
-    { value: 'map', label: 'Map' },
-    { value: 'signin', label: 'Sign-in', count: insights.signIn.flows.length },
-    { value: 'apis', label: 'APIs', count: insights.apis.hosts.length },
-    { value: 'security', label: 'Security', count: insights.security.hosts.length },
-    { value: 'tech', label: 'Tech', count: insights.tech.items.length },
-    {
-      value: 'findings',
-      label: 'Findings',
-      count: analysis.counts.critical + analysis.counts.warning,
-    },
-    { value: 'requests', label: 'Requests', count: recording.exchanges.length },
-    { value: 'ask', label: 'Ask' },
-  ];
+export const TAB_LABEL: Record<ReviewTab, string> = {
+  story: 'Story',
+  map: 'Map',
+  signin: 'Sign-in',
+  apis: 'APIs',
+  security: 'Security',
+  tech: 'Tech',
+  findings: 'Findings',
+  requests: 'Requests',
+  ask: 'Ask',
+};
+
+/** In the order shown; ⌘1 to ⌘9 open them in this order. */
+export const TABS = Object.keys(TAB_LABEL) as ReviewTab[];
+
+function tabCount(tab: ReviewTab, { analysis, recording, insights }: ReviewModel) {
+  switch (tab) {
+    case 'story':
+      return analysis.story.steps.length;
+    case 'signin':
+      return insights.signIn.flows.length;
+    case 'apis':
+      return insights.apis.hosts.length;
+    case 'security':
+      return insights.security.hosts.length;
+    case 'tech':
+      return insights.tech.items.length;
+    case 'findings':
+      return analysis.counts.critical + analysis.counts.warning;
+    case 'requests':
+      return recording.exchanges.length;
+    default:
+      return undefined;
+  }
+}
+
+export function tabOptions(review: ReviewModel): SegmentOption<ReviewTab>[] {
+  return TABS.map((value) => ({ value, label: TAB_LABEL[value], count: tabCount(value, review) }));
 }

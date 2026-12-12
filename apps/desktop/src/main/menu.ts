@@ -19,7 +19,9 @@ export function buildMenu(win: () => BrowserWindow | undefined, dev: boolean): v
           click: () => send('import'),
         },
         { label: 'Share Masked Copy…', accelerator: 'CmdOrCtrl+E', click: () => send('export') },
-        { label: 'Compare With…', accelerator: 'CmdOrCtrl+K', click: () => send('compare') },
+        // No shortcut: ⌘K opens the command menu, handled by the window itself so that it never
+        // takes the key from the recorded page.
+        { label: 'Compare With…', click: () => send('compare') },
         { type: 'separator' },
         isMac ? { role: 'close' } : { role: 'quit' },
       ],

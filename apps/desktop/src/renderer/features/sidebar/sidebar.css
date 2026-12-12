@@ -47,6 +47,9 @@
   border-color: var(--critical-line);
   color: var(--critical-ink);
 }
+.live-pill:hover {
+  background: color-mix(in srgb, var(--critical) 14%, var(--critical-soft));
+}
 .live-dot {
   width: 8px;
   height: 8px;
@@ -80,6 +83,19 @@
 }
 .search-input::placeholder {
   color: var(--muted);
+}
+/* The command menu hint: a key cap that also opens the menu when clicked. */
+.search-kbd {
+  flex: none;
+  background: var(--panel);
+  cursor: pointer;
+  transition:
+    color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease);
+}
+.search-kbd:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
 }
 .rec-list {
   flex: 1;

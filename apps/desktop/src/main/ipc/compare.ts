@@ -4,10 +4,10 @@ import type { RecordingsStore } from '../store/recordings-store';
 import { summarize } from '../store/summary';
 import { handle } from './register';
 
-const STATUS_RANK = { problem: 0, warning: 1, ok: 2 } as const;
+const failing = (side: { summary: { status: string } }) => side.summary.status === 'problem';
 
 async function compareIds(store: RecordingsStore, a: string, b: string) {
-  // Put the run with problems first, whichever one the person started from.
+  // A failing run goes first when the other one works; otherwise the earlier run goes first.
   const sides = await Promise.all(
     [a, b].map(async (id) => {
       const recording = await store.load(id);
@@ -16,11 +16,12 @@ async function compareIds(store: RecordingsStore, a: string, b: string) {
     }),
   );
   const [first, second] = sides.sort(
-    (x, y) => STATUS_RANK[x.summary.status] - STATUS_RANK[y.summary.status],
+    (x, y) =>
+      Number(failing(y)) - Number(failing(x)) || x.recording.startedAt - y.recording.startedAt,
   );
   if (!first || !second) throw new Error('Two recordings are needed to compare.');
   return {
-    failingFirst: first.summary.status !== second.summary.status,
+    failingFirst: failing(first) && !failing(second),
     a: first.summary,
     b: second.summary,
     aStory: first.analysis.story,

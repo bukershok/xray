@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import type { DecodedItem } from '@xray/core';
+import { readableTime } from '@xray/core/view';
 import { Secret } from '../../components/Secret';
 
 const SECRET_HEADERS = new Set([
@@ -83,7 +84,7 @@ function DecodedSamlResponse({ item }: { item: SamlResponseItem }) {
           ['Audience', f.audience ?? '—'],
           ['Subject', f.subject ?? '—'],
           ['Status', f.statusCode?.split(':').pop() ?? '—'],
-          ['Valid until', f.notOnOrAfter ?? '—'],
+          ['Valid until', f.notOnOrAfter ? readableTime(f.notOnOrAfter) : '—'],
           ['Signature', f.hasSignature ? 'present (not verified)' : 'missing'],
           ...Object.entries(f.attributes).map(([k, v]): [string, string] => [
             `Attribute ${k}`,

@@ -27,7 +27,9 @@ function RequestRow({
         {status ?? (e.failure ? 'ERR' : '—')}
       </span>
       <span className="req-method mono">{e.method}</span>
-      <span className="req-url mono">{e.url.replace(/^https?:\/\//, '')}</span>
+      <span className="req-url mono" title={e.url}>
+        {e.url.replace(/^https?:\/\//, '')}
+      </span>
       <span className="req-type">{e.resourceType}</span>
       <span className="req-step mono">{stepIndex !== undefined ? `#${stepIndex}` : ''}</span>
       <span className="req-time mono">+{((e.startedAt - startedAt) / 1000).toFixed(1)}s</span>

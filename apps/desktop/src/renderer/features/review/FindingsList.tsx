@@ -90,7 +90,9 @@ function FindingRow({
         <button className="frow-toggle" aria-expanded={open} onClick={onToggle}>
           <Icon name="chevronDown" size={14} className="frow-chevron" />
           <span className={`mark mark-${f.severity}`} />
-          <span className="frow-title">{f.title}</span>
+          <span className="frow-title" title={f.title}>
+            {f.title}
+          </span>
           {row.times > 1 && <span className="frow-times mono">×{row.times}</span>}
           {f.confidence === 'likely' && f.severity !== 'pass' && (
             <span className="chip frow-chip">likely</span>

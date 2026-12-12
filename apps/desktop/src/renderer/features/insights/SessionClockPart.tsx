@@ -101,7 +101,9 @@ function ClockRow({ item: i, now, links }: { item: ClockItem; now: number; links
     <li className="clk-row clk-grid">
       <div className="clk-label">
         <span className="chip">{CLOCK_KIND_LABEL[i.kind]}</span>
-        <span className="mono clk-name">{i.name}</span>
+        <span className="mono clk-name" title={i.name}>
+          {i.name}
+        </span>
       </div>
       <Track item={i} now={now} />
       <RowSummary item={i} links={links} />
@@ -115,7 +117,12 @@ const CLOCK_HELP =
 /** When each login cookie and token was made and when it ends: why a sign-out happened. */
 export function SessionClockPart({ clock, links }: { clock: SessionClock; links: Links }) {
   if (!clock.items.length) {
-    return <Empty>No login cookies or tokens with a known lifetime in this session.</Empty>;
+    return (
+      <Empty>
+        No login cookies or tokens with a known lifetime in this session. Record a sign-in to see
+        when its session ends.
+      </Empty>
+    );
   }
   return (
     <>

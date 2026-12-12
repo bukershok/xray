@@ -1,6 +1,7 @@
 import { decodeSamlResponse, parseFormBody, type SamlResponseFacts } from '../../decode';
 import type { Exchange } from '../../model';
 import { hostOf } from '../../sites';
+import { formatUtc } from '../../time';
 import type { Finding, Rule } from '../types';
 
 const SUCCESS = 'urn:oasis:names:tc:SAML:2.0:status:Success';
@@ -24,7 +25,7 @@ function problemsOf(ex: Exchange, facts: SamlResponseFacts): Problems {
   }
   const end = facts.notOnOrAfter ? Date.parse(facts.notOnOrAfter) : NaN;
   if (!Number.isNaN(end) && end <= ex.startedAt) {
-    problems.push(`It expired at ${facts.notOnOrAfter}, before it arrived.`);
+    problems.push(`It expired at ${formatUtc(end)}, before it arrived.`);
     fixes.push(
       'Check the clocks of both servers, and the response lifetime set in the login provider.',
     );

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { RecordingSummary } from '../../../shared/ipc';
 import { Icon } from '../../components/Icon';
+import { useOverlay } from '../../components/overlay';
+import { statusMark } from '../../components/status';
 import { formatDateTime } from '../../format';
 import { useStore } from '../../state/store';
 import './picker.css';
@@ -43,9 +45,7 @@ function PickerItem({
       onClick={onChoose}
       onDoubleClick={onCompare}
     >
-      <span
-        className={`mark ${r.status === 'problem' ? 'mark-critical' : r.status === 'warning' ? 'mark-warning' : 'mark-good'}`}
-      />
+      <span className={statusMark(r.status)} />
       <span className="picker-text">
         <span className="picker-name">{r.name}</span>
         <span className="picker-meta">
@@ -86,6 +86,7 @@ export function ComparePicker() {
   const [choice, setChoice] = useState<string | undefined>(
     others.find((r) => r.status === 'ok')?.id ?? others[0]?.id,
   );
+  useOverlay();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) =>

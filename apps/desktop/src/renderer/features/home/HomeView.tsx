@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { RecordingMode } from '@xray/core';
 import { api, errorText } from '../../api';
 import { Icon } from '../../components/Icon';
+import { statusMark } from '../../components/status';
 import { Segmented } from '../../components/Segmented';
 import { useStore } from '../../state/store';
 import './home.css';
@@ -161,12 +162,14 @@ function RecentList() {
       <div className="recent-grid">
         {recent.map((r) => (
           <button key={r.id} className="recent-card" onClick={() => void open(r.id)}>
-            <span
-              className={`mark ${r.status === 'problem' ? 'mark-critical' : r.status === 'warning' ? 'mark-warning' : 'mark-good'}`}
-            />
+            <span className={statusMark(r.status)} />
             <span className="recent-text">
-              <span className="recent-name">{r.name}</span>
-              <span className="recent-headline">{r.headline}</span>
+              <span className="recent-name" title={r.name}>
+                {r.name}
+              </span>
+              <span className="recent-headline" title={r.headline}>
+                {r.headline}
+              </span>
             </span>
             <Icon name="arrowRight" size={15} />
           </button>

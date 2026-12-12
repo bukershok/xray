@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, errorText } from '../../api';
+import { useOverlayOpen } from '../../components/overlay';
 import { useStore } from '../../state/store';
 import { LiveRail } from './LiveRail';
 import { RecordBar, type StopControls } from './RecordBar';
@@ -62,7 +63,9 @@ function useStopControls(): StopControls {
 export function RecordView() {
   const { state } = useStore();
   const live = state.live;
-  const browser = useBrowserBounds<HTMLDivElement>(!!live?.active && !state.comparePickerOpen);
+  // Dialogs and menus are drawn in the window, under the recorded page: hide the page meanwhile.
+  const overlay = useOverlayOpen();
+  const browser = useBrowserBounds<HTMLDivElement>(!!live?.active && !overlay);
   const elapsed = useElapsed(live?.startedAt);
   const controls = useStopControls();
 

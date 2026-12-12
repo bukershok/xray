@@ -43,6 +43,9 @@
   cursor: pointer;
   overflow-wrap: anywhere;
 }
+.ins-row-toggle:hover {
+  color: var(--accent);
+}
 .ins-row-toggle svg:first-child {
   flex: none;
   transform: rotate(-90deg);

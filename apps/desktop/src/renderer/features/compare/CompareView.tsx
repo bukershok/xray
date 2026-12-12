@@ -1,10 +1,24 @@
 import { useState } from 'react';
 import type { RecordingSummary } from '../../../shared/ipc';
+import { statusMark } from '../../components/status';
 import { useStore } from '../../state/store';
 import { CompareBanner } from './CompareBanner';
 import { CompareInsights } from './CompareInsights';
 import { CompareTable } from './CompareTable';
 import './compare.css';
+
+/** A run's name, coloured by its own result: red when it has problems, green when it has none. */
+function RunName({ run, side }: { run: RecordingSummary; side: 'a' | 'b' }) {
+  return (
+    <span className={`cmp-heading-${side}`} title={run.name}>
+      <span className={statusMark(run.status)} aria-hidden="true" />
+      {run.name}
+      <span className="visually-hidden">
+        {run.status === 'problem' ? ' (has problems)' : ' (no problems)'}
+      </span>
+    </span>
+  );
+}
 
 function CompareHeader({ a, b }: { a: RecordingSummary; b: RecordingSummary }) {
   const { dispatch, open } = useStore();
@@ -13,9 +27,9 @@ function CompareHeader({ a, b }: { a: RecordingSummary; b: RecordingSummary }) {
       <div className="review-head-text no-drag">
         <p className="eyebrow">Compare</p>
         <h1 className="cmp-heading">
-          <span className="cmp-heading-a">{a.name}</span>
+          <RunName run={a} side="a" />
           <span className="cmp-vs">and</span>
-          <span className="cmp-heading-b">{b.name}</span>
+          <RunName run={b} side="b" />
         </h1>
       </div>
       <div className="review-actions no-drag">
@@ -46,6 +60,11 @@ function MatchedHosts({ hosts }: { hosts: { a: string; b: string }[] }) {
   );
 }
 
+/** Each side takes the colour of its own result, never of its place (first or second). */
+function sideTone(run: RecordingSummary): 'critical' | 'good' {
+  return run.status === 'problem' ? 'critical' : 'good';
+}
+
 export function CompareView() {
   const { state } = useStore();
   const model = state.compare;
@@ -63,13 +82,14 @@ export function CompareView() {
   };
 
   return (
-    <div className="compare">
+    <div className="compare" data-a={sideTone(a)} data-b={sideTone(b)}>
       <CompareHeader a={a} b={b} />
       <div className="review-scroll scroll">
         <CompareBanner
           first={comparison.first}
           differences={comparison.differences}
           failingFirst={failingFirst}
+          problems={Number(a.status === 'problem') + Number(b.status === 'problem')}
           labelA={labelA}
           labelB={labelB}
           activeRow={activeRow}

@@ -1,4 +1,5 @@
 import { hostOf } from '../sites';
+import { formatUtc } from '../time';
 import type { Draft } from './drafts';
 import { LOCAL_HOSTS, SAML_SUCCESS, shortStatus } from './labels';
 import { isWebAddress, originPath, where } from './params';
@@ -30,7 +31,7 @@ function expiryNote(s: SamlResponseSignal): Note {
   if (Number.isNaN(end) || end > s.ex.startedAt) return null;
   return {
     tone: 'bad',
-    text: `The SAML response expired (valid until ${s.facts?.notOnOrAfter}) before it reached the app. Check the clocks of both servers and the response lifetime.`,
+    text: `The SAML response expired (valid until ${formatUtc(end)}) before it reached the app. Check the clocks of both servers and the response lifetime.`,
   };
 }
 

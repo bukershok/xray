@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api, errorText } from '../../api';
 import { Icon } from '../../components/Icon';
+import { MenuButton, type MenuItem } from '../../components/MenuButton';
 import { formatDateTime, formatDuration, plural } from '../../format';
 import { useStore } from '../../state/store';
 import type { ReviewModel } from '../../../shared/ipc';
@@ -99,35 +100,13 @@ function RecordAgainButton({ id }: { id: string }) {
   );
 }
 
-function ReportButton({ id }: { id: string }) {
-  const { toast } = useStore();
-  async function save() {
-    try {
-      const result = await api.saveReport(id);
-      if (result.saved) toast('good', 'Report saved. Secret values are hidden in it.');
-    } catch (e) {
-      toast('critical', `Could not save the report. ${errorText(e)}`);
-    }
-  }
-  return (
-    <button
-      className="btn btn-sm"
-      onClick={() => void save()}
-      title="A Markdown report for a ticket: verdict, steps, findings. Secrets are hidden."
-    >
-      <Icon name="file" size={14} />
-      Report
-    </button>
-  );
-}
-
-function ReviewActions({ id }: { id: string }) {
-  const { state, dispatch, exportCurrent, refresh, toast } = useStore();
-  const [confirmDelete, setConfirmDelete] = useState(false);
-  useEffect(() => setConfirmDelete(false), [id]);
+function useDelete(id: string) {
+  const { dispatch, refresh, toast } = useStore();
+  const [confirm, setConfirm] = useState(false);
+  useEffect(() => setConfirm(false), [id]);
 
   async function remove() {
-    if (!confirmDelete) return setConfirmDelete(true);
+    if (!confirm) return setConfirm(true);
     try {
       await api.deleteRecording(id);
       await refresh();
@@ -138,32 +117,62 @@ function ReviewActions({ id }: { id: string }) {
       toast('critical', `Could not delete the recording. ${errorText(e)}`);
     }
   }
+  return { confirm, remove, reset: () => setConfirm(false) };
+}
 
+/** The less used actions, behind "More". Delete asks once more before it deletes. */
+function MoreActions({ id }: { id: string }) {
+  const { state, dispatch, saveReport } = useStore();
+  const del = useDelete(id);
+  const canCompare = state.recordings.length > 1;
+  const items: MenuItem[] = [
+    {
+      id: 'compare',
+      label: 'Compare',
+      icon: 'compare',
+      disabled: !canCompare,
+      hint: canCompare
+        ? 'Line this run up with another one, step by step.'
+        : 'Record or open a second run to compare with.',
+      onSelect: () => dispatch({ type: 'picker', open: true }),
+    },
+    {
+      id: 'report',
+      label: 'Report',
+      icon: 'file',
+      hint: 'A Markdown report for a ticket: verdict, steps, findings. Secrets are hidden.',
+      onSelect: () => void saveReport(id),
+    },
+    {
+      id: 'delete',
+      label: del.confirm ? 'Click again to delete' : 'Delete recording',
+      icon: 'trash',
+      danger: true,
+      keepOpen: !del.confirm,
+      onSelect: () => void del.remove(),
+    },
+  ];
+  return (
+    <MenuButton label="More" items={items} onClose={del.reset}>
+      <Icon name="more" size={18} />
+    </MenuButton>
+  );
+}
+
+function ReviewActions({ id }: { id: string }) {
+  const { exportCurrent } = useStore();
   return (
     <div className="review-actions no-drag">
       <RecordAgainButton id={id} />
       <button
         className="btn btn-sm"
-        onClick={() => dispatch({ type: 'picker', open: true })}
-        disabled={state.recordings.length < 2}
+        onClick={() => void exportCurrent(id)}
+        title="Save a copy with passwords, tokens and cookie values hidden, to send to someone."
       >
-        <Icon name="compare" size={14} />
-        Compare
-      </button>
-      <button className="btn btn-sm" onClick={() => void exportCurrent(id)}>
         <Icon name="share" size={14} />
         Share masked copy
       </button>
-      <ReportButton id={id} />
-      <button
-        className={confirmDelete ? 'btn btn-sm btn-danger' : 'btn btn-sm btn-ghost btn-icon'}
-        onClick={() => void remove()}
-        onBlur={() => setConfirmDelete(false)}
-        aria-label="Delete recording"
-      >
-        <Icon name="trash" size={14} />
-        {confirmDelete && 'Delete?'}
-      </button>
+      <MoreActions id={id} />
     </div>
   );
 }

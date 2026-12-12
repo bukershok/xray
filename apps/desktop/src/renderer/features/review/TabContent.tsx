@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
-import { ApisView, SecurityView, SignInView, TechView } from '../insights';
+import { ApisView, SecurityView, SignInView, TechView, type SecurityPartView } from '../insights';
 import { AskPanel } from '../ask';
 import type { ReviewModel } from '../../../shared/ipc';
 import { FindingsList } from './FindingsList';
 import { FlowMap } from './FlowMap';
 import { FlowStrip } from './FlowStrip';
+import { clearPlayMap, useReviewNav } from './nav';
 import { RequestsTable } from './RequestsTable';
 import type { StepSeverity } from './severity';
 import { StepDetail } from './StepDetail';
@@ -16,6 +17,8 @@ export interface TabContext {
   tab: ReviewTab;
   selected?: string;
   setSelected: (id: string) => void;
+  security: SecurityPartView;
+  setSecurity: (view: SecurityPartView) => void;
   severities: Map<string, StepSeverity>;
   stepIndex: Map<string, number>;
   /** Opens a request where it is easiest to read. */
@@ -86,9 +89,13 @@ function StoryTab({ ctx }: { ctx: TabContext }) {
 }
 
 function MapTab({ ctx }: { ctx: TabContext }) {
+  const id = ctx.review.summary.id;
+  const { playMap } = useReviewNav(id);
   return (
     <Split ctx={ctx} wide>
       <FlowMap
+        autoplay={playMap}
+        onAutoplayed={() => clearPlayMap(id)}
         story={ctx.review.analysis.story}
         severities={ctx.severities}
         selectedId={ctx.selected}
@@ -126,7 +133,15 @@ export function TabContent({ ctx }: { ctx: TabContext }) {
     case 'apis':
       return <ApisView report={insights.apis} links={links} />;
     case 'security':
-      return <SecurityView report={insights.security} links={links} masked={recording.masked} />;
+      return (
+        <SecurityView
+          report={insights.security}
+          links={links}
+          masked={recording.masked}
+          view={ctx.security}
+          onView={ctx.setSecurity}
+        />
+      );
     case 'tech':
       return <TechView report={insights.tech} links={links} />;
     case 'findings':

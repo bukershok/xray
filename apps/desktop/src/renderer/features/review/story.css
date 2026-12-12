@@ -96,6 +96,9 @@
   font-size: var(--text-sm);
   text-align: left;
 }
+.story-loop:hover {
+  background: var(--critical-soft);
+}
 .story-loop-action {
   margin-left: auto;
   font-weight: 600;

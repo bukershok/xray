@@ -12,3 +12,4 @@ export { netErrorText } from './net-errors';
 export { isTrackerHost, isPublicKeyParam } from './trackers';
 export { isConsentCookie, isConsentBannerHost } from './consent';
 export { isCsrfHeader, isCsrfField } from './csrf';
+export { fieldLabel } from './field-labels';

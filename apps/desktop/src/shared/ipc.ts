@@ -136,7 +136,10 @@ export interface ReviewModel {
 }
 
 export interface CompareModel {
-  /** True when one run has problems and the other does not: a is then the failing run. */
+  /**
+   * True when one run has problems and the other does not: a is then the failing run. Otherwise
+   * a is the earlier run.
+   */
   failingFirst: boolean;
   a: RecordingSummary;
   b: RecordingSummary;

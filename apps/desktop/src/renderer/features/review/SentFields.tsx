@@ -1,4 +1,4 @@
-import { classifyField, type FieldClass } from '@xray/core/view';
+import { classifyField, fieldLabel, type FieldClass } from '@xray/core/view';
 import type { Exchange } from '@xray/core';
 import { Secret } from '../../components/Secret';
 
@@ -66,7 +66,7 @@ export function SentFields({
           return (
             <tr key={`${name}-${i}`}>
               <td className="mono selectable">{name}</td>
-              <td>{ROLE[role]}</td>
+              <td>{fieldLabel(name) ?? ROLE[role]}</td>
               <td className="mono selectable">
                 {HIDDEN.has(role) ? <Secret value={value} canReveal={canReveal} /> : value}
               </td>

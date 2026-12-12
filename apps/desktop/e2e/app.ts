@@ -123,3 +123,9 @@ export async function record(
       throw e;
     });
 }
+
+/** Compare sits in the review's "More" menu, next to Report and Delete. */
+export async function openCompare(win: Page): Promise<void> {
+  await win.getByRole('button', { name: 'More', exact: true }).click();
+  await win.getByRole('menuitem', { name: 'Compare' }).click();
+}

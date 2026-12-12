@@ -9,7 +9,7 @@ npm test -w @xray/desktop      # unit tests (private address checks)
 npm run e2e -w @xray/desktop   # build, then drive the real app against the lab
 ```
 
-Try it: start a recording of `http://localhost:4100/dashboard`, press **Sign in**, then **Stop and review**. Record `http://localhost:4101/dashboard` the same way, then **Compare**.
+Try it: start a recording of `http://localhost:4100/dashboard`, press **Sign in**, then **Stop and review**. Record `http://localhost:4101/dashboard` the same way, then choose **Compare** in the **More** menu (⋯). Press ⌘K (Ctrl+K on Windows and Linux) for the command menu, and ? for every shortcut.
 
 ## Layout
 

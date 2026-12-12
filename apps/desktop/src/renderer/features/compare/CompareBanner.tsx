@@ -2,6 +2,7 @@ import type { Difference, InsightDifference } from '@xray/core';
 import { Icon } from '../../components/Icon';
 import { plural } from '../../format';
 import { weightMark } from './marks';
+import './banner.css';
 
 type First = Difference | InsightDifference;
 
@@ -45,31 +46,49 @@ function FirstValues({ first, labelA, labelB }: { first: First } & Labels) {
   );
 }
 
-function bannerBody(first: First | undefined, failingFirst: boolean): string {
+/** How many of the two runs have problems: 0, 1 or 2. */
+type Problems = number;
+
+const SAME_TEXT: Record<Problems, string> = {
+  0: 'Both runs worked, and the browser did the same things in each.',
+  1: 'One run has a problem, but the browser sent the same things in both. The cause is likely on the server.',
+  2: 'Both runs have problems, and the browser sent the same things in both. The cause is likely on the server, or the same in both runs.',
+};
+
+function bannerBody(first: First | undefined, failingFirst: boolean, problems: Problems): string {
   const fix = 'Change the failing run to match the working one here first.';
   if (first && 'group' in first) return failingFirst ? `${first.note} ${fix}` : first.note;
   if (first && failingFirst) return `${fix} Later differences are often caused by this one.`;
   return first
     ? 'This is the earliest place where the two runs differ in a way that matters.'
-    : 'If one run still fails, the cause is likely on the server, not in what the browser sent.';
+    : (SAME_TEXT[problems] ?? '');
 }
 
-function BannerMain({
-  first,
-  failingFirst,
-  ...labels
-}: { first?: First; failingFirst: boolean } & Labels) {
+/** Red only when a difference likely explains a failure; green only when both runs worked. */
+function bannerTone(first: First | undefined, failingFirst: boolean, problems: Problems): string {
+  if (first) return failingFirst ? 'critical' : 'neutral';
+  return problems === 0 ? 'good' : 'neutral';
+}
+
+interface Outcome {
+  first?: First;
+  failingFirst: boolean;
+  problems: Problems;
+}
+
+function BannerMain({ first, failingFirst, problems, ...labels }: Outcome & Labels) {
+  const tone = bannerTone(first, failingFirst, problems);
   return (
     <div className="cmp-banner-main">
       <p className="cmp-banner-eyebrow">
-        <span className={first ? 'mark mark-critical' : 'mark mark-good'} />
+        <span className={`mark mark-${tone}`} />
         {first ? 'First difference that matters' : 'Result'}
       </p>
       <h2 className="cmp-banner-title">
         {first ? first.label : 'Both runs follow the same steps with the same settings.'}
       </h2>
       {first && <FirstValues first={first} {...labels} />}
-      <p className="cmp-banner-body">{bannerBody(first, failingFirst)}</p>
+      <p className="cmp-banner-body">{bannerBody(first, failingFirst, problems)}</p>
     </div>
   );
 }
@@ -98,25 +117,15 @@ function BannerSide({ differences, activeRow, onPick }: { differences: Differenc
 
 /** The first difference that matters, with the most important ones beside it. */
 export function CompareBanner({
-  first,
   differences,
-  failingFirst,
-  labelA,
-  labelB,
   activeRow,
   onPick,
-}: {
-  first?: First;
-  differences: Difference[];
-  failingFirst: boolean;
-} & Labels &
-  DiffPick) {
+  ...outcome
+}: { differences: Difference[] } & Outcome & Labels & DiffPick) {
+  const tone = bannerTone(outcome.first, outcome.failingFirst, outcome.problems);
   return (
-    <section
-      className={first ? 'cmp-banner cmp-banner-critical' : 'cmp-banner cmp-banner-good'}
-      aria-label="First difference"
-    >
-      <BannerMain first={first} failingFirst={failingFirst} labelA={labelA} labelB={labelB} />
+    <section className={`cmp-banner cmp-banner-${tone}`} aria-label="First difference">
+      <BannerMain {...outcome} />
       {differences.length > 0 && (
         <BannerSide differences={differences} activeRow={activeRow} onPick={onPick} />
       )}

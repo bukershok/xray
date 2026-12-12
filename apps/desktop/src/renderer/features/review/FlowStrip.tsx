@@ -70,7 +70,7 @@ function StripStep({
           ran {loop.times} times
         </span>
       )}
-      <span className="strip-host mono" aria-hidden={!hostChanged}>
+      <span className="strip-host mono" aria-hidden={!hostChanged} title={s.host}>
         {hostChanged ? s.host : ''}
       </span>
       <button

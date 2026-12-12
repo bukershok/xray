@@ -103,3 +103,53 @@
 .modal-body {
   padding: 0 var(--space-3) var(--space-3);
 }
+
+/* A short menu of actions under a button ("More"). */
+.menu-root {
+  position: relative;
+}
+.menu {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  right: 0;
+  z-index: 30;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-1);
+  border-radius: var(--radius-lg);
+  background: var(--raised);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 30px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: var(--text-md);
+  text-align: left;
+  white-space: nowrap;
+}
+.menu-item svg {
+  color: var(--muted);
+}
+/* Arrow keys move focus through the items, so the focused one is always marked. */
+.menu-item:hover:not(:disabled),
+.menu-item:focus {
+  background: var(--hover);
+  outline: none;
+}
+.menu-item:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.menu-item-danger,
+.menu-item-danger svg {
+  color: var(--critical-ink);
+}

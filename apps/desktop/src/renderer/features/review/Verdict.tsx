@@ -1,4 +1,4 @@
-import type { Analysis, Finding } from '@xray/core';
+import type { Analysis } from '@xray/core';
 import { Icon, type IconName } from '../../components/Icon';
 import { plural } from '../../format';
 import { focusStepId } from './focus';
@@ -7,10 +7,6 @@ import './verdict.css';
 type Tone = 'critical' | 'warning' | 'good';
 
 const TONE_ICON: Record<Tone, IconName> = { critical: 'alert', warning: 'alert', good: 'check' };
-
-function ticketText(f: Finding): string {
-  return `${f.title}\n\n${f.explanation}\n\nEvidence: ${f.evidence}\n\nFix: ${f.fix ?? ''}`;
-}
 
 interface VerdictText {
   tone: Tone;
@@ -48,11 +44,11 @@ interface VerdictProps {
   analysis: Analysis;
   onShowStep: (id: string) => void;
   onShowFindings: () => void;
-  /** Told whether the clipboard accepted the text. */
-  onCopied: (ok: boolean) => void;
+  /** Copies the diagnosis for a ticket. */
+  onCopy: () => void;
 }
 
-function VerdictActions({ analysis, onShowStep, onShowFindings, onCopied }: VerdictProps) {
+function VerdictActions({ analysis, onShowStep, onShowFindings, onCopy }: VerdictProps) {
   const { diagnosis, counts, story } = analysis;
   const focusId = diagnosis && focusStepId(diagnosis, story);
   const focusIndex = story.steps.find((s) => s.id === focusId)?.index;
@@ -65,15 +61,7 @@ function VerdictActions({ analysis, onShowStep, onShowFindings, onCopied }: Verd
         </button>
       )}
       {diagnosis && (
-        <button
-          className="btn btn-sm btn-ghost"
-          onClick={() => {
-            navigator.clipboard.writeText(ticketText(diagnosis)).then(
-              () => onCopied(true),
-              () => onCopied(false),
-            );
-          }}
-        >
+        <button className="btn btn-sm btn-ghost" onClick={onCopy}>
           <Icon name="copy" size={14} />
           Copy for a ticket
         </button>

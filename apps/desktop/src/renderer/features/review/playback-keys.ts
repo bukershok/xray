@@ -1,4 +1,5 @@
 import type { KeyboardEvent } from 'react';
+import { isTyping } from '../../components/typing';
 import type { PlaybackAction } from './playback';
 
 const KEY_ACTIONS: Record<string, PlaybackAction> = {
@@ -17,8 +18,8 @@ export function onPlaybackKey(
 ) {
   const action = KEY_ACTIONS[e.key];
   if (!action || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (isTyping(e.target)) return;
   const target = e.target instanceof Element ? e.target : undefined;
-  if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
   if (e.key === ' ' && target?.closest('.playback-bar, .playback-notice')) return;
   // Stops Space from also pressing the focused map row.
   e.preventDefault();

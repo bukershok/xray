@@ -1,10 +1,9 @@
 import type { Analysis, Finding } from '../findings';
 import type { Recording } from '../model';
+import { formatUtc } from '../time';
 import { mdCode, mdText } from './escape';
 
 const MS_PER_SECOND = 1000;
-/** "2026-12-01T10:00:00.000Z" → "2026-12-01 10:00". */
-const DATE_AND_MINUTES = 16;
 export const NOT_IN_HAR = 'not available in an imported file';
 
 /** "1 call", "3 calls". */
@@ -17,12 +16,11 @@ export function isImported(recording: Recording): boolean {
 }
 
 function when(recording: Recording): string {
-  const start = new Date(recording.startedAt).toISOString().slice(0, DATE_AND_MINUTES);
   const seconds = Math.max(
     0,
     Math.round((recording.endedAt - recording.startedAt) / MS_PER_SECOND),
   );
-  return `${start.replace('T', ' ')} UTC, ${count(seconds, 'second')}`;
+  return `${formatUtc(recording.startedAt)}, ${count(seconds, 'second')}`;
 }
 
 export function headerSection(recording: Recording, analysis: Analysis): string {

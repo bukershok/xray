@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import './security.css';
 import type { SecurityPart, SecurityReport } from '@xray/core';
 import { ConnectionsPart } from './ConnectionsPart';
@@ -11,7 +10,8 @@ import { StoragePart } from './StoragePart';
 import { SubTabs, type SubTab } from './SubTabs';
 import { TokensPart } from './TokenList';
 
-type View = 'overview' | SecurityPart;
+export type SecurityPartView = 'overview' | SecurityPart;
+type View = SecurityPartView;
 
 const COUNT: Record<SecurityPart, (r: SecurityReport) => number> = {
   connections: (r) => r.hosts.length,
@@ -65,9 +65,14 @@ interface Props {
   masked: boolean;
 }
 
+interface Place {
+  /** The open part; kept by the review, so menus and shortcuts can open a part too. */
+  view: View;
+  onView: (view: View) => void;
+}
+
 /** How the session was protected, split into parts. Opens on a short overview. */
-export function SecurityView(props: Props) {
-  const [view, setView] = useState<View>('overview');
+export function SecurityView({ view, onView: setView, ...props }: Props & Place) {
   return (
     <InsightPage label="Security">
       <SubTabs

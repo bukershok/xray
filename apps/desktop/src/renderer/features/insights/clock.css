@@ -31,9 +31,13 @@
   gap: 2px;
   min-width: 0;
 }
+/* Long names (an issuer address) stay on one line; the full name is in the tooltip. */
 .clk-name {
+  max-width: 100%;
   font-size: var(--text-sm);
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .clk-axis,
 .clk-track {

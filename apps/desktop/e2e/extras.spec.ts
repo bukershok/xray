@@ -42,6 +42,22 @@ test('a sign-in step shows what was sent, copies masked, and records again into 
   }
   await win.screenshot({ path: join(SHOTS, 'security-parts.png') });
 
+  // Keyboard: the command menu opens a Security part, ⌘1 opens Story, "?" lists every shortcut.
+  const mod = process.platform === 'darwin' ? 'Meta' : 'Control';
+  await win.keyboard.press(`${mod}+k`);
+  await win.getByRole('combobox').fill('sec clock');
+  await win.keyboard.press('Enter');
+  await expect(parts.getByRole('tab', { name: /^Session clock/ })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await win.keyboard.press(`${mod}+1`);
+  await expect(win.getByRole('tab', { name: /^Story/ })).toHaveAttribute('aria-selected', 'true');
+  await win.locator('body').press('?');
+  await expect(win.getByRole('dialog', { name: 'Keyboard shortcuts' })).toBeVisible();
+  await win.keyboard.press('Escape');
+  await expect(win.getByRole('dialog')).toHaveCount(0);
+
   // Record again: the same address, then a compare with the first run.
   await win.getByRole('button', { name: 'Record again' }).click();
   await win.getByRole('button', { name: /Stop and review/ }).waitFor();

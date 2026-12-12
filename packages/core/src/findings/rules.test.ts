@@ -199,4 +199,13 @@ describe('rules', () => {
     expect(f!.explanation).toMatch(/old-acs/);
     expect(f!.explanation).toMatch(/expired/);
   });
+
+  it('writes times for people, not as raw ISO text', () => {
+    const [saml] = run('saml-response', 'saml-bad-response');
+    const [token] = run('expired-token-sent', 'expired-token');
+    expect(saml!.explanation).toMatch(/expired at [A-Z][a-z]{2} \d{1,2}, \d{4}, [\d:]{8} UTC/);
+    for (const text of [saml!.explanation, token!.evidence]) {
+      expect(text).not.toMatch(/\d{4}-\d{2}-\d{2}T/);
+    }
+  });
 });

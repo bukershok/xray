@@ -1,5 +1,6 @@
 import { bearerJwt, decodeJwt, jwtExpiry } from '../../decode';
 import { hostOf } from '../../sites';
+import { formatUtc } from '../../time';
 import type { Finding, Rule } from '../types';
 
 function ago(ms: number): string {
@@ -30,7 +31,7 @@ export const expiredTokenSent: Rule = {
         severity: 'critical',
         title: `The page sends an expired token to ${host}`,
         explanation: `The token expired ${ago(ex.startedAt - exp)} before this request${status ? `, and the server answered ${status}` : ''}.`,
-        evidence: `exp ${new Date(exp).toISOString()}, request at ${new Date(ex.startedAt).toISOString()}.`,
+        evidence: `The exp claim says it ends ${formatUtc(exp)}. The request was sent ${formatUtc(ex.startedAt)}.`,
         fix: 'Renew the token before it expires, for example with a refresh token. If it looks new, check the computer clock.',
         stepIds: [ex.id],
         confidence: 'certain',

@@ -56,7 +56,10 @@ export function SignInView({ report, links }: { report: SignInReport; links: Lin
         {report.flows.length ? (
           report.flows.map((f, i) => <FlowCard key={`${i}-${f.title}`} flow={f} links={links} />)
         ) : (
-          <Empty>No sign-in was seen in this session.</Empty>
+          <Empty>
+            No sign-in was seen in this session. To see one, start a recording on the sign-in page
+            and sign in while it records.
+          </Empty>
         )}
       </Block>
       {report.vendors.length > 0 && (

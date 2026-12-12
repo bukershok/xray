@@ -1,16 +1,12 @@
 import { useMemo, useState } from 'react';
 import type { RecordingSummary } from '../../../shared/ipc';
 import { Icon, Logo } from '../../components/Icon';
+import { statusMark } from '../../components/status';
 import { dayGroup, formatClock, plural, shortcut } from '../../format';
 import { useStore } from '../../state/store';
 import { SettingsButton } from '../ask';
+import { openSheet } from '../commands';
 import './sidebar.css';
-
-const STATUS_MARK: Record<RecordingSummary['status'], string> = {
-  problem: 'mark-critical',
-  warning: 'mark-warning',
-  ok: 'mark-good',
-};
 
 function RecordingItem({
   r,
@@ -27,9 +23,11 @@ function RecordingItem({
       onClick={onOpen}
       aria-current={active}
     >
-      <span className={`mark ${STATUS_MARK[r.status]}`} />
+      <span className={statusMark(r.status)} />
       <span className="rec-text">
-        <span className="rec-name">{r.name}</span>
+        <span className="rec-name" title={r.name}>
+          {r.name}
+        </span>
         <span className="rec-meta">
           {r.imported ? 'Shared · ' : ''}
           {plural(r.stepCount, 'step')} · {formatClock(r.startedAt)}
@@ -84,16 +82,25 @@ function SidebarActions({
           <span className="kbd new-kbd">{shortcut('N')}</span>
         </button>
       )}
-      <label className="search">
+      <div className="search">
         <Icon name="search" size={14} />
-        <span className="visually-hidden">Search recordings</span>
         <input
           className="search-input"
+          aria-label="Search recordings"
           placeholder="Search recordings"
           value={query}
           onChange={(e) => onQuery(e.target.value)}
         />
-      </label>
+        <button
+          type="button"
+          className="kbd search-kbd"
+          onClick={() => openSheet('commands')}
+          title="Command menu: every action, tab and recording"
+          aria-label={`Open the command menu (${shortcut('K')})`}
+        >
+          {shortcut('K')}
+        </button>
+      </div>
     </div>
   );
 }
@@ -105,7 +112,9 @@ function RecordingList({ query }: { query: string }) {
     <div className="rec-list scroll">
       {groups.length === 0 && (
         <p className="rec-empty">
-          {query ? 'No recordings match.' : 'Your recordings will appear here.'}
+          {query
+            ? 'No recordings match. Search looks at the name, the site and the result.'
+            : 'Your recordings will appear here. Start one with New recording.'}
         </p>
       )}
       {groups.map(([group, items]) => (
