@@ -6,3 +6,4 @@ export { classifyField, isSignInSecret, type FieldClass } from './masking/names'
 export { TECH_CATEGORY_LABEL, type TechCategory, type TechHit, type TechReport } from './tech';
 export { SECURITY_HEADERS, type SecurityHeaderInfo } from './security/headers';
 export { partyOf, type Party } from './sites/party';
+export { CLOCK_KIND_LABEL } from './security/clock-words';

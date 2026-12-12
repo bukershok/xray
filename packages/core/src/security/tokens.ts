@@ -4,6 +4,7 @@ import { TOKEN_PARAMS } from '../knowledge';
 import type { Exchange, Recording } from '../model';
 import { hostOf, pathOf, searchParamsOf } from '../sites';
 import { partyOf, partyRank } from '../sites';
+import { useFromClaims, useFromNames } from './token-use';
 import type { TokenPlace, TokenRecord } from './types';
 
 const TAG_LENGTH = 6;
@@ -111,15 +112,23 @@ function claim(claims: Record<string, unknown> | undefined, name: string): strin
   return Array.isArray(v) ? v.filter((x) => typeof x === 'string').join(', ') : undefined;
 }
 
+/** A time claim (seconds since 1970) in milliseconds. */
+function timeClaim(claims: Record<string, unknown> | undefined, name: string): number | undefined {
+  const v = claims?.[name];
+  return typeof v === 'number' ? v * MS_PER_SECOND : undefined;
+}
+
 function newRecord(value: string, tag: string): TokenRecord {
   const claims = looksLikeJwt(value) ? decodeJwt(value)?.payload : undefined;
-  const exp = claims?.['exp'];
   return {
     tag,
     kind: claims ? 'jwt' : 'opaque',
     issuer: claim(claims, 'iss'),
     audience: claim(claims, 'aud'),
-    expiresAt: typeof exp === 'number' ? exp * MS_PER_SECOND : undefined,
+    expiresAt: timeClaim(claims, 'exp'),
+    issuedAt: timeClaim(claims, 'iat'),
+    notBefore: timeClaim(claims, 'nbf'),
+    use: useFromClaims(claims),
     party: 'third',
     seen: [],
   };
@@ -141,6 +150,9 @@ export function tokenInventory(recording: Recording): TokenRecord[] {
       exchangeId: s.exchangeId,
       at: s.at,
     });
+  }
+  for (const record of byTag.values()) {
+    record.use = useFromNames(record.seen.map((s) => s.name)) ?? record.use;
   }
   return [...byTag.values()].sort((a, b) => partyRank(a.party) - partyRank(b.party));
 }

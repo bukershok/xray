@@ -6,6 +6,7 @@ import { CookiesPart } from './CookieTable';
 import { HeadersPart } from './HeadersPart';
 import { InsightPage, type Links } from './parts';
 import { PART_LABEL, SecurityOverview } from './SecurityOverview';
+import { SessionClockPart } from './SessionClockPart';
 import { StoragePart } from './StoragePart';
 import { SubTabs, type SubTab } from './SubTabs';
 import { TokensPart } from './TokenList';
@@ -18,6 +19,7 @@ const COUNT: Record<SecurityPart, (r: SecurityReport) => number> = {
   cookies: (r) => r.cookies.length,
   tokens: (r) => r.tokens.length,
   storage: (r) => r.storage.length,
+  clock: (r) => r.clock.items.length,
 };
 
 const PARTS = Object.keys(COUNT) as SecurityPart[];
@@ -52,6 +54,8 @@ function PartView({ view, ...props }: Props & { view: View; onOpen: (v: View) =>
       return <TokensPart tokens={report.tokens} links={links} masked={masked} />;
     case 'storage':
       return <StoragePart storage={report.storage} />;
+    case 'clock':
+      return <SessionClockPart clock={report.clock} links={links} />;
   }
 }
 

@@ -118,6 +118,55 @@ const CASES: Array<{
     severity: 'warning',
     title: /secure\.acme\.test:4443 does not tell the browser to always use https/,
   },
+  {
+    rule: 'token-leak',
+    fires: 'leak-demo',
+    silent: 'clean-shop',
+    severity: 'warning',
+    title: /login secret reached another site/,
+  },
+  {
+    rule: 'personal-data-to-analytics',
+    fires: 'leak-demo',
+    silent: 'clean-shop',
+    severity: 'warning',
+    title: /email address is sent to an analytics service \(www\.google-analytics\.com:4104\)/,
+  },
+  {
+    rule: 'weak-jwt',
+    fires: 'passive-check-demo',
+    silent: 'clean-shop',
+    severity: 'warning',
+    title: /bearer token has no signature/,
+  },
+  {
+    rule: 'open-redirect-likely',
+    fires: 'passive-check-demo',
+    silent: 'clean-shop',
+    severity: 'warning',
+    title: /shop\.acme\.test:4104\/go likely sends visitors to any site named in next/,
+  },
+  {
+    rule: 'csrf-missing',
+    fires: 'passive-check-demo',
+    silent: 'clean-shop',
+    severity: 'warning',
+    title: /likely have no CSRF protection/,
+  },
+  {
+    rule: 'trackers-before-consent',
+    fires: 'consent-late',
+    silent: 'clean-shop',
+    severity: 'warning',
+    title: /Trackers likely ran before the visitor chose cookie settings/,
+  },
+  {
+    rule: 'clickjacking',
+    fires: 'passive-check-demo',
+    silent: 'clean-shop',
+    severity: 'warning',
+    title: /Pages of shop\.acme\.test:4104 can be shown inside another site/,
+  },
 ];
 
 describe('rules', () => {

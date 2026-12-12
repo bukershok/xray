@@ -18,7 +18,11 @@ export function handle<C extends Channel>(
   ipcMain.handle(channel, async (event: IpcMainInvokeEvent, raw: unknown) => {
     if (event.sender !== win()?.webContents) throw new Error('Request from an unknown window.');
     const schema = CHANNELS[channel];
-    const input = schema ? schema.parse(raw) : undefined;
-    return fn(input as Input<C>);
+    const parsed = schema?.safeParse(raw);
+    // The schema's own message is for developers; the person gets one plain sentence.
+    if (parsed && !parsed.success) {
+      throw new Error(`The app refused a request (${channel}) with unexpected data. Try again.`);
+    }
+    return fn(parsed?.data as Input<C>);
   });
 }

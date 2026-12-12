@@ -1,0 +1,107 @@
+/* The session clock: one row per cookie or token, a bar from when it was made to when it ends. */
+.clk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  --clk-label: minmax(140px, 220px);
+}
+.clk-grid {
+  display: grid;
+  grid-template-columns: var(--clk-label) minmax(0, 1fr);
+  column-gap: var(--space-3);
+  align-items: center;
+}
+.clk-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.clk-row {
+  row-gap: var(--space-1);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+.clk-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+.clk-name {
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+.clk-axis,
+.clk-track {
+  position: relative;
+  height: 18px;
+}
+.clk-axis {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+.clk-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.clk-tick-start {
+  transform: none;
+}
+.clk-tick-end {
+  transform: translateX(-100%);
+}
+.clk-track {
+  border-radius: var(--radius-sm);
+  background: var(--panel-2);
+}
+.clk-now {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text-2);
+}
+.clk-bar {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+}
+.clk-bad {
+  background: var(--critical);
+}
+.clk-warn {
+  background: var(--warning);
+}
+.clk-open,
+.clk-clipped {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.clk-open {
+  background: repeating-linear-gradient(90deg, var(--accent) 0 8px, var(--accent-soft) 8px 12px);
+}
+.clk-unknown {
+  background: var(--muted);
+}
+.clk-summary {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-2);
+}
+.clk-link-label {
+  color: var(--muted);
+}

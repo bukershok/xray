@@ -7,6 +7,7 @@ export const PART_LABEL: Record<SecurityPart, string> = {
   cookies: 'Cookies',
   tokens: 'Tokens',
   storage: 'Storage',
+  clock: 'Session clock',
 };
 
 /** A few short lines that answer the main questions, problems first. */

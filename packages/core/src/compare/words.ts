@@ -7,6 +7,7 @@ export const PROTOCOL_WORDS: Record<SignInProtocol, string> = {
   oidc: 'OpenID Connect',
   oauth2: 'OAuth 2.0',
   password: 'Password form',
+  passkey: 'Passkey (WebAuthn)',
   unknown: 'Not known',
 };
 

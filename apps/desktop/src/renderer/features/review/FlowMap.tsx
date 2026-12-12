@@ -1,192 +1,70 @@
-import { Fragment, type CSSProperties } from 'react';
-import type { Story } from '@xray/core';
-import { buildLanes, type Hop, type Lane } from '@xray/core/view';
-import { Icon } from '../../components/Icon';
-import { KIND_LABEL, ROLE_LABEL } from './labels';
-import type { StepSeverity } from './severity';
-import './flow-map.css';
+import { useRef, useState, type CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
+import { MapGrid, type MapProps } from './MapGrid';
+import { stepDelay, type Speed } from './playback';
+import { onPlaybackKey } from './playback-keys';
+import { PlaybackBar } from './PlaybackBar';
+import { PlaybackCaption } from './PlaybackCaption';
+import { useFollowRow, usePlayback } from './usePlayback';
+import { useVideoExport } from './useVideoExport';
+import { VIDEO_HEIGHT, VIDEO_WIDTH } from './video-recorder';
+import './playback.css';
 
-const LANE_COLUMN_OFFSET = 2; // column 1 holds the step labels
+const VIDEO_RATIO = VIDEO_WIDTH / VIDEO_HEIGHT;
 
-function hopClass(hop: Hop, severity?: StepSeverity): string {
-  const kind = hop.kind === 'call' ? 'map-hop-call' : 'map-hop-page';
-  return ['map-hop', kind, severity && `map-hop-${severity}`].filter(Boolean).join(' ');
+/** Animation lengths follow the speed; the recorded layout takes the video's shape. */
+function wrapStyle(speed: Speed): CSSProperties {
+  return { '--step-ms': `${stepDelay(speed)}ms`, '--video-ratio': VIDEO_RATIO } as CSSProperties;
 }
 
-function hopLabel(hop: Hop): string {
-  const status = hop.status === undefined ? 'failed' : String(hop.status);
-  return hop.kind === 'call' ? `${hop.method} ${status}` : `${hop.method} · ${status}`;
-}
+/** The flow map with playback: steps appear one by one with a caption, or as a video. */
+export function FlowMap(props: MapProps) {
+  const { story, severities } = props;
+  const playback = usePlayback(story);
+  const { state, frame, dispatch } = playback;
+  const [teaching, setTeaching] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
+  const video = useVideoExport(playback, stage, `flow-map-${story.steps[0]?.host ?? 'recording'}`);
+  const step = frame && story.steps.find((s) => s.id === frame.stepId);
+  const presenting = video.phase === 'recording';
+  useFollowRow(stage, frame?.rowId, state.at);
 
-/** The arrow of one step, drawn across the lanes it connects. */
-function Arrow({ hop, row, severity }: { hop: Hop; row: number; severity?: StepSeverity }) {
-  const low = Math.min(hop.from, hop.to);
-  const high = Math.max(hop.from, hop.to);
-  if (low === high) {
-    return (
-      <span
-        className={`${hopClass(hop, severity)} map-hop-self`}
-        style={{ gridRow: row, gridColumn: low + LANE_COLUMN_OFFSET }}
-      >
-        <span className="map-node" />
-        <span className="map-hop-label mono">{hopLabel(hop)}</span>
-      </span>
-    );
-  }
-  const style = {
-    gridRow: row,
-    gridColumn: `${low + LANE_COLUMN_OFFSET} / ${high + LANE_COLUMN_OFFSET + 1}`,
-    '--span': high - low + 1,
-  } as CSSProperties;
-  return (
-    <span
-      className={`${hopClass(hop, severity)} ${hop.to < hop.from ? 'map-hop-back' : ''}`}
-      style={style}
-    >
-      <span className="map-line" />
-      <span className="map-hop-label mono">{hopLabel(hop)}</span>
-    </span>
-  );
-}
-
-function LaneHeads({ lanes }: { lanes: Lane[] }) {
-  return (
-    <>
-      <div className="map-corner" style={{ gridRow: 1, gridColumn: 1 }}>
-        Step
-      </div>
-      {lanes.map((lane, i) => (
-        <div
-          key={lane.host}
-          className={`map-lane-head map-role-${lane.role}`}
-          style={{ gridRow: 1, gridColumn: i + LANE_COLUMN_OFFSET }}
-        >
-          <span className="map-lane-host mono" title={lane.host}>
-            {lane.host}
-          </span>
-          <span className="map-lane-role">{ROLE_LABEL[lane.role]}</span>
-        </div>
-      ))}
-    </>
-  );
-}
-
-interface HopRowProps {
-  hop: Hop;
-  row: number;
-  lanes: Lane[];
-  title?: string;
-  severity?: StepSeverity;
-  selected: boolean;
-  inLoop: boolean;
-  onSelect: (id: string) => void;
-}
-
-function HopRow({ hop, row, lanes, title, severity, selected, inLoop, onSelect }: HopRowProps) {
-  return (
-    <>
-      <button
-        className={[
-          'map-row',
-          selected && 'map-row-on',
-          inLoop && 'map-row-loop',
-          severity && `map-row-${severity}`,
-        ]
-          .filter(Boolean)
-          .join(' ')}
-        style={{ gridRow: row, gridColumn: `1 / ${lanes.length + LANE_COLUMN_OFFSET}` }}
-        onClick={() => onSelect(hop.stepId)}
-        aria-pressed={selected}
-        aria-label={`Step ${hop.index}: ${title ?? ''}`}
-      >
-        <span className="map-n mono">{hop.index}</span>
-        <span className="map-label">
-          <span className="map-kind">{KIND_LABEL[hop.kind]}</span>
-          <span className="map-title" title={title}>
-            {title}
-          </span>
-        </span>
-      </button>
-      {lanes.map((lane, i) => (
-        <span
-          key={lane.host}
-          className="map-lifeline"
-          style={{ gridRow: row, gridColumn: i + LANE_COLUMN_OFFSET }}
-        />
-      ))}
-      <Arrow hop={hop} row={row} severity={severity} />
-    </>
-  );
-}
-
-function LoopNote({
-  loop,
-  row,
-  lanes,
-}: {
-  loop: NonNullable<Story['loop']>;
-  row: number;
-  lanes: Lane[];
-}) {
-  const loopEnd = loop.firstIndex + loop.length - 1;
-  return (
+  const content = (
     <div
-      className="map-loop"
-      style={{ gridRow: row, gridColumn: `1 / ${lanes.length + LANE_COLUMN_OFFSET}` }}
+      ref={stage}
+      className={presenting ? 'map-wrap map-presenting' : 'map-wrap'}
+      style={wrapStyle(state.speed)}
+      onKeyDown={(e) => onPlaybackKey(e, dispatch)}
+      tabIndex={-1}
     >
-      <Icon name="loop" size={13} />
-      Back to step {loop.firstIndex}. Steps {loop.firstIndex} to {loopEnd} ran {loop.times} times.
+      {!presenting && (
+        <PlaybackBar
+          state={state}
+          dispatch={dispatch}
+          teaching={teaching}
+          onTeaching={setTeaching}
+          video={video}
+        />
+      )}
+      <MapGrid
+        {...props}
+        selectedId={presenting ? undefined : props.selectedId}
+        shown={playback.shown}
+        nowRowId={frame?.rowId}
+        at={state.at}
+      />
+      {step && frame && (
+        <PlaybackCaption
+          step={step}
+          frame={frame}
+          severity={severities.get(step.id)}
+          teaching={teaching}
+        />
+      )}
+      {presenting && <span className="map-watermark">Recorded with Xray</span>}
     </div>
   );
-}
-
-/** Swim lanes: one column per host, time going down, one arrow per step. */
-export function FlowMap({
-  story,
-  severities,
-  selectedId,
-  onSelect,
-}: {
-  story: Story;
-  severities: Map<string, StepSeverity>;
-  selectedId?: string;
-  onSelect: (id: string) => void;
-}) {
-  const { lanes, hops } = buildLanes(story);
-  const titles = new Map(story.steps.map((s) => [s.id, s.title]));
-  const loop = story.loop;
-  const loopEnd = loop ? loop.firstIndex + loop.length - 1 : -1;
-  const grid = { '--lanes': lanes.length } as CSSProperties;
-  // Row 1 holds the lane heads; the loop note takes a row of its own after the loop's last step.
-  let row = 1;
-  const placed = hops
-    .filter((h) => !h.repeatOf)
-    .map((hop) => {
-      const at = ++row;
-      if (loop && hop.index === loopEnd) row++;
-      return { hop, row: at };
-    });
-
-  return (
-    <div className="map scroll" aria-label="Flow map">
-      <div className="map-grid" style={grid}>
-        <LaneHeads lanes={lanes} />
-        {placed.map(({ hop, row }) => (
-          <Fragment key={hop.stepId}>
-            <HopRow
-              hop={hop}
-              row={row}
-              lanes={lanes}
-              title={titles.get(hop.stepId)}
-              severity={severities.get(hop.stepId)}
-              selected={hop.stepId === selectedId}
-              inLoop={!!loop && hop.index >= loop.firstIndex && hop.index <= loopEnd}
-              onSelect={onSelect}
-            />
-            {loop && hop.index === loopEnd && <LoopNote loop={loop} row={row + 1} lanes={lanes} />}
-          </Fragment>
-        ))}
-      </div>
-    </div>
-  );
+  // While recording, the map sits above everything else in the window, so nothing around it
+  // (the step details, the sidebar, messages) can reach the video.
+  return presenting ? createPortal(content, document.body) : content;
 }

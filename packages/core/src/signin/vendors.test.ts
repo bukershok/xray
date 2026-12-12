@@ -84,12 +84,45 @@ const ROWS: Row[] = [
   { vendor: 'apple', step: { url: 'https://appleid.apple.com/auth/authorize' } },
   { vendor: 'facebook', step: { url: 'https://www.facebook.com/v19.0/dialog/oauth' } },
   { vendor: 'jumpcloud', step: { url: 'https://sso.jumpcloud.com/saml2/acme' } },
+  {
+    vendor: 'descope',
+    step: { url: 'https://auth.acme.com/v1/auth/webauthn/signin/start', resourceType: 'Fetch' },
+    likely: true,
+  },
+  {
+    vendor: 'hanko',
+    step: { url: 'https://passkeys.hanko.io/t-1/login/initialize', resourceType: 'Fetch' },
+  },
+  {
+    vendor: 'corbado',
+    step: {
+      url: 'https://pro-123.frontendapi.corbado.io/v2/auth/passkey/login/start',
+      resourceType: 'Fetch',
+    },
+  },
+  { vendor: 'passage', step: { url: 'https://auth.passage.id/v1/apps/abc/login/webauthn/start' } },
+  {
+    vendor: 'stytch',
+    step: { url: 'https://test.stytch.com/v1/webauthn/authenticate/start', resourceType: 'Fetch' },
+  },
+  {
+    vendor: 'stytch',
+    step: {
+      url: 'https://login.acme.com/sdk/v1/webauthn/authenticate/start',
+      resourceType: 'Fetch',
+    },
+    likely: true,
+  },
 ];
 
 /** Visits that must not name a vendor: marketing sites, trackers and generic cookies. */
 const NOT_A_SIGN_IN: FakeStep[] = [
   { url: 'https://www.okta.com/pricing' },
   { url: 'https://www.auth0.com/' },
+  { url: 'https://www.hanko.io/blog/passkeys' },
+  { url: 'https://docs.hanko.io/passkey-api/js-sdk' },
+  { url: 'https://www.corbado.com/blog/passkeys' },
+  { url: 'https://stytch.com/docs/webauthn' },
   { url: 'https://github.com/explore' },
   { url: 'https://www.facebook.com/tr?id=1', resourceType: 'Image' },
   { url: 'https://evilokta.com/oauth2/x' },

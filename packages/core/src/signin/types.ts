@@ -1,4 +1,4 @@
-export type SignInProtocol = 'saml' | 'oidc' | 'oauth2' | 'password' | 'unknown';
+export type SignInProtocol = 'saml' | 'oidc' | 'oauth2' | 'password' | 'passkey' | 'unknown';
 
 export interface SignInStage {
   /** Short label, e.g. "App asks the login provider", "You sign in", "Provider sends the answer back", "App swaps the code for tokens". */

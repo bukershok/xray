@@ -12,6 +12,7 @@ import {
   type RecordingMode,
 } from '@xray/core';
 import type { LiveState } from '../../shared/ipc';
+import { certificateWatcher } from './certificates';
 import { hardenContents, hardenSession } from './harden';
 
 const LIVE_INTERVAL_MS = 300;
@@ -83,10 +84,14 @@ export class CaptureSession {
     // The protocol answers only once a document exists, so start from a blank page.
     await wc.loadURL('about:blank');
     wc.debugger.attach('1.3');
+    const watchCertificates = certificateWatcher(
+      (origin) => wc.debugger.sendCommand('Network.getCertificate', { origin }),
+      (event) => this.record(event),
+      Date.now,
+    );
     wc.debugger.on('message', (_event, method, params: Record<string, unknown>) => {
-      if (this.events.length >= MAX_EVENTS) return;
-      this.events.push({ t: Date.now(), method, params });
-      this.dirty = true;
+      this.record({ t: Date.now(), method, params });
+      watchCertificates(method, params);
     });
     await wc.debugger.sendCommand('Network.enable', { maxPostDataSize: 65536 });
     await wc.debugger.sendCommand('Page.enable');
@@ -102,6 +107,13 @@ export class CaptureSession {
         this.dirty = true;
       });
     }
+  }
+
+  /** Adds one event, unless the recording has ended or is full. */
+  private record(event: RawEvent): void {
+    if (this.closed || this.events.length >= MAX_EVENTS) return;
+    this.events.push(event);
+    this.dirty = true;
   }
 
   live(): LiveState {

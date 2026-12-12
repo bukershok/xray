@@ -1,3 +1,10 @@
+import { clickjacking } from './rules/clickjacking';
+import { csrfMissing } from './rules/csrf-missing';
+import { openRedirect } from './rules/open-redirect';
+import { personalDataToAnalytics } from './rules/personal-data-to-analytics';
+import { tokenLeak } from './rules/token-leak';
+import { trackersBeforeConsent } from './rules/trackers-before-consent';
+import { weakJwt } from './rules/weak-jwt';
 import { cookieRejected } from './rules/cookie-rejected';
 import { cookieWithheld } from './rules/cookie-withheld';
 import { corsBlocked } from './rules/cors-blocked';
@@ -30,4 +37,11 @@ export const RULES: readonly Rule[] = [
   passwordOverHttp,
   loginCookieNotSecure,
   missingHsts,
+  tokenLeak,
+  personalDataToAnalytics,
+  weakJwt,
+  openRedirect,
+  csrfMissing,
+  trackersBeforeConsent,
+  clickjacking,
 ];

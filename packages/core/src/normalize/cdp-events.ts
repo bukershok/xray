@@ -109,3 +109,9 @@ export const domStorageRemoved = z.object({
 export type RequestWillBeSent = z.infer<typeof requestWillBeSent>;
 export type RequestExtraInfo = z.infer<typeof requestExtraInfo>;
 export type ResponseExtraInfo = z.infer<typeof responseExtraInfo>;
+
+/** Xray's own event: the certificate chain of one origin, base64 DER, the server's own first. */
+export const certificateChainEvent = z.object({
+  origin: z.string(),
+  chain: z.array(z.string()),
+});

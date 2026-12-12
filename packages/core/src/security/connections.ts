@@ -8,11 +8,10 @@ import {
   signatureWords,
 } from './tls-words';
 import { partyOf, partyRank } from '../sites';
+import { CERT_WARN_DAYS, describeChain } from './certificates';
 import type { HostConnection, SecurityNote } from './types';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-/** A certificate this close to its end date is worth a look. */
-const CERT_WARN_DAYS = 14;
 
 function isEncrypted(url: string): boolean {
   return /^(https|wss):/i.test(url);
@@ -93,6 +92,17 @@ export function sentInTheClear(h: HostConnection): boolean {
   return !h.encrypted && !isLoopback(`http://${h.host}`);
 }
 
+/** Adds the certificate chain to each encrypted host, or why there is none. */
+function addChains(byHost: Map<string, HostConnection>, recording: Recording): void {
+  const chains = new Map((recording.certificates ?? []).map((c) => [hostOf(c.origin), c.chain]));
+  for (const entry of byHost.values()) {
+    if (!entry.tls) continue;
+    const chain = chains.get(entry.host);
+    if (chain) entry.chain = describeChain(chain, recording.endedAt);
+    else entry.chainMissing = recording.certificates ? 'not-given' : 'older-recording';
+  }
+}
+
 /** Groups every request by host and tells how each connection was protected. The site's own hosts come first. */
 export function listConnections(recording: Recording): HostConnection[] {
   const byHost = new Map<string, HostConnection>();
@@ -115,5 +125,6 @@ export function listConnections(recording: Recording): HostConnection[] {
     if (c.tls && !entry.tls) describeTls(entry, c.tls, ex.startedAt);
   }
   for (const entry of byHost.values()) entry.connections = connectionIds.get(entry.host)?.size ?? 0;
+  addChains(byHost, recording);
   return [...byHost.values()].sort((a, b) => partyRank(a.party) - partyRank(b.party));
 }

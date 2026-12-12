@@ -7,6 +7,8 @@ const PROTOCOL_INTRO: Record<SignInFlow['protocol'], string> = {
   oauth2:
     'OAuth 2.0: the app asks the login provider for permission to call APIs for you, and gets an access token.',
   password: 'A password form on the site itself, with no outside login provider.',
+  passkey:
+    'Passkey: instead of a password, your device keeps a private key made for this one site. To sign in, the site sends a one-time challenge, your device signs it after you unlock it (PIN, fingerprint or face), and the site checks the signature with the public key it saved. The private key never leaves your device, so there is nothing to steal from the site or to type into a fake one.',
   unknown: 'A sign-in Xray could not name.',
 };
 
@@ -22,7 +24,8 @@ function FlowCard({ flow, links }: { flow: SignInFlow; links: Links }) {
         )}
       </header>
       <p className="ins-intro">{PROTOCOL_INTRO[flow.protocol]}</p>
-      {(flow.appHost || flow.providerHost) && (
+      {/* A passkey's "provider" is your own device; show a route only when a service ran it. */}
+      {(flow.protocol === 'passkey' ? flow.providerHost : flow.appHost || flow.providerHost) && (
         <p className="ins-direction mono">
           {flow.appHost ?? 'app'} → {flow.providerHost ?? 'login provider'} →{' '}
           {flow.appHost ?? 'app'}

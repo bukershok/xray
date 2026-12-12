@@ -5,6 +5,7 @@ import { searchParamsOf } from '../sites';
 import { reportFor } from './fake-session';
 import { bodyParams, fragmentParams } from './params';
 import { EDGE_SCENARIOS } from './edge-scenarios';
+import { PASSKEY_SCENARIOS } from './passkey-scenarios';
 import { SCENARIOS } from './scenarios';
 
 /** Parameters whose values must never reach the report: it may only say they are present. */
@@ -53,6 +54,7 @@ const RECORDINGS: Array<[string, () => Recording]> = [
   ...FIXTURES.map((name): [string, () => Recording] => [name, () => loadFixture(name)]),
   ...Object.entries(SCENARIOS),
   ...Object.entries(EDGE_SCENARIOS),
+  ...Object.entries(PASSKEY_SCENARIOS),
 ];
 
 describe('sign-in report canary', () => {

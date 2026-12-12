@@ -3,7 +3,7 @@ import { hostOf } from '../sites';
 import { isWebAddress, originPath } from './params';
 import type { Signal } from './signals';
 
-export type Family = 'oauth' | 'saml' | 'password';
+export type Family = 'oauth' | 'saml' | 'password' | 'passkey';
 
 /** A sign-in being put together from its signals, before it is described. */
 export interface Draft {
@@ -141,6 +141,35 @@ function placeSamlResponse(drafts: Draft[], s: Extract<Signal, { kind: 'saml-res
   return draft;
 }
 
+type PasskeySignal = Extract<Signal, { kind: 'passkey-options' | 'passkey-answer' }>;
+
+function isPasskey(s: Signal): s is PasskeySignal {
+  return s.kind === 'passkey-options' || s.kind === 'passkey-answer';
+}
+
+/** The ceremony a passkey step is for, when known: register or sign in. */
+function ceremonyOf(s: PasskeySignal): string | undefined {
+  return s.kind === 'passkey-answer' ? s.answer.ceremony : s.options.ceremony;
+}
+
+/**
+ * A passkey step joins the latest passkey flow that has no answer yet and is not for the other
+ * ceremony. Each answer ends a flow, so every try is explained on its own. Passkey flows have no
+ * provider host here, so password posts and OAuth answers are never placed in them.
+ */
+function placePasskey(drafts: Draft[], s: PasskeySignal): Draft {
+  const ceremony = ceremonyOf(s);
+  const open = latest(drafts, (d) => {
+    if (d.family !== 'passkey' || d.answers.length) return false;
+    const asked = d.requests.filter(isPasskey).map(ceremonyOf).find(Boolean);
+    return !asked || !ceremony || asked === ceremony;
+  });
+  const draft = open ?? findOrCreate(drafts, `passkey ${drafts.length}`, { family: 'passkey' });
+  if (s.kind === 'passkey-answer') draft.answers.push(s);
+  else draft.requests.push(s);
+  return draft;
+}
+
 function place(drafts: Draft[], s: Signal): Draft | null {
   switch (s.kind) {
     case 'authorize':
@@ -155,6 +184,9 @@ function place(drafts: Draft[], s: Signal): Draft | null {
       return placeToken(drafts, s);
     case 'saml-response':
       return placeSamlResponse(drafts, s);
+    case 'passkey-options':
+    case 'passkey-answer':
+      return placePasskey(drafts, s);
   }
 }
 

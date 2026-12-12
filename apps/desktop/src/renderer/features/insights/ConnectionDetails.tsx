@@ -1,5 +1,6 @@
 import type { HostConnection } from '@xray/core';
 import { plural } from '../../format';
+import { CertificateChain } from './CertificateChain';
 import { Facts, Notes, StepLinks, type Links } from './parts';
 
 function certificateRows(c: NonNullable<HostConnection['certificate']>): Array<[string, string]> {
@@ -62,6 +63,14 @@ export function ConnectionDetails({ host: h, links }: { host: HostConnection; li
         <details className="ins-details">
           <summary>Certificate</summary>
           <Facts rows={certificateRows(h.certificate)} />
+        </details>
+      )}
+      {h.tls && (
+        <details className="ins-details">
+          <summary>
+            Certificate chain{h.chain ? ` (${plural(h.chain.length, 'certificate')})` : ''}
+          </summary>
+          <CertificateChain host={h} />
         </details>
       )}
       <Notes notes={h.notes} />

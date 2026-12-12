@@ -4,20 +4,29 @@ The Xray engine. Plain TypeScript, no Electron, so it can be tested and reused b
 
 It turns raw Chrome DevTools Protocol events into a recording, then explains it.
 
-| Folder       | Job                                                                            |
-| ------------ | ------------------------------------------------------------------------------ |
-| `model/`     | The recording format and its schemas. The one source of truth for event types. |
-| `normalize/` | Raw browser events to exchanges (one per request hop), cookies and storage.    |
-| `decode/`    | Cookies, JWTs, forms, SAML messages.                                           |
-| `sites/`     | Same site or third party.                                                      |
-| `knowledge/` | Plain-language reasons for cookie, CORS and network errors.                    |
-| `story/`     | Exchanges to numbered steps people can read, plus loop detection.              |
-| `findings/`  | Rules. One file each in `rules/`, listed in `registry.ts`.                     |
-| `compare/`   | Lines up two recordings and ranks the differences.                             |
-| `masking/`   | Hides secret values. Every export goes through here.                           |
-| `share/`     | The `.xray` share file: always masked, validated on import.                    |
+| Folder       | Job                                                                             |
+| ------------ | ------------------------------------------------------------------------------- |
+| `model/`     | The recording format and its schemas. The one source of truth for event types.  |
+| `normalize/` | Raw browser events to exchanges (one per request hop), cookies and storage.     |
+| `decode/`    | Cookies, JWTs, forms, SAML messages.                                            |
+| `sites/`     | Same site or third party.                                                       |
+| `knowledge/` | Plain-language reasons for cookie, CORS and network errors.                     |
+| `story/`     | Exchanges to numbered steps people can read, plus loop detection.               |
+| `findings/`  | Rules. One file each in `rules/`, listed in `registry.ts`.                      |
+| `compare/`   | Lines up two recordings and ranks the differences.                              |
+| `masking/`   | Hides secret values. Every export goes through here.                            |
+| `share/`     | The `.xray` share file: always masked, validated on import.                     |
+| `signin/`    | Which sign-in happened (OAuth, OIDC, SAML, password, passkey) and its stages.   |
+| `security/`  | Connections, certificates, headers, cookies, tokens, storage, session clock.    |
+| `apis/`      | The API calls a page made, grouped by host and path.                            |
+| `tech/`      | Technologies a site likely uses. One fingerprint file each.                     |
+| `insights/`  | Puts sign-in, security, APIs and tech together for one recording.               |
+| `har/`       | Opens a HAR file from browser developer tools as a recording.                   |
+| `report/`    | A Markdown report of a recording. Masks first.                                  |
+| `curl/`      | One request as cURL or raw HTTP, masked unless the person confirms real values. |
 
-Import only from `src/index.ts`.
+Import only from `src/index.ts`. The desktop window imports runtime values only from
+`src/view.ts`, which must stay free of Node.js modules.
 
 ```sh
 npx vitest run        # unit tests, from real recordings in test/fixtures

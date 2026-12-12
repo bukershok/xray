@@ -3,6 +3,7 @@ import type { RecordingSummary } from '../../../shared/ipc';
 import { Icon, Logo } from '../../components/Icon';
 import { dayGroup, formatClock, plural, shortcut } from '../../format';
 import { useStore } from '../../state/store';
+import { SettingsButton } from '../ask';
 import './sidebar.css';
 
 const STATUS_MARK: Record<RecordingSummary['status'], string> = {
@@ -145,6 +146,7 @@ export function Sidebar({ onNew }: { onNew: () => void }) {
           <Icon name="import" size={14} />
           Open shared recording
         </button>
+        <SettingsButton className="btn btn-ghost btn-sm foot-btn" />
         <p className="foot-note">
           <Icon name="lock" size={13} />
           Recordings stay on this computer, encrypted.

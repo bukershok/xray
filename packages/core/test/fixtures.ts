@@ -17,7 +17,19 @@ export const FIXTURES = [
   'tls-legacy-page',
 ] as const;
 
-export type FixtureName = (typeof FIXTURES)[number];
+/**
+ * Recorded from lab/privacy-lab.mjs, for the leak, passive security and privacy checks. Kept
+ * apart from FIXTURES for now: the tech detector's test expects nothing in FIXTURES, and these
+ * correctly show HSTS and Google Analytics.
+ */
+export const PRIVACY_FIXTURES = [
+  'leak-demo',
+  'passive-check-demo',
+  'consent-late',
+  'clean-shop',
+] as const;
+
+export type FixtureName = (typeof FIXTURES)[number] | (typeof PRIVACY_FIXTURES)[number];
 
 /** Loads a raw CDP capture recorded from the login lab (see lab/server.mjs). */
 export function loadFixture(name: FixtureName): Recording {

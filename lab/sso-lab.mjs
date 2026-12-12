@@ -35,7 +35,11 @@ function body(req) {
 }
 
 function html(res, title, inner, status = 200, headers = {}) {
-  res.writeHead(status, { 'Content-Type': 'text/html; charset=utf-8', ...headers });
+  res.writeHead(status, {
+    'Content-Type': 'text/html; charset=utf-8',
+    'X-Frame-Options': 'DENY',
+    ...headers,
+  });
   res.end(`<!doctype html><meta charset="utf-8"><title>${esc(title)}</title>
 <body style="font-family:system-ui;max-width:420px;margin:60px auto">${inner}</body>`);
 }

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { ApisView, SecurityView, SignInView, TechView } from '../insights';
+import { AskPanel } from '../ask';
 import type { ReviewModel } from '../../../shared/ipc';
 import { FindingsList } from './FindingsList';
 import { FlowMap } from './FlowMap';
@@ -132,5 +133,7 @@ export function TabContent({ ctx }: { ctx: TabContext }) {
       return <FindingsList analysis={analysis} onShowStep={ctx.show} />;
     case 'requests':
       return <RequestsTab ctx={ctx} />;
+    case 'ask':
+      return <AskPanel review={ctx.review} onShowStep={ctx.show} />;
   }
 }

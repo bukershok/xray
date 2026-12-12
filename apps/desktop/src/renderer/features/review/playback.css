@@ -1,0 +1,219 @@
+/* Playback of the flow map: the control bar, the caption, the step animation, and the clean
+   layout used while saving a video. --step-ms is how long one step shows, set from the speed. */
+.map-wrap {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  outline: none;
+}
+
+.playback-bar,
+.playback-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+}
+.playback-play {
+  min-width: 72px;
+}
+.playback-scrub {
+  flex: 1 1 120px;
+  min-width: 100px;
+  accent-color: var(--accent);
+}
+.playback-count {
+  min-width: 96px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+.playback-speeds {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.playback-speed {
+  height: 26px;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: transparent;
+  font-size: var(--text-sm);
+  color: var(--text-2);
+}
+.playback-speed-on {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.playback-teach {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  color: var(--text-2);
+}
+.playback-notice {
+  border-color: var(--accent-line);
+}
+.playback-notice > span {
+  flex: 1;
+  font-size: var(--text-sm);
+}
+.playback-notice-status {
+  color: var(--text-2);
+}
+
+/* The caption: the story's own words for the step that is showing. */
+.playback-caption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 112px;
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+}
+.playback-caption p {
+  margin: 0;
+}
+.playback-caption-problem {
+  border-left-color: var(--critical);
+  animation: playback-flash calc(var(--step-ms) / 4) var(--ease) 2;
+}
+.playback-caption-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+.playback-caption-kind {
+  font-weight: 600;
+  color: var(--text-2);
+}
+.playback-caption-title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.playback-caption-note {
+  font-size: var(--text-lg);
+  color: var(--text-2);
+}
+.playback-tone-bad {
+  color: var(--critical-ink);
+}
+.playback-tone-warn {
+  color: var(--warning-ink);
+}
+.playback-tone-good {
+  color: var(--good-ink);
+}
+.playback-caption-lesson {
+  font-size: var(--text-base);
+  color: var(--accent);
+}
+
+/* The map while playing: later steps wait hidden, the current one is drawn. */
+.map-hidden {
+  visibility: hidden;
+}
+.map-row-now,
+.map-row-now:hover {
+  background: var(--accent-soft);
+  border-left-color: var(--accent);
+  animation: map-appear calc(var(--step-ms) / 6) var(--ease) both;
+}
+.map-row-now.map-row-critical {
+  background: var(--critical-soft);
+  border-left-color: var(--critical);
+  animation: map-flash calc(var(--step-ms) / 4) var(--ease) 2;
+}
+.map-hop-now .map-line {
+  transform-origin: left center;
+  animation: map-draw calc(var(--step-ms) / 3) var(--ease) both;
+}
+.map-hop-back.map-hop-now .map-line {
+  transform-origin: right center;
+}
+.map-hop-now .map-node {
+  animation: map-pulse calc(var(--step-ms) / 3) var(--ease) both;
+}
+.map-hop-now .map-hop-label {
+  animation: map-appear calc(var(--step-ms) / 3) var(--ease) both;
+}
+
+@keyframes map-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes map-pulse {
+  from {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.6);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes map-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes map-flash {
+  50% {
+    background: var(--critical-line);
+  }
+}
+@keyframes playback-flash {
+  50% {
+    background: var(--critical-soft);
+    border-color: var(--critical-line);
+  }
+}
+
+/* The clean layout recorded into a video: map, caption and a small mark, with the video's own
+   shape, over the whole window. */
+.map-presenting {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  margin: auto;
+  width: min(100vw, calc(100vh * var(--video-ratio)));
+  height: min(100vh, calc(100vw / var(--video-ratio)));
+  padding: var(--space-6) var(--space-6) var(--space-8);
+  background: var(--bg);
+  box-shadow: 0 0 0 100vmax var(--bg);
+  /* No hover marks in the video. */
+  pointer-events: none;
+}
+.map-presenting .map {
+  scrollbar-width: none;
+}
+.map-watermark {
+  position: absolute;
+  right: var(--space-6);
+  bottom: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}

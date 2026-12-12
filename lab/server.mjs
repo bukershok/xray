@@ -40,7 +40,12 @@ function readBody(req) {
 }
 
 function page(res, title, body, status = 200, headers = {}) {
-  res.writeHead(status, { 'Content-Type': 'text/html; charset=utf-8', ...headers });
+  // Every lab page refuses to be framed, so only the bugs each demo is about show up as findings.
+  res.writeHead(status, {
+    'Content-Type': 'text/html; charset=utf-8',
+    'X-Frame-Options': 'DENY',
+    ...headers,
+  });
   res.end(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title>
 <style>body{font-family:system-ui;background:#f4f6f9;color:#1b2430;display:grid;place-items:center;min-height:90vh;margin:0}
 main{background:#fff;padding:32px 40px;border-radius:14px;box-shadow:0 2px 12px #0001;max-width:420px}
@@ -243,6 +248,7 @@ function appHandler(app) {
       case '/storage-demo':
         res.writeHead(200, {
           'Content-Type': 'text/html; charset=utf-8',
+          'X-Frame-Options': 'DENY',
           'Set-Cookie': [
             `auth_hint=${randomBytes(8).toString('hex')}; Path=/; Max-Age=3600`,
             `tracker=1; Path=/; SameSite=None`,

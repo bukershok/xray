@@ -28,3 +28,16 @@ export function yesNo(value: boolean): string {
 export function times(count: number): string {
   return count === 1 ? 'once' : `${count} times`;
 }
+
+/** Stage labels of a passkey (WebAuthn) ceremony. */
+export const PASSKEY_STAGE = {
+  options: 'Site sends the passkey options',
+  create: 'Your device creates the passkey',
+  use: 'Your device uses the passkey',
+  answer: 'Browser sends the signed answer',
+  signIn: 'Site checks it and signs you in',
+  save: 'Site checks it and saves the passkey',
+} as const;
+
+/** HTTP status codes from here up mean the server refused or failed. */
+export const FIRST_ERROR_STATUS = 400;

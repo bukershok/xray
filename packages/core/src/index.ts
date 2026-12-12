@@ -75,3 +75,14 @@ export {
 } from './har';
 export { markdownReport } from './report';
 export { curlCommand, rawHttpRequest, type CopyOptions } from './curl';
+export { CERTIFICATE_CHAIN_EVENT, MAX_CHAIN_CERTIFICATES, MAX_CHAIN_ORIGINS } from './normalize';
+export type {
+  ChainLink,
+  ChainRole,
+  ClockItem,
+  ClockKind,
+  ClockStatus,
+  ClockTick,
+  SessionClock,
+  TokenUse,
+} from './security';

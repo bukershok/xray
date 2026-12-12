@@ -19,7 +19,7 @@ localStorage.setItem('access_token', '${LAB_JWT}');
 fetch('/api/me', { headers: { Authorization: 'Bearer ${LAB_JWT}' } });
 </script>`;
 
-function makeCertificate() {
+export function makeCertificate() {
   const dir = mkdtempSync(join(tmpdir(), 'xray-tls-lab-'));
   const key = join(dir, 'key.pem');
   const cert = join(dir, 'cert.pem');

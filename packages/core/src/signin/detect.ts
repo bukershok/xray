@@ -5,6 +5,7 @@ import { groupSignals, type Draft } from './drafts';
 import { times } from './labels';
 import { oauthFlow } from './oauth-flow';
 import { addProviderPages } from './pages';
+import { passkeyFlow } from './passkey-flow';
 import { passwordFlow } from './password-flow';
 import { samlFlow } from './saml-flow';
 import { scanSignals } from './signals';
@@ -57,6 +58,8 @@ function describeDraft(draft: Draft): SignInFlow {
       return samlFlow(draft);
     case 'password':
       return passwordFlow(draft);
+    case 'passkey':
+      return passkeyFlow(draft);
   }
 }
 

@@ -1,6 +1,8 @@
 import { contextBridge, ipcRenderer, webUtils } from 'electron';
 import { EVENTS } from '../shared/channels';
 import type { Channel, LiveState, MenuCommand, XrayApi } from '../shared/ipc';
+import { AI_EVENTS } from '../shared/channels';
+import type { AiDelta } from '../shared/ipc';
 
 const invoke = <T>(channel: Channel, input?: unknown) =>
   ipcRenderer.invoke(channel, input) as Promise<T>;
@@ -31,8 +33,16 @@ const api: XrayApi = {
   forward: () => invoke('capture:forward'),
   reload: () => invoke('capture:reload'),
   setBrowserBounds: (bounds) => invoke('capture:bounds', bounds),
+  saveVideo: (input) => invoke('video:save', input),
   onCapture: (listener) => subscribe<LiveState>(EVENTS.capture, listener),
   onMenu: (listener) => subscribe<MenuCommand>(EVENTS.menu, listener),
+  getAiSettings: () => invoke('ai:settings-get'),
+  saveAiSettings: (input) => invoke('ai:settings-set', input),
+  removeAiKey: () => invoke('ai:remove-key'),
+  ask: (input) => invoke('ai:ask', input),
+  cancelAsk: () => invoke('ai:cancel'),
+  aiContextPreview: (recordingId) => invoke('ai:context-preview', { recordingId }),
+  onAiDelta: (listener) => subscribe<AiDelta>(AI_EVENTS.delta, listener),
   platform: process.platform,
 };
 

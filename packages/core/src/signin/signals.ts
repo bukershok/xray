@@ -8,6 +8,11 @@ import type { Exchange, Recording } from '../model';
 import { searchParamsOf } from '../sites';
 import { ANSWER_PARAMS } from './labels';
 import { bodyParams, fragmentParams, hasPasswordField } from './params';
+import {
+  passkeySignal,
+  type PasskeyAnswerSignal,
+  type PasskeyOptionsSignal,
+} from './passkey-signals';
 
 export type SamlBinding = 'redirect' | 'POST';
 export type AnswerCarrier = 'query' | 'fragment' | 'form';
@@ -38,7 +43,9 @@ export type Signal =
       params: URLSearchParams;
       binding: SamlBinding;
       facts: SamlResponseFacts | null;
-    };
+    }
+  | PasskeyOptionsSignal
+  | PasskeyAnswerSignal;
 
 export type SamlRequestSignal = Extract<Signal, { kind: 'saml-request' }>;
 export type SamlResponseSignal = Extract<Signal, { kind: 'saml-response' }>;
@@ -76,6 +83,8 @@ function samlSignal(ex: Exchange, body: URLSearchParams | null): Signal | null {
 
 /** Sorts one exchange. The order matters: a login form that carries a SAML request is a sign-in. */
 function classify(ex: Exchange): Signal | null {
+  const passkey = passkeySignal(ex);
+  if (passkey) return passkey;
   const body = ex.method === 'POST' ? bodyParams(ex) : null;
   if (body?.has('SAMLResponse')) return samlSignal(ex, body);
   // The password grant carries a password too, but it is a token request.

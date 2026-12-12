@@ -54,6 +54,42 @@ export const tlsSchema = z.object({
   certificate: certificateSchema,
 });
 
+/**
+ * One certificate of the chain the server sent, as a short summary. The certificate itself is not
+ * kept. Public data: anyone who connects gets the same chain.
+ */
+export const chainCertificateSchema = z.object({
+  /** Common name (CN) and organization (O) of who it was issued to. */
+  subjectName: z.string().optional(),
+  subjectOrg: z.string().optional(),
+  /** Common name and organization of who signed it. */
+  issuerName: z.string().optional(),
+  issuerOrg: z.string().optional(),
+  /** Milliseconds since 1970. */
+  validFrom: z.number(),
+  validTo: z.number(),
+  /** True for an authority: it may sign other certificates. */
+  isCA: z.boolean(),
+  /** e.g. rsa, ec, ed25519 */
+  keyType: z.string(),
+  /** Key length, for RSA. */
+  keyBits: z.number().int().optional(),
+  /** Named curve, for EC, e.g. prime256v1. */
+  keyCurve: z.string().optional(),
+  /** e.g. sha256WithRSAEncryption */
+  signatureAlgorithm: z.string().optional(),
+  /** SHA-256 fingerprint, hex pairs joined by colons. */
+  sha256: z.string(),
+  /** Issued by itself and signed with its own key. */
+  selfSigned: z.boolean(),
+});
+
+/** The chain one origin's server sent: its own certificate first, then the ones that signed it. */
+export const certificateChainSchema = z.object({
+  origin: z.string(),
+  chain: z.array(chainCertificateSchema),
+});
+
 export const connectionSchema = z.object({
   /** The browser's id for the network connection. Requests with the same id share it. */
   id: z.string().optional(),
@@ -142,6 +178,8 @@ export const recordingSchema = z.object({
   exchanges: z.array(exchangeSchema),
   storage: z.array(storageItemSchema),
   downloads: z.array(downloadSchema),
+  /** Certificate chains by origin. Added in later versions: older recordings have none. */
+  certificates: z.array(certificateChainSchema).optional(),
 });
 
 export type SentCookie = z.infer<typeof sentCookieSchema>;
@@ -154,3 +192,5 @@ export type Recording = z.infer<typeof recordingSchema>;
 export type Connection = z.infer<typeof connectionSchema>;
 export type TlsDetails = z.infer<typeof tlsSchema>;
 export type Certificate = z.infer<typeof certificateSchema>;
+export type ChainCertificate = z.infer<typeof chainCertificateSchema>;
+export type CertificateChain = z.infer<typeof certificateChainSchema>;

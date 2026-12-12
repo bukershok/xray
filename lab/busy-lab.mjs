@@ -25,6 +25,7 @@ export function busyHandler(req, res, url) {
   if (p === '/busy') {
     res.writeHead(200, {
       'Content-Type': 'text/html; charset=utf-8',
+      'X-Frame-Options': 'DENY',
       'Set-Cookie': [
         'sess_busy=lab-session-value-1234567890; Path=/; Max-Age=31536000',
         'auth_busy=lab-auth-value-1234567890; Path=/; Max-Age=7776000',
@@ -49,7 +50,7 @@ export function busyHandler(req, res, url) {
     return true;
   }
   if (p === '/busy/done') {
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'X-Frame-Options': 'DENY' });
     res.end('<!doctype html><title>Done</title><p id="busy-done">Done.</p>');
     return true;
   }

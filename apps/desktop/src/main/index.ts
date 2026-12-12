@@ -2,6 +2,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { app, BrowserWindow, nativeTheme, shell } from 'electron';
 import { registerHandlers } from './ipc/handlers';
+import { allowOnlySelfCapture } from './ipc/video';
 import { buildMenu } from './menu';
 import { keychainKeyProvider, testKeyProvider } from './store/key-provider';
 import { RecordingsStore } from './store/recordings-store';
@@ -42,7 +43,8 @@ function createWindow(): void {
     if (/^https:\/\//.test(url)) void shell.openExternal(url);
     return { action: 'deny' };
   });
-  wc.session.setPermissionRequestHandler((_w, _p, cb) => cb(false));
+  // Refuses every permission, except the window recording itself for a flow map video.
+  allowOnlySelfCapture(mainWindow);
   mainWindow.once('ready-to-show', () => mainWindow?.show());
 
   if (dev && process.env.ELECTRON_RENDERER_URL)

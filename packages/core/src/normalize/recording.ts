@@ -1,4 +1,5 @@
 import type { Download, RawCapture, Recording, RecordingMode } from '../model';
+import { buildCertificates } from './certificates';
 import { buildExchanges } from './exchanges';
 import { buildStorage } from './storage';
 
@@ -22,5 +23,6 @@ export function buildRecording(capture: RawCapture, meta: RecordingMeta): Record
     exchanges: buildExchanges(capture.events),
     storage: buildStorage(capture.events),
     downloads: meta.downloads ?? [],
+    certificates: buildCertificates(capture.events),
   };
 }
