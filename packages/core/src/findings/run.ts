@@ -10,7 +10,12 @@ export function runRules(
   story: Story,
   rules: readonly Rule[] = RULES,
 ): Finding[] {
-  const ctx = { recording, story, exchanges: recording.exchanges };
+  const ctx = {
+    recording,
+    story,
+    exchanges: recording.exchanges,
+    extensionExchanges: recording.extensionExchanges ?? [],
+  };
   return rules
     .flatMap((rule) => rule.run(ctx))
     .sort((a, b) => ORDER[a.severity] - ORDER[b.severity] || b.priority - a.priority);

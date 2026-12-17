@@ -11,11 +11,13 @@ import {
 export { MAX_VIDEO_BYTES };
 import type {
   Analysis,
+  BrowserKind,
   Comparison,
   DecodedItem,
   Insights,
   MaskSummary,
   Recording,
+  SessionKind,
   Step,
   Story,
 } from '@xray/core';
@@ -77,6 +79,19 @@ export const askInput = z.object({
 });
 export const recordingIdInput = z.object({ recordingId: z.string().min(1).max(100) });
 
+/** A tab of the Xray browser, by the id Chrome gave it. Main accepts only ids from its own list. */
+export const recordTabInput = z.object({
+  tabId: z.string().regex(/^[0-9A-Fa-f]{8,64}$/),
+  /** Load the page again at the start, so the recording begins with the page itself. */
+  reload: z.boolean(),
+  name: z.string().max(200).optional(),
+});
+export const recordUrlInput = z.object({
+  url: z.string().min(1).max(4096),
+  name: z.string().max(200).optional(),
+});
+export const hideAutomationInput = z.object({ on: z.boolean() });
+
 /** Invoke channels: name → [input schema or null]. */
 export const CHANNELS = {
   'recordings:list': null,
@@ -104,6 +119,14 @@ export const CHANNELS = {
   'ai:ask': askInput,
   'ai:cancel': null,
   'ai:context-preview': recordingIdInput,
+  'chrome:status': null,
+  'chrome:open': null,
+  'chrome:extensions': null,
+  'chrome:hide-automation': hideAutomationInput,
+  'chrome:record-tab': recordTabInput,
+  'chrome:record-clean': recordUrlInput,
+  'chrome:pick-extension': null,
+  'chrome:record-extension': recordUrlInput,
 } as const;
 
 export type Channel = keyof typeof CHANNELS;
@@ -151,6 +174,11 @@ export interface CompareModel {
 export interface LiveState {
   active: boolean;
   mode: Recording['mode'];
+  /** Where the recording runs. The Xray browser has its own window, so the app shows no page. */
+  browserKind: BrowserKind;
+  sessionKind?: SessionKind;
+  /** True when the recorded tab, or the browser, was closed. The recording can still be saved. */
+  ended?: boolean;
   url: string;
   title: string;
   loading: boolean;
@@ -195,6 +223,46 @@ export interface AiDelta {
   text: string;
 }
 
+export interface ChromeTab {
+  id: string;
+  title: string;
+  url: string;
+}
+/** An extension folder chosen for a test. The window never learns where the folder is. */
+export interface PickedExtension {
+  name: string;
+  version: string;
+  permissions: string[];
+  sites: string[];
+}
+export type PickExtensionResult =
+  { picked: false; error?: string } | { picked: true; extension: PickedExtension };
+/** One extension of the Xray browser. Read-only: it is managed in Chrome itself. */
+export interface InstalledExtension {
+  id: string;
+  name: string;
+  version: string;
+  description: string;
+  permissions: string[];
+  sites: string[];
+  incognito: boolean;
+  byPolicy: boolean;
+  enabled: boolean;
+}
+/** What the window may know about the Xray browser. */
+export interface ChromeStatus {
+  /** False when Google Chrome is not installed on this computer. */
+  installed: boolean;
+  /** True when an organization manages Chrome here. Null when Xray cannot tell. */
+  managed: boolean | null;
+  running: boolean;
+  /** Open tabs that can be recorded. Empty while the browser is closed. */
+  tabs: ChromeTab[];
+  /** The setting "For sites that block automated browsers". Used at the next start. */
+  hideAutomation: boolean;
+  picked: PickedExtension | null;
+}
+
 /** What the window can call. Implemented by the preload script. */
 export interface XrayApi {
   listRecordings(): Promise<RecordingSummary[]>;
@@ -225,5 +293,14 @@ export interface XrayApi {
   cancelAsk(): Promise<void>;
   aiContextPreview(recordingId: string): Promise<AiContextPreview>;
   onAiDelta(listener: (delta: AiDelta) => void): () => void;
+  chromeStatus(): Promise<ChromeStatus>;
+  openChrome(): Promise<ChromeStatus>;
+  chromeExtensions(): Promise<InstalledExtension[]>;
+  setHideAutomation(on: boolean): Promise<ChromeStatus>;
+  recordTab(input: z.infer<typeof recordTabInput>): Promise<void>;
+  recordClean(input: z.infer<typeof recordUrlInput>): Promise<void>;
+  pickExtension(): Promise<PickExtensionResult>;
+  recordExtension(input: z.infer<typeof recordUrlInput>): Promise<void>;
+  onChrome(listener: (status: ChromeStatus) => void): () => void;
   platform: string;
 }

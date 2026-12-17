@@ -14,6 +14,16 @@ const ASSET_TYPES = new Set([
   'TextTrack',
 ]);
 
+/**
+ * Chrome asks every site for /favicon.ico by itself, for the tab's icon. Most sites answer 404.
+ * The page did not ask for it, so it is not a step.
+ */
+function isFaviconProbe(ex: Exchange): boolean {
+  return (
+    ex.resourceType === 'Other' && ex.initiatorType === 'other' && /\/favicon\.ico$/.test(ex.url)
+  );
+}
+
 export function isDocument(ex: Exchange): boolean {
   return ex.resourceType === 'Document' && !IGNORED_SCHEMES.test(ex.url);
 }
@@ -24,6 +34,7 @@ export function isDocument(ex: Exchange): boolean {
  */
 function isNotableCall(ex: Exchange, firstCookie: boolean): boolean {
   if (ex.resourceType === 'Preflight' || IGNORED_SCHEMES.test(ex.url)) return false;
+  if (isFaviconProbe(ex)) return false;
   if (ex.failure && !ex.failure.canceled) return true;
   if ((ex.response?.status ?? 0) >= 400) return true;
   if (ASSET_TYPES.has(ex.resourceType)) return false;

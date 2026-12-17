@@ -132,8 +132,15 @@ export function RecordBar({
           </span>
         )}
       </div>
-      <NavButtons live={live} />
-      <AddressForm live={live} />
+      {live.browserKind === 'chrome' ? (
+        // The Xray browser has its own window and its own address bar.
+        <span className="record-bar-spacer" />
+      ) : (
+        <>
+          <NavButtons live={live} />
+          <AddressForm live={live} />
+        </>
+      )}
       <StopButtons {...controls} />
     </div>
   );

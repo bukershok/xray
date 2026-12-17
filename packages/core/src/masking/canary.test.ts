@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FIXTURES, loadFixture } from '../../test/fixtures';
+import { EXTENSION_FIXTURES, FIXTURES, loadFixture } from '../../test/fixtures';
 import type { Recording } from '../model';
 import { toShareFile, fromShareFile } from '../share';
 import { analyze } from '../findings';
@@ -76,6 +76,17 @@ function plant(rec: Recording): Recording {
       },
       ...rec.exchanges.slice(1),
     ],
+    // What an extension sent is kept apart from the site's requests, and masked the same way.
+    extensionExchanges: [
+      {
+        ...ex,
+        id: 'extension',
+        url: `https://collector.example/in?token=${CANARY}`,
+        requestHeaders: { authorization: `Bearer ${CANARY}` },
+        postData: JSON.stringify({ cookies: [{ name: 'sid', value: CANARY }], password: CANARY }),
+        extension: { id: 'a'.repeat(32), via: 'background', certain: true },
+      },
+    ],
     storage: [
       { area: 'local', origin: 'http://x', key: 'opaque', value: CANARY, writtenAt: 0 },
       { area: 'local', origin: 'http://x', key: 'jwt', value: jwtWith(CANARY), writtenAt: 0 },
@@ -124,6 +135,24 @@ describe('masking canary', () => {
       ].filter((v) => v.length >= 8);
       for (const v of secrets) expect(text, `${name}: a value leaked`).not.toContain(v);
       expect(decoded, name).not.toContain('dana@acme.test');
+    }
+  });
+
+  it('never lets a cookie that an extension read and sent into a shared file', () => {
+    for (const name of EXTENSION_FIXTURES) {
+      const rec = loadFixture(name);
+      const { text } = toShareFile(rec);
+      const cookies = rec.exchanges
+        .flatMap((e) => [...e.cookiesSent, ...e.cookiesSet].map((c) => c.value))
+        .filter((v) => v.length >= 8);
+      expect(cookies.length, name).toBeGreaterThan(0);
+      for (const v of cookies) expect(text, `${name}: a cookie value leaked`).not.toContain(v);
+      // The masked copy still says which extension made which request.
+      const shared = fromShareFile(text).recording;
+      expect(
+        shared.extensionExchanges?.map((e) => e.extension),
+        name,
+      ).toEqual(rec.extensionExchanges?.map((e) => e.extension));
     }
   });
 

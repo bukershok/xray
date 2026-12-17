@@ -1,5 +1,6 @@
 import type { BrowserWindow } from 'electron';
 import { EVENTS } from '../../shared/channels';
+import type { CaptureSlot } from '../capture/active';
 import { CaptureSession } from '../capture/session';
 import { normalizeStartUrl } from '../capture/url';
 import type { RecordingsStore } from '../store/recordings-store';
@@ -9,8 +10,10 @@ import { handle } from './register';
 export function registerCaptureHandlers(
   win: () => BrowserWindow | undefined,
   store: RecordingsStore,
+  slot: CaptureSlot,
 ): void {
-  let capture: CaptureSession | undefined;
+  /** The built-in browser, when that is where the recording runs. Only it can be steered. */
+  const builtIn = () => (slot.current instanceof CaptureSession ? slot.current : undefined);
 
   const send = (channel: string, payload: unknown) => {
     const w = win();
@@ -22,17 +25,17 @@ export function registerCaptureHandlers(
     if (!w) throw new Error('The app window is not open.');
     const target = normalizeStartUrl(input.url);
     if ('error' in target) throw new Error(target.error);
-    await capture?.close();
-    capture = await CaptureSession.start(w, { ...input, url: target.url }, (state) =>
+    await slot.current?.close();
+    slot.current = await CaptureSession.start(w, { ...input, url: target.url }, (state) =>
       send(EVENTS.capture, state),
     );
-    send(EVENTS.capture, capture.live());
+    send(EVENTS.capture, slot.current.live());
   });
 
   handle(win, 'capture:stop', async () => {
-    if (!capture) throw new Error('No recording is running.');
-    const current = capture;
-    capture = undefined;
+    if (!slot.current) throw new Error('No recording is running.');
+    const current = slot.current;
+    slot.current = undefined;
     // Read the last live state before stop() destroys the browser view.
     const last = current.live();
     const recording = await current.stop();
@@ -41,17 +44,18 @@ export function registerCaptureHandlers(
   });
 
   handle(win, 'capture:cancel', async () => {
-    await capture?.close();
-    capture = undefined;
+    const current = slot.current;
+    slot.current = undefined;
+    await current?.close();
   });
 
   handle(win, 'capture:navigate', ({ url }) => {
     const target = normalizeStartUrl(url);
     if ('error' in target) throw new Error(target.error);
-    capture?.navigate(target.url);
+    builtIn()?.navigate(target.url);
   });
-  handle(win, 'capture:back', () => capture?.back());
-  handle(win, 'capture:forward', () => capture?.forward());
-  handle(win, 'capture:reload', () => capture?.reload());
-  handle(win, 'capture:bounds', (bounds) => capture?.setBounds(bounds));
+  handle(win, 'capture:back', () => builtIn()?.back());
+  handle(win, 'capture:forward', () => builtIn()?.forward());
+  handle(win, 'capture:reload', () => builtIn()?.reload());
+  handle(win, 'capture:bounds', (bounds) => builtIn()?.setBounds(bounds));
 }

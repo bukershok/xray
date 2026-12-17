@@ -1,15 +1,18 @@
 import { useMemo, useState } from 'react';
-import type { Exchange, Story } from '@xray/core';
+import type { Exchange, RecordedExtension, Story } from '@xray/core';
+import { ExtensionMark } from './ExtensionMark';
 import './requests.css';
 
 function RequestRow({
   e,
+  extensionName,
   stepIndex,
   selected,
   startedAt,
   onSelect,
 }: {
   e: Exchange;
+  extensionName?: string;
   stepIndex?: number;
   selected: boolean;
   startedAt: number;
@@ -28,6 +31,7 @@ function RequestRow({
       </span>
       <span className="req-method mono">{e.method}</span>
       <span className="req-url mono" title={e.url}>
+        <ExtensionMark e={e} name={extensionName} />
         {e.url.replace(/^https?:\/\//, '')}
       </span>
       <span className="req-type">{e.resourceType}</span>
@@ -51,6 +55,7 @@ const KINDS = {
       (e.response?.status ?? 0) >= FAILED_FROM || (!!e.failure && !e.failure.canceled),
   },
   sent: { label: 'Sent data', keep: (e: Exchange) => !!e.postData },
+  extension: { label: 'By extensions', keep: (e: Exchange) => !!e.extension },
 } as const;
 type Kind = keyof typeof KINDS;
 
@@ -67,10 +72,18 @@ function useFiltered(exchanges: Exchange[], filter: string, kind: Kind): Exchang
   }, [exchanges, filter, kind]);
 }
 
-function KindButtons({ kind, onChange }: { kind: Kind; onChange: (k: Kind) => void }) {
+function KindButtons({
+  kind,
+  kinds,
+  onChange,
+}: {
+  kind: Kind;
+  kinds: Kind[];
+  onChange: (k: Kind) => void;
+}) {
   return (
     <div className="req-kinds" role="group" aria-label="Show">
-      {(Object.keys(KINDS) as Kind[]).map((k) => (
+      {kinds.map((k) => (
         <button
           key={k}
           type="button"
@@ -85,38 +98,56 @@ function KindButtons({ kind, onChange }: { kind: Kind; onChange: (k: Kind) => vo
   );
 }
 
+function FilterInput({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  return (
+    <>
+      <label htmlFor="req-filter" className="visually-hidden">
+        Filter requests
+      </label>
+      <input
+        id="req-filter"
+        className="input"
+        placeholder="Filter by address, method, type or status"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      />
+    </>
+  );
+}
+
 export function RequestsTable({
   exchanges,
+  extensions,
   story,
   selectedId,
   startedAt,
+  startWithExtensions,
   onSelect,
 }: {
   exchanges: Exchange[];
+  extensions: RecordedExtension[];
+  /** Opens with only the requests of extensions shown. */
+  startWithExtensions?: boolean;
   story: Story;
   selectedId?: string;
   startedAt: number;
   onSelect: (id: string) => void;
 }) {
   const [filter, setFilter] = useState('');
-  const [kind, setKind] = useState<Kind>('all');
+  const [kind, setKind] = useState<Kind>(startWithExtensions ? 'extension' : 'all');
   const steps = useMemo(() => new Map(story.steps.map((s) => [s.id, s.index])), [story]);
   const rows = useFiltered(exchanges, filter, kind);
+  const names = useMemo(() => new Map(extensions.map((x) => [x.id, x.name])), [extensions]);
+  // The extension filter shows only when an extension made a request.
+  const kinds = (Object.keys(KINDS) as Kind[]).filter(
+    (k) => k !== 'extension' || exchanges.some((e) => e.extension),
+  );
 
   return (
     <div className="requests">
       <div className="requests-bar">
-        <label htmlFor="req-filter" className="visually-hidden">
-          Filter requests
-        </label>
-        <input
-          id="req-filter"
-          className="input"
-          placeholder="Filter by address, method, type or status"
-          value={filter}
-          onChange={(e) => setFilter(e.target.value)}
-        />
-        <KindButtons kind={kind} onChange={setKind} />
+        <FilterInput value={filter} onChange={setFilter} />
+        <KindButtons kind={kind} kinds={kinds} onChange={setKind} />
         <span className="requests-count mono">
           {rows.length} / {exchanges.length}
         </span>
@@ -126,6 +157,7 @@ export function RequestsTable({
           <RequestRow
             key={e.id}
             e={e}
+            extensionName={e.extension && names.get(e.extension.id)}
             stepIndex={steps.get(e.id)}
             selected={e.id === selectedId}
             startedAt={startedAt}

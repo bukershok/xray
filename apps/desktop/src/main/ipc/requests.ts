@@ -1,5 +1,5 @@
 import { clipboard, type BrowserWindow } from 'electron';
-import { curlCommand, rawHttpRequest } from '@xray/core';
+import { curlCommand, everyExchange, rawHttpRequest } from '@xray/core';
 import type { RecordingsStore } from '../store/recordings-store';
 import { handle } from './register';
 
@@ -12,7 +12,7 @@ export function registerRequestHandlers(
   store: RecordingsStore,
 ): void {
   handle(win, 'request:copy', async ({ id, exchangeId, format, real }) => {
-    const exchange = (await store.load(id)).exchanges.find((e) => e.id === exchangeId);
+    const exchange = everyExchange(await store.load(id)).find((e) => e.id === exchangeId);
     if (!exchange) throw new Error('That request is not in this recording.');
     const build = format === 'curl' ? curlCommand : rawHttpRequest;
     clipboard.writeText(build(exchange, { real }));

@@ -40,11 +40,20 @@ const response = z.object({
 
 export type CdpResponse = z.infer<typeof response>;
 
+const callFrames = z.array(z.object({ url: z.string() })).default([]);
+/** The script call stack that started a request, and the stack that scheduled that script. */
+const initiatorStack = z.object({
+  callFrames,
+  parent: z.object({ callFrames }).optional(),
+});
+
 export const requestWillBeSent = z.object({
   requestId: z.string(),
   wallTime: z.number(),
   type: z.string().default('Other'),
-  initiator: z.object({ type: z.string(), url: z.string().optional() }).default({ type: 'other' }),
+  initiator: z
+    .object({ type: z.string(), url: z.string().optional(), stack: initiatorStack.optional() })
+    .default({ type: 'other' }),
   request: z.object({
     url: z.string(),
     method: z.string(),

@@ -1,3 +1,5 @@
+import type { SessionKind } from '@xray/core';
+import { canRecordAgain, sessionKindLabel } from '../chrome';
 import { useEffect, useState } from 'react';
 import { api, errorText } from '../../api';
 import { Icon } from '../../components/Icon';
@@ -80,18 +82,20 @@ function StatusChip({ review }: { review: ReviewModel }) {
   );
 }
 
-function RecordAgainButton({ id }: { id: string }) {
+function RecordAgainButton({ id, sessionKind }: { id: string; sessionKind?: SessionKind }) {
   const { state, recordAgain } = useStore();
   const summary = state.recordings.find((r) => r.id === id);
   return (
     <button
       className="btn btn-sm"
-      onClick={() => summary && void recordAgain(summary)}
-      disabled={!summary || summary.imported}
+      onClick={() => summary && void recordAgain(summary, sessionKind)}
+      disabled={!summary || summary.imported || !canRecordAgain(sessionKind)}
       title={
         summary?.imported
           ? 'A shared copy has its addresses masked, so it cannot be recorded again.'
-          : 'Record the same address again, then compare the new run with this one.'
+          : !canRecordAgain(sessionKind)
+            ? 'To record this again, start a new recording in the Xray browser. Then use Compare.'
+            : 'Record the same address again, then compare the new run with this one.'
       }
     >
       <Icon name="reload" size={14} />
@@ -159,11 +163,11 @@ function MoreActions({ id }: { id: string }) {
   );
 }
 
-function ReviewActions({ id }: { id: string }) {
+function ReviewActions({ id, sessionKind }: { id: string; sessionKind?: SessionKind }) {
   const { exportCurrent } = useStore();
   return (
     <div className="review-actions no-drag">
-      <RecordAgainButton id={id} />
+      <RecordAgainButton id={id} sessionKind={sessionKind} />
       <button
         className="btn btn-sm"
         onClick={() => void exportCurrent(id)}
@@ -193,6 +197,14 @@ export function ReviewHeader({ review }: { review: ReviewModel }) {
               Shared copy, values masked
             </span>
           )}
+          {recording.browserKind === 'chrome' && (
+            <span
+              className="chip"
+              title="Recorded in the Xray browser: your installed Chrome, with its extensions."
+            >
+              {sessionKindLabel(recording.sessionKind)}
+            </span>
+          )}
           {recording.mode === 'restricted' && (
             <span className="chip chip-warning">
               <Icon name="shield" size={12} />
@@ -206,7 +218,7 @@ export function ReviewHeader({ review }: { review: ReviewModel }) {
           {formatDateTime(recording.startedAt)}
         </p>
       </div>
-      <ReviewActions id={summary.id} />
+      <ReviewActions id={summary.id} sessionKind={recording.sessionKind} />
     </header>
   );
 }

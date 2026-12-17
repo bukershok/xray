@@ -242,3 +242,6 @@
   font-size: var(--text-sm);
   color: var(--muted);
 }
+.record-bar-spacer {
+  flex: 1;
+}

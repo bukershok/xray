@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { FIXTURES, loadFixture, type FixtureName } from '../../test/fixtures';
+import { EXTENSION_FIXTURES, FIXTURES, loadFixture, type FixtureName } from '../../test/fixtures';
 import { analyze } from '../findings';
 import { harToRecording } from '../har';
 import { insightsOf } from '../insights';
@@ -113,6 +113,26 @@ describe('markdownReport: masking', () => {
     for (const name of FIXTURES) {
       const rec = plantInFailing(name, () => true);
       expect(markdownReport(rec), name).not.toContain(CANARY);
+    }
+  });
+});
+
+describe('markdownReport: what extensions sent', () => {
+  it('never puts a secret from an extension request into the report', () => {
+    for (const name of EXTENSION_FIXTURES) {
+      const rec = loadFixture(name);
+      const plant = (ex: Exchange): Exchange => ({
+        ...ex,
+        url: `${ex.url}${ex.url.includes('?') ? '&' : '?'}access_token=${CANARY}`,
+        requestHeaders: { ...ex.requestHeaders, authorization: `Bearer ${CANARY}` },
+        postData: JSON.stringify({ cookies: [{ name: 'sid', value: CANARY }], password: CANARY }),
+      });
+      const planted: Recording = {
+        ...rec,
+        exchanges: rec.exchanges.map((ex) => (ex.extension ? plant(ex) : ex)),
+        extensionExchanges: rec.extensionExchanges?.map(plant),
+      };
+      expect(markdownReport(planted), name).not.toContain(CANARY);
     }
   });
 });

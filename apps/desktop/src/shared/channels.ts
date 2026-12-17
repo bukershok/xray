@@ -1,5 +1,9 @@
 /** Events the main process sends to the window. Kept apart from the schemas so the preload stays small. */
-export const EVENTS = { capture: 'event:capture', menu: 'event:menu' } as const;
+export const EVENTS = {
+  capture: 'event:capture',
+  menu: 'event:menu',
+  chrome: 'event:chrome',
+} as const;
 /** Parts of a Claude answer, sent while it is written. */
 export const AI_EVENTS = { delta: 'event:ai-delta' } as const;
 /** Longest question the window may send to Claude. */

@@ -8,3 +8,4 @@ export { SECURITY_HEADERS, type SecurityHeaderInfo } from './security/headers';
 export { partyOf, type Party } from './sites/party';
 export { CLOCK_KIND_LABEL } from './security/clock-words';
 export { readableTime } from './time';
+export { everyExchange } from './model/recording';

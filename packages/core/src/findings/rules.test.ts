@@ -7,7 +7,12 @@ import type { Finding } from './types';
 function run(ruleId: string, fixture: FixtureName): Finding[] {
   const recording = loadFixture(fixture);
   const rule = RULES.find((r) => r.id === ruleId)!;
-  return rule.run({ recording, story: buildStory(recording), exchanges: recording.exchanges });
+  return rule.run({
+    recording,
+    story: buildStory(recording),
+    exchanges: recording.exchanges,
+    extensionExchanges: recording.extensionExchanges ?? [],
+  });
 }
 
 const problems = (f: Finding[]) => f.filter((x) => x.severity !== 'pass');
@@ -166,6 +171,13 @@ const CASES: Array<{
     silent: 'clean-shop',
     severity: 'warning',
     title: /Pages of shop\.acme\.test:4104 can be shown inside another site/,
+  },
+  {
+    rule: 'extension-sends-data',
+    fires: 'extension-leaky',
+    silent: 'extension-quiet',
+    severity: 'warning',
+    title: /An extension sent page data to another site: stats\.other\.test:4200/,
   },
 ];
 

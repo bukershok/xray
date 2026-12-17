@@ -16,7 +16,7 @@ export function summarize(
     startedAt: recording.startedAt,
     durationMs: Math.max(0, recording.endedAt - recording.startedAt),
     stepCount: analysis.story.steps.length,
-    requestCount: recording.exchanges.length,
+    requestCount: recording.exchanges.length + (recording.extensionExchanges?.length ?? 0),
     status: counts.critical ? 'problem' : counts.warning ? 'warning' : 'ok',
     headline: diagnosis?.title ?? firstWarning?.title ?? 'No problems found',
     imported: recording.masked,

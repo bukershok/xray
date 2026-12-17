@@ -5,6 +5,7 @@ import { Icon } from '../../components/Icon';
 import { statusMark } from '../../components/status';
 import { Segmented } from '../../components/Segmented';
 import { useStore } from '../../state/store';
+import { ChromeStart } from '../chrome';
 import './home.css';
 
 const MODE_HELP: Record<RecordingMode, string> = {
@@ -179,7 +180,17 @@ function RecentList() {
   );
 }
 
+type Where = 'built-in' | 'chrome';
+
+const WHERE_HELP: Record<Where, string> = {
+  'built-in':
+    'A fresh, locked-down browser inside Xray. Nothing is kept after the recording. No extensions.',
+  chrome:
+    'Your installed Chrome, with a profile only Xray uses, in its own window. Extensions work there, for example your password manager. You can browse freely and record a tab at any moment.',
+};
+
 export function HomeView() {
+  const [where, setWhere] = useState<Where>('built-in');
   return (
     <div className="home scroll">
       <div className="home-inner fade-in">
@@ -191,7 +202,19 @@ export function HomeView() {
             explains it.
           </p>
         </header>
-        <StartForm />
+        <div className="where-row">
+          <Segmented
+            label="Where to record"
+            value={where}
+            onChange={setWhere}
+            options={[
+              { value: 'built-in', label: 'Built-in browser' },
+              { value: 'chrome', label: 'Xray browser' },
+            ]}
+          />
+          <p className="where-help">{WHERE_HELP[where]}</p>
+        </div>
+        {where === 'built-in' ? <StartForm /> : <ChromeStart />}
         <HowSteps />
         <RecentList />
       </div>

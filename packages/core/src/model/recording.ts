@@ -104,6 +104,18 @@ export const connectionSchema = z.object({
   tls: tlsSchema.optional(),
 });
 
+/** Which extension made a request, and from where. */
+export const exchangeExtensionSchema = z.object({
+  id: z.string(),
+  via: z.enum(['page', 'background']),
+  /**
+   * True when it is sure the extension made the request: it came from the extension's own
+   * background, or the whole call stack was the extension's. False when only the last line of
+   * the stack was known: the page may have called a function that the extension wrapped.
+   */
+  certain: z.boolean(),
+});
+
 export const exchangeSchema = z.object({
   /** Unique within the recording: request id plus redirect hop. */
   id: z.string(),
@@ -128,6 +140,11 @@ export const exchangeSchema = z.object({
     .optional(),
   cookiesSet: z.array(setCookieSchema),
   redirectTo: z.string().optional(),
+  /**
+   * Set when a browser extension made the request, or likely made it: from a script it put on
+   * the page, or from its own background. Added in later versions: older recordings have none.
+   */
+  extension: exchangeExtensionSchema.optional(),
   /** Added in later versions: older recordings have none. */
   connection: connectionSchema.optional(),
   failure: z
@@ -158,6 +175,25 @@ export const downloadSchema = z.object({
 
 export const recordingModeSchema = z.enum(['normal', 'restricted']);
 
+/** Which browser recorded: the one built into Xray, or the person's installed Chrome. */
+export const browserKindSchema = z.enum(['built-in', 'chrome']);
+
+/**
+ * How the browser session started. `current`: a tab that was already open, with its cookies, so
+ * the storage list is partial. `clean`: an empty Incognito window. `throwaway`: an empty profile
+ * that holds only the extension under test.
+ */
+export const sessionKindSchema = z.enum(['current', 'clean', 'throwaway']);
+
+/** An extension that was in the browser during the recording. Public facts from its manifest. */
+export const recordedExtensionSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  version: z.string(),
+  /** True for the extension loaded from a folder, alone in a throwaway profile. */
+  underTest: z.boolean().optional(),
+});
+
 export const recordingSchema = z.object({
   format: z.literal('xray.recording'),
   version: z.literal(1),
@@ -180,7 +216,25 @@ export const recordingSchema = z.object({
   downloads: z.array(downloadSchema),
   /** Certificate chains by origin. Added in later versions: older recordings have none. */
   certificates: z.array(certificateChainSchema).optional(),
+  /** The next four were added with the Xray browser: older recordings have none. */
+  browserKind: browserKindSchema.optional(),
+  sessionKind: sessionKindSchema.optional(),
+  extensions: z.array(recordedExtensionSchema).optional(),
+  /**
+   * Requests that a browser extension made for certain. Kept apart from `exchanges`, so the
+   * checks of the site never read them as the site's traffic. A request that only likely came
+   * from an extension stays in `exchanges`, with its mark.
+   */
+  extensionExchanges: z.array(exchangeSchema).optional(),
 });
+
+/** The site's requests and those that extensions made for certain, in time order. */
+export function everyExchange(recording: Recording): Exchange[] {
+  if (!recording.extensionExchanges?.length) return recording.exchanges;
+  return [...recording.exchanges, ...recording.extensionExchanges].sort(
+    (a, b) => a.startedAt - b.startedAt,
+  );
+}
 
 export type SentCookie = z.infer<typeof sentCookieSchema>;
 export type SetCookie = z.infer<typeof setCookieSchema>;
@@ -188,6 +242,10 @@ export type Exchange = z.infer<typeof exchangeSchema>;
 export type StorageItem = z.infer<typeof storageItemSchema>;
 export type Download = z.infer<typeof downloadSchema>;
 export type RecordingMode = z.infer<typeof recordingModeSchema>;
+export type BrowserKind = z.infer<typeof browserKindSchema>;
+export type SessionKind = z.infer<typeof sessionKindSchema>;
+export type RecordedExtension = z.infer<typeof recordedExtensionSchema>;
+export type ExchangeExtension = z.infer<typeof exchangeExtensionSchema>;
 export type Recording = z.infer<typeof recordingSchema>;
 export type Connection = z.infer<typeof connectionSchema>;
 export type TlsDetails = z.infer<typeof tlsSchema>;

@@ -10,9 +10,16 @@ interface ReviewNav {
   security: SecurityPartView;
   /** Set by "Play map"; the map starts playing when it appears and clears it. */
   playMap: boolean;
+  /** Set by "Show these requests": the request list opens on the requests of extensions. */
+  byExtensions: boolean;
 }
 
-const START: ReviewNav = { tab: 'story', security: 'overview', playMap: false };
+const START: ReviewNav = {
+  tab: 'story',
+  security: 'overview',
+  playMap: false,
+  byExtensions: false,
+};
 let nav: ReviewNav = START;
 const listeners = new Set<() => void>();
 
@@ -34,11 +41,15 @@ export function useReviewNav(id: string): ReviewNav {
 }
 
 export function showTab(id: string, tab: ReviewTab): void {
-  update(id, { tab });
+  update(id, { tab, byExtensions: false });
 }
 
 export function showSecurity(id: string, security: SecurityPartView): void {
   update(id, { tab: 'security', security });
+}
+
+export function showExtensionRequests(id: string): void {
+  update(id, { tab: 'requests', byExtensions: true });
 }
 
 export function playMap(id: string): void {

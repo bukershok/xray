@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api, errorText } from '../../api';
 import { useOverlayOpen } from '../../components/overlay';
 import { useStore } from '../../state/store';
+import { RecordingElsewhere } from '../chrome';
 import { LiveRail } from './LiveRail';
 import { RecordBar, type StopControls } from './RecordBar';
 import { useBrowserBounds } from './useBrowserBounds';
@@ -65,7 +66,8 @@ export function RecordView() {
   const live = state.live;
   // Dialogs and menus are drawn in the window, under the recorded page: hide the page meanwhile.
   const overlay = useOverlayOpen();
-  const browser = useBrowserBounds<HTMLDivElement>(!!live?.active && !overlay);
+  const inApp = live?.browserKind !== 'chrome';
+  const browser = useBrowserBounds<HTMLDivElement>(!!live?.active && !overlay && inApp);
   const elapsed = useElapsed(live?.startedAt);
   const controls = useStopControls();
 
@@ -83,9 +85,13 @@ export function RecordView() {
     <div className="record">
       <RecordBar live={live} elapsed={elapsed} controls={controls} />
       <div className="record-body">
-        <div className={restricted ? 'browser-frame browser-frame-restricted' : 'browser-frame'}>
-          <div ref={browser} className="browser-slot" aria-label="Recorded browser" />
-        </div>
+        {inApp ? (
+          <div className={restricted ? 'browser-frame browser-frame-restricted' : 'browser-frame'}>
+            <div ref={browser} className="browser-slot" aria-label="Recorded browser" />
+          </div>
+        ) : (
+          <RecordingElsewhere live={live} />
+        )}
         <LiveRail live={live} />
       </div>
     </div>

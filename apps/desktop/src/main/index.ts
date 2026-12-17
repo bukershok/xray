@@ -1,6 +1,7 @@
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { app, BrowserWindow, nativeTheme, shell } from 'electron';
+import { fileChromeSettings } from './chrome';
 import { registerHandlers } from './ipc/handlers';
 import { allowOnlySelfCapture } from './ipc/video';
 import { buildMenu } from './menu';
@@ -58,7 +59,20 @@ void app.whenReady().then(() => {
       ? testKeyProvider()
       : keychainKeyProvider(join(app.getPath('userData'), 'key.bin'));
   const store = new RecordingsStore(join(app.getPath('userData'), 'recordings'), keys);
-  registerHandlers(getWindow, store);
+  const userData = app.getPath('userData');
+  const shutDown = registerHandlers(getWindow, {
+    store,
+    dataDir: userData,
+    chromeSettings: fileChromeSettings(join(userData, 'chrome-settings.json')),
+  });
+  // Closing Xray closes the Xray browser: nothing is left running that Xray started.
+  let closing = false;
+  app.on('before-quit', (event) => {
+    if (closing) return;
+    closing = true;
+    event.preventDefault();
+    void shutDown().finally(() => app.quit());
+  });
   buildMenu(getWindow, dev);
   createWindow();
   app.on('activate', () => {

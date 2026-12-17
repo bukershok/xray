@@ -35,3 +35,13 @@ npx vitest run        # unit tests, from real recordings in test/fixtures
 To add a rule: create `findings/rules/<name>.ts`, add it to `registry.ts`, and add one case where it fires and one where it stays silent to `findings/rules.test.ts`. The test fails if a rule has no case.
 
 The fixtures were recorded from the login lab (`npm run lab`) with a real Chromium.
+
+The `extension-*` fixtures come from the installed Chrome with the small test extensions in
+`lab/extensions/`: `LAB_RUNNING=1 node lab/record-chrome-fixture.mjs <name> <extension-folder> <url>`.
+A request is an extension's only when every frame of its call stack is that extension's
+(`normalize/extension-source.ts`). Those requests are kept in `extensionExchanges`, apart
+from the site's story.
+
+In `extension-wrapper` and `extension-wrapper-top`, two values were replaced by hand after
+recording: the lab's unsigned test token (now `lab-token-removed`) and the name of the TLS key
+exchange. A secret scanner took both for real secrets. No test reads them.

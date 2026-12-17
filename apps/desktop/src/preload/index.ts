@@ -1,6 +1,6 @@
 import { contextBridge, ipcRenderer, webUtils } from 'electron';
 import { EVENTS } from '../shared/channels';
-import type { Channel, LiveState, MenuCommand, XrayApi } from '../shared/ipc';
+import type { Channel, ChromeStatus, LiveState, MenuCommand, XrayApi } from '../shared/ipc';
 import { AI_EVENTS } from '../shared/channels';
 import type { AiDelta } from '../shared/ipc';
 
@@ -43,6 +43,15 @@ const api: XrayApi = {
   cancelAsk: () => invoke('ai:cancel'),
   aiContextPreview: (recordingId) => invoke('ai:context-preview', { recordingId }),
   onAiDelta: (listener) => subscribe<AiDelta>(AI_EVENTS.delta, listener),
+  chromeStatus: () => invoke('chrome:status'),
+  openChrome: () => invoke('chrome:open'),
+  chromeExtensions: () => invoke('chrome:extensions'),
+  setHideAutomation: (on) => invoke('chrome:hide-automation', { on }),
+  recordTab: (input) => invoke('chrome:record-tab', input),
+  recordClean: (input) => invoke('chrome:record-clean', input),
+  pickExtension: () => invoke('chrome:pick-extension'),
+  recordExtension: (input) => invoke('chrome:record-extension', input),
+  onChrome: (listener) => subscribe<ChromeStatus>(EVENTS.chrome, listener),
   platform: process.platform,
 };
 

@@ -12,6 +12,7 @@ import {
   type RecordingMode,
 } from '@xray/core';
 import type { LiveState } from '../../shared/ipc';
+import type { ActiveCapture } from './active';
 import { certificateWatcher } from './certificates';
 import { hardenContents, hardenSession } from './harden';
 
@@ -22,7 +23,7 @@ const MAX_EVENTS = 200_000;
  * One recording: a fresh in-memory browser session shown in a view inside the app window,
  * with the DevTools protocol attached before the first page loads.
  */
-export class CaptureSession {
+export class CaptureSession implements ActiveCapture {
   readonly id = randomUUID();
   private readonly events: RawEvent[] = [];
   private readonly downloads: Download[] = [];
@@ -138,6 +139,7 @@ export class CaptureSession {
     return {
       active: !this.closed,
       mode: this.mode,
+      browserKind: 'built-in',
       url: url === 'about:blank' ? this.startUrl : url,
       title: wc.isDestroyed() ? '' : wc.getTitle(),
       loading: !wc.isDestroyed() && wc.isLoading(),

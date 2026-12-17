@@ -1,6 +1,6 @@
 # Xray (working name) — product description
 
-Last updated: 2026-12-11. Status: idea and mockup, no code yet.
+Last updated: 2026-12-17.
 Mockup: https://claude.ai/artifact/2duUHgWfk5rsbcYAKriMgu
 
 ## 1. What it is
@@ -112,6 +112,27 @@ and do not change its five items.
 9. **Interface polish**: a command menu (Cmd+K), keyboard shortcuts, and a
    design pass over every screen.
 
+## 6c. Version 1.3: the Xray browser and extensions
+
+Full plan, with the tests behind each choice: `docs/plans/xray-browser-and-extensions.md`.
+Decision note: `docs/decisions/010-xray-browser.md`.
+
+1. **Xray browser**: Xray starts the person's installed Chrome with its own profile folder,
+   in its own window. Extensions from the Chrome Web Store work there, for example a
+   password manager.
+2. **Record any time**: browse freely in that window, then press Record on a tab. Xray keeps
+   only what happens between Record and Stop, in that tab and the tabs it opens.
+3. **My session and Clean session**: record a tab as it is, with its cookies and logins, or
+   record in a real Incognito window that starts empty and is deleted at Stop.
+4. **Extensions list**: which extensions are in the Xray browser, what each can access, and
+   whether it runs in Clean sessions. Read-only.
+5. **Extension under test**: an extension from a folder runs alone, in a throwaway browser
+   with no accounts, deleted at Stop.
+6. **Extension marks**: steps that an extension caused are marked in the story.
+7. **Extension finding**: an extension sent page data or a token to another site.
+
+Restricted mode stays in the built-in browser and never uses the Xray browser.
+
 ## 7. Backlog
 
 ### Next (after version 1 is used by real people)
@@ -132,8 +153,8 @@ and do not change its five items.
 - Ask Claude levels 2 and 3: what-if replay and driving the browser, always
   behind user approval.
 - Two-user access test (replay user A's requests as user B).
-- Extension analysis: load a page with and without an extension and show
-  what the extension added, changed, read or sent.
+- Extension analysis, part 2: what an extension added to or changed on the page (version 1.3
+  covers what it sent).
 - Suspicious activity checks: form data sent to unknown sites, tokens leaked
   to third parties, hidden frames, scripts watching password fields.
 - Detonate mode: remote sandbox for suspicious links (section 9).
@@ -231,7 +252,8 @@ starts and can never be lowered during it.
 
 An untrusted extension runs only in a throwaway browser with no real
 accounts. Electron supports only part of Chrome's extension system, so the
-app starts a separate throwaway Chromium for this and records it over CDP.
+app starts the installed Chrome with a throwaway profile for this and records
+it over CDP (version 1.3, item 5).
 
 ### Limit to state clearly in the product
 

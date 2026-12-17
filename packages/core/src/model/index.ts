@@ -1,10 +1,18 @@
-export type { RawEvent, RawCapture } from './raw';
+export type { RawEvent, RawCapture, RawSession } from './raw';
 export {
   recordingSchema,
   recordingModeSchema,
+  browserKindSchema,
+  sessionKindSchema,
+  recordedExtensionSchema,
   exchangeSchema,
+  everyExchange,
   type Recording,
   type RecordingMode,
+  type BrowserKind,
+  type SessionKind,
+  type RecordedExtension,
+  type ExchangeExtension,
   type Exchange,
   type SentCookie,
   type SetCookie,

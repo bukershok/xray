@@ -1,11 +1,14 @@
 import type { ReactNode } from 'react';
+import { everyExchange } from '@xray/core/view';
 import { ApisView, SecurityView, SignInView, TechView, type SecurityPartView } from '../insights';
 import { AskPanel } from '../ask';
 import type { ReviewModel } from '../../../shared/ipc';
 import { FindingsList } from './FindingsList';
 import { FlowMap } from './FlowMap';
 import { FlowStrip } from './FlowStrip';
-import { clearPlayMap, useReviewNav } from './nav';
+import { ExtensionMark } from './ExtensionMark';
+import { ExtensionStrip } from './ExtensionStrip';
+import { clearPlayMap, showExtensionRequests, useReviewNav } from './nav';
 import { RequestsTable } from './RequestsTable';
 import type { StepSeverity } from './severity';
 import { StepDetail } from './StepDetail';
@@ -27,7 +30,7 @@ export interface TabContext {
 
 function Detail({ ctx }: { ctx: TabContext }) {
   const { recording, analysis, decoded } = ctx.review;
-  const exchange = recording.exchanges.find((e) => e.id === ctx.selected);
+  const exchange = everyExchange(recording).find((e) => e.id === ctx.selected);
   if (!exchange)
     return <p className="empty-text detail-empty">Select a step to see what happened.</p>;
   return (
@@ -68,8 +71,20 @@ function linkLabel(stepIndex: Map<string, number>) {
 function StoryTab({ ctx }: { ctx: TabContext }) {
   const { review, selected, setSelected, severities } = ctx;
   const story = review.analysis.story;
+  const { recording, summary } = review;
+  const names = new Map((recording.extensions ?? []).map((x) => [x.id, x.name]));
+  // A step that an extension likely caused carries the same mark as in the request list.
+  const marks = new Map(
+    recording.exchanges
+      .filter((e) => e.extension)
+      .map((e) => [e.id, <ExtensionMark key={e.id} e={e} name={names.get(e.extension!.id)} />]),
+  );
   return (
     <>
+      <ExtensionStrip
+        recording={recording}
+        onShowRequests={() => showExtensionRequests(summary.id)}
+      />
       <FlowStrip
         story={story}
         severities={severities}
@@ -80,6 +95,7 @@ function StoryTab({ ctx }: { ctx: TabContext }) {
         <StoryList
           story={story}
           severities={severities}
+          marks={marks}
           selectedId={selected}
           onSelect={setSelected}
         />
@@ -106,11 +122,15 @@ function MapTab({ ctx }: { ctx: TabContext }) {
 }
 
 function RequestsTab({ ctx }: { ctx: TabContext }) {
-  const { recording, analysis } = ctx.review;
+  const { recording, analysis, summary } = ctx.review;
+  const { byExtensions } = useReviewNav(summary.id);
   return (
     <Split ctx={ctx}>
       <RequestsTable
-        exchanges={recording.exchanges}
+        exchanges={everyExchange(recording)}
+        key={String(byExtensions)}
+        startWithExtensions={byExtensions}
+        extensions={recording.extensions ?? []}
         story={analysis.story}
         selectedId={ctx.selected}
         startedAt={recording.startedAt}

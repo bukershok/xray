@@ -69,6 +69,19 @@ function statusText(exchange: Exchange): string {
       : 'no answer';
 }
 
+function startedBy(exchange: Exchange): string {
+  const mark = exchange.extension;
+  if (mark?.certain) {
+    return mark.via === 'background'
+      ? `A browser extension, from its own background (${mark.id})`
+      : `A browser extension, from a script it put on the page (${mark.id})`;
+  }
+  const page =
+    initiatorLabel(exchange.initiatorType) +
+    (exchange.initiatorUrl ? ` · ${exchange.initiatorUrl}` : '');
+  return mark ? `${page}. Likely a browser extension (${mark.id})` : page;
+}
+
 function SummarySection({ exchange }: { exchange: Exchange }) {
   return (
     <Section title="Summary">
@@ -76,11 +89,7 @@ function SummarySection({ exchange }: { exchange: Exchange }) {
         rows={[
           ['Status', statusText(exchange)],
           ['Type', exchange.resourceType],
-          [
-            'Started by',
-            initiatorLabel(exchange.initiatorType) +
-              (exchange.initiatorUrl ? ` · ${exchange.initiatorUrl}` : ''),
-          ],
+          ['Started by', startedBy(exchange)],
           ...(exchange.redirectTo
             ? ([['Redirects to', exchange.redirectTo]] as Array<[string, string]>)
             : []),

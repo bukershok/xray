@@ -1,0 +1,1653 @@
+{
+ "events": [
+  {
+   "t": 1797498472067,
+   "method": "Page.frameStartedNavigating",
+   "params": {
+    "frameId": "CD28788F8A89C1F706A5F68D25505733",
+    "url": "https://shop.acme.test:4104/passive",
+    "loaderId": "6DA3F228FB611ADC00258D229A02607B",
+    "navigationType": "differentDocument"
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472067,
+   "method": "Page.frameStartedLoading",
+   "params": {
+    "frameId": "CD28788F8A89C1F706A5F68D25505733"
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472068,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "requestId": "6DA3F228FB611ADC00258D229A02607B",
+    "loaderId": "6DA3F228FB611ADC00258D229A02607B",
+    "documentURL": "https://shop.acme.test:4104/passive",
+    "request": {
+     "url": "https://shop.acme.test:4104/passive",
+     "method": "GET",
+     "headers": {
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"macOS\""
+     },
+     "mixedContentType": "none",
+     "initialPriority": "VeryHigh",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "isSameSite": true
+    },
+    "timestamp": 2255638.79714,
+    "wallTime": 1797498472.067669,
+    "initiator": {
+     "type": "other"
+    },
+    "redirectHasExtraInfo": false,
+    "type": "Document",
+    "frameId": "CD28788F8A89C1F706A5F68D25505733",
+    "hasUserGesture": false
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472073,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "requestId": "6DA3F228FB611ADC00258D229A02607B",
+    "associatedCookies": [],
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Connection": "keep-alive",
+     "Host": "shop.acme.test:4104",
+     "Sec-Fetch-Dest": "document",
+     "Sec-Fetch-Mode": "navigate",
+     "Sec-Fetch-Site": "none",
+     "Sec-Fetch-User": "?1",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+     "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+     "sec-ch-ua-mobile": "?0",
+     "sec-ch-ua-platform": "\"macOS\""
+    },
+    "connectTiming": {
+     "requestTime": 2255638.797624
+    },
+    "siteHasCookieInOtherPartition": false
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472074,
+   "method": "Network.responseReceived",
+   "params": {
+    "requestId": "6DA3F228FB611ADC00258D229A02607B",
+    "loaderId": "6DA3F228FB611ADC00258D229A02607B",
+    "timestamp": 2255638.803423,
+    "type": "Document",
+    "response": {
+     "url": "https://shop.acme.test:4104/passive",
+     "status": 200,
+     "statusText": "OK",
+     "headers": {
+      "Connection": "keep-alive",
+      "Content-Type": "text/html; charset=utf-8",
+      "Date": "Thu, 17 Dec 2026 09:07:52 GMT",
+      "Keep-Alive": "timeout=5",
+      "Strict-Transport-Security": "max-age=31536000",
+      "Transfer-Encoding": "chunked"
+     },
+     "mimeType": "text/html",
+     "charset": "utf-8",
+     "connectionReused": false,
+     "connectionId": 258,
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4104,
+     "fromDiskCache": false,
+     "fromServiceWorker": false,
+     "fromPrefetchCache": false,
+     "encodedDataLength": 316,
+     "timing": {
+      "requestTime": 2255638.797624,
+      "proxyStart": -1,
+      "proxyEnd": -1,
+      "dnsStart": 0,
+      "dnsEnd": 0,
+      "connectStart": 0,
+      "connectEnd": 0.79,
+      "sslStart": 0,
+      "sslEnd": 0.787,
+      "workerStart": -1,
+      "workerReady": -1,
+      "workerFetchStart": -1,
+      "workerRespondWithSettled": -1,
+      "sendStart": 0.848,
+      "sendEnd": 0.872,
+      "pushStart": 0,
+      "pushEnd": 0,
+      "receiveHeadersStart": 5.2,
+      "receiveHeadersEnd": 5.24
+     },
+     "responseTime": 1797498472073.344,
+     "protocol": "http/1.1",
+     "alternateProtocolUsage": "unspecifiedReason",
+     "securityState": "insecure",
+     "securityDetails": {
+      "protocol": "TLS 1.3",
+      "keyExchange": "",
+      "keyExchangeGroup": "X25519",
+      "cipher": "AES_256_GCM",
+      "certificateId": 0,
+      "subjectName": "secure.acme.test",
+      "sanList": [
+       "secure.acme.test"
+      ],
+      "issuer": "secure.acme.test",
+      "validFrom": 1797498470,
+      "validTo": 1800090470,
+      "signedCertificateTimestampList": [],
+      "certificateTransparencyCompliance": "unknown",
+      "serverSignatureAlgorithm": 1027,
+      "encryptedClientHello": false
+     }
+    },
+    "hasExtraInfo": true,
+    "frameId": "CD28788F8A89C1F706A5F68D25505733"
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472074,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "requestId": "6DA3F228FB611ADC00258D229A02607B",
+    "blockedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Content-Type": "text/html; charset=utf-8",
+     "Date": "Thu, 17 Dec 2026 09:07:52 GMT",
+     "Keep-Alive": "timeout=5",
+     "Set-Cookie": "shop_session=4cb89f5483943222c6c677550013dbf6; Path=/; Secure; HttpOnly; SameSite=None",
+     "Strict-Transport-Security": "max-age=31536000",
+     "Transfer-Encoding": "chunked"
+    },
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 200,
+    "headersText": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nStrict-Transport-Security: max-age=31536000\r\nSet-Cookie: shop_session=4cb89f5483943222c6c677550013dbf6; Path=/; Secure; HttpOnly; SameSite=None\r\nDate: Thu, 17 Dec 2026 09:07:52 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "cookiePartitionKey": {
+     "topLevelSite": "https://acme.test",
+     "hasCrossSiteAncestor": false
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": []
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472075,
+   "method": "Page.frameNavigated",
+   "params": {
+    "frame": {
+     "id": "CD28788F8A89C1F706A5F68D25505733",
+     "loaderId": "6DA3F228FB611ADC00258D229A02607B",
+     "url": "https://shop.acme.test:4104/passive",
+     "domainAndRegistry": "acme.test",
+     "securityOrigin": "https://shop.acme.test:4104",
+     "securityOriginDetails": {
+      "isLocalhost": false
+     },
+     "mimeType": "text/html",
+     "adFrameStatus": {
+      "adFrameType": "none"
+     },
+     "secureContextType": "Secure",
+     "crossOriginIsolatedContextType": "NotIsolated",
+     "gatedAPIFeatures": []
+    },
+    "type": "Navigation"
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472076,
+   "method": "Network.policyUpdated",
+   "params": {},
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472079,
+   "method": "Network.dataReceived",
+   "params": {
+    "requestId": "6DA3F228FB611ADC00258D229A02607B",
+    "timestamp": 2255638.805404,
+    "dataLength": 454,
+    "encodedDataLength": 0
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472079,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "requestId": "10293.2",
+    "loaderId": "6DA3F228FB611ADC00258D229A02607B",
+    "documentURL": "https://shop.acme.test:4104/passive",
+    "request": {
+     "url": "https://shop.acme.test:4104/api/profile",
+     "method": "POST",
+     "headers": {
+      "sec-ch-ua-platform": "\"macOS\"",
+      "Referer": "https://shop.acme.test:4104/passive",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+      "sec-ch-ua-mobile": "?0"
+     },
+     "postData": "display_name=Dana",
+     "hasPostData": true,
+     "postDataEntries": [
+      {
+       "bytes": "ZGlzcGxheV9uYW1lPURhbmE="
+      }
+     ],
+     "mixedContentType": "none",
+     "initialPriority": "High",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "isSameSite": true
+    },
+    "timestamp": 2255638.807247,
+    "wallTime": 1797498472.077811,
+    "initiator": {
+     "type": "script",
+     "stack": {
+      "callFrames": [
+       {
+        "functionName": "wrappedFetch",
+        "scriptId": "3",
+        "url": "chrome-extension://mpeldbjkgjeanmfgmobamdjcignnmimk/wrap.js",
+        "lineNumber": 4,
+        "columnNumber": 19
+       },
+       {
+        "functionName": "",
+        "scriptId": "4",
+        "url": "https://shop.acme.test:4104/passive",
+        "lineNumber": 1,
+        "columnNumber": 8
+       },
+       {
+        "functionName": "",
+        "scriptId": "4",
+        "url": "https://shop.acme.test:4104/passive",
+        "lineNumber": 4,
+        "columnNumber": 2
+       }
+      ]
+     }
+    },
+    "redirectHasExtraInfo": false,
+    "type": "Fetch",
+    "frameId": "CD28788F8A89C1F706A5F68D25505733",
+    "hasUserGesture": false
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472079,
+   "method": "Network.loadingFinished",
+   "params": {
+    "requestId": "6DA3F228FB611ADC00258D229A02607B",
+    "timestamp": 2255638.803071,
+    "encodedDataLength": 782,
+    "encodedBodyLength": 454
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472080,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "requestId": "10293.2",
+    "associatedCookies": [
+     {
+      "cookie": {
+       "name": "shop_session",
+       "value": "4cb89f5483943222c6c677550013dbf6",
+       "domain": "shop.acme.test",
+       "path": "/",
+       "expires": -1,
+       "size": 44,
+       "httpOnly": true,
+       "secure": true,
+       "session": true,
+       "sameSite": "None",
+       "priority": "Medium",
+       "sourceScheme": "Secure",
+       "sourcePort": 4104
+      },
+      "blockedReasons": [],
+      "exemptionReason": "None"
+     }
+    ],
+    "headers": {
+     "Accept": "*/*",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Connection": "keep-alive",
+     "Content-Length": "17",
+     "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+     "Cookie": "shop_session=4cb89f5483943222c6c677550013dbf6",
+     "Host": "shop.acme.test:4104",
+     "Origin": "https://shop.acme.test:4104",
+     "Referer": "https://shop.acme.test:4104/passive",
+     "Sec-Fetch-Dest": "empty",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Site": "same-origin",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+     "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+     "sec-ch-ua-mobile": "?0",
+     "sec-ch-ua-platform": "\"macOS\""
+    },
+    "connectTiming": {
+     "requestTime": 2255638.807476
+    },
+    "clientSecurityState": {
+     "initiatorIsSecureContext": true,
+     "initiatorIPAddressSpace": "Loopback",
+     "localNetworkAccessRequestPolicy": "PermissionBlock"
+    },
+    "siteHasCookieInOtherPartition": false
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472080,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "requestId": "10293.2",
+    "blockedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Content-Type": "application/json",
+     "Date": "Thu, 17 Dec 2026 09:07:52 GMT",
+     "Keep-Alive": "timeout=5",
+     "Transfer-Encoding": "chunked"
+    },
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 200,
+    "headersText": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nDate: Thu, 17 Dec 2026 09:07:52 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "cookiePartitionKey": {
+     "topLevelSite": "https://acme.test",
+     "hasCrossSiteAncestor": false
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": []
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472084,
+   "method": "Page.domContentEventFired",
+   "params": {
+    "timestamp": 2255638.80782
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472084,
+   "method": "Page.loadEventFired",
+   "params": {
+    "timestamp": 2255638.808099
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472084,
+   "method": "Page.frameStoppedLoading",
+   "params": {
+    "frameId": "CD28788F8A89C1F706A5F68D25505733"
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472085,
+   "method": "Network.responseReceived",
+   "params": {
+    "requestId": "10293.2",
+    "loaderId": "6DA3F228FB611ADC00258D229A02607B",
+    "timestamp": 2255638.812664,
+    "type": "Fetch",
+    "response": {
+     "url": "https://shop.acme.test:4104/api/profile",
+     "status": 200,
+     "statusText": "OK",
+     "headers": {
+      "Transfer-Encoding": "chunked",
+      "Keep-Alive": "timeout=5",
+      "Date": "Thu, 17 Dec 2026 09:07:52 GMT",
+      "Content-Type": "application/json",
+      "Connection": "keep-alive"
+     },
+     "mimeType": "application/json",
+     "charset": "",
+     "connectionReused": true,
+     "connectionId": 258,
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4104,
+     "fromDiskCache": false,
+     "fromServiceWorker": false,
+     "fromPrefetchCache": false,
+     "encodedDataLength": 163,
+     "timing": {
+      "requestTime": 2255638.807476,
+      "proxyStart": -1,
+      "proxyEnd": -1,
+      "dnsStart": -1,
+      "dnsEnd": -1,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sslStart": -1,
+      "sslEnd": -1,
+      "workerStart": -1,
+      "workerReady": -1,
+      "workerFetchStart": -1,
+      "workerRespondWithSettled": -1,
+      "sendStart": 0.121,
+      "sendEnd": 0.171,
+      "pushStart": 0,
+      "pushEnd": 0,
+      "receiveHeadersStart": 0.569,
+      "receiveHeadersEnd": 0.591
+     },
+     "responseTime": 1797498472078.564,
+     "protocol": "http/1.1",
+     "alternateProtocolUsage": "unspecifiedReason",
+     "securityState": "insecure",
+     "securityDetails": {
+      "protocol": "TLS 1.3",
+      "keyExchange": "",
+      "keyExchangeGroup": "X25519",
+      "cipher": "AES_256_GCM",
+      "certificateId": 0,
+      "subjectName": "secure.acme.test",
+      "sanList": [
+       "secure.acme.test"
+      ],
+      "issuer": "secure.acme.test",
+      "validFrom": 1797498470,
+      "validTo": 1800090470,
+      "signedCertificateTimestampList": [],
+      "certificateTransparencyCompliance": "unknown",
+      "serverSignatureAlgorithm": 1027,
+      "encryptedClientHello": false
+     }
+    },
+    "hasExtraInfo": true,
+    "frameId": "CD28788F8A89C1F706A5F68D25505733"
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472085,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "requestId": "10293.3",
+    "loaderId": "6DA3F228FB611ADC00258D229A02607B",
+    "documentURL": "https://shop.acme.test:4104/passive",
+    "request": {
+     "url": "https://shop.acme.test:4104/api/me",
+     "method": "GET",
+     "headers": {
+      "sec-ch-ua-platform": "\"macOS\"",
+      "Authorization": "Bearer lab-token-removed",
+      "Referer": "https://shop.acme.test:4104/passive",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "sec-ch-ua-mobile": "?0"
+     },
+     "mixedContentType": "none",
+     "initialPriority": "High",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "isSameSite": true
+    },
+    "timestamp": 2255638.812889,
+    "wallTime": 1797498472.083422,
+    "initiator": {
+     "type": "script",
+     "stack": {
+      "callFrames": [
+       {
+        "functionName": "wrappedFetch",
+        "scriptId": "3",
+        "url": "chrome-extension://mpeldbjkgjeanmfgmobamdjcignnmimk/wrap.js",
+        "lineNumber": 4,
+        "columnNumber": 19
+       },
+       {
+        "functionName": "",
+        "scriptId": "4",
+        "url": "https://shop.acme.test:4104/passive",
+        "lineNumber": 2,
+        "columnNumber": 8
+       }
+      ]
+     }
+    },
+    "redirectHasExtraInfo": false,
+    "type": "Fetch",
+    "frameId": "CD28788F8A89C1F706A5F68D25505733",
+    "hasUserGesture": false
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472085,
+   "method": "Network.dataReceived",
+   "params": {
+    "requestId": "10293.2",
+    "timestamp": 2255638.813082,
+    "dataLength": 11,
+    "encodedDataLength": 21
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472085,
+   "method": "Network.responseReceived",
+   "params": {
+    "requestId": "10293.3",
+    "loaderId": "6DA3F228FB611ADC00258D229A02607B",
+    "timestamp": 2255638.813919,
+    "type": "Fetch",
+    "response": {
+     "url": "https://shop.acme.test:4104/api/me",
+     "status": 200,
+     "statusText": "OK",
+     "headers": {
+      "Transfer-Encoding": "chunked",
+      "Keep-Alive": "timeout=5",
+      "Date": "Thu, 17 Dec 2026 09:07:52 GMT",
+      "Content-Type": "application/json",
+      "Connection": "keep-alive"
+     },
+     "mimeType": "application/json",
+     "charset": "",
+     "connectionReused": true,
+     "connectionId": 258,
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4104,
+     "fromDiskCache": false,
+     "fromServiceWorker": false,
+     "fromPrefetchCache": false,
+     "encodedDataLength": 163,
+     "timing": {
+      "requestTime": 2255638.813134,
+      "proxyStart": -1,
+      "proxyEnd": -1,
+      "dnsStart": -1,
+      "dnsEnd": -1,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sslStart": -1,
+      "sslEnd": -1,
+      "workerStart": -1,
+      "workerReady": -1,
+      "workerFetchStart": -1,
+      "workerRespondWithSettled": -1,
+      "sendStart": 0.152,
+      "sendEnd": 0.199,
+      "pushStart": 0,
+      "pushEnd": 0,
+      "receiveHeadersStart": 0.63,
+      "receiveHeadersEnd": 0.651
+     },
+     "responseTime": 1797498472084.283,
+     "protocol": "http/1.1",
+     "alternateProtocolUsage": "unspecifiedReason",
+     "securityState": "insecure",
+     "securityDetails": {
+      "protocol": "TLS 1.3",
+      "keyExchange": "",
+      "keyExchangeGroup": "X25519",
+      "cipher": "AES_256_GCM",
+      "certificateId": 0,
+      "subjectName": "secure.acme.test",
+      "sanList": [
+       "secure.acme.test"
+      ],
+      "issuer": "secure.acme.test",
+      "validFrom": 1797498470,
+      "validTo": 1800090470,
+      "signedCertificateTimestampList": [],
+      "certificateTransparencyCompliance": "unknown",
+      "serverSignatureAlgorithm": 1027,
+      "encryptedClientHello": false
+     }
+    },
+    "hasExtraInfo": true,
+    "frameId": "CD28788F8A89C1F706A5F68D25505733"
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472085,
+   "method": "Page.frameScheduledNavigation",
+   "params": {
+    "frameId": "CD28788F8A89C1F706A5F68D25505733",
+    "delay": 0,
+    "reason": "scriptInitiated",
+    "url": "https://shop.acme.test:4104/go?next=https%3A%2F%2Fevil.other.test%3A4104%2Flanding"
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472085,
+   "method": "Page.frameRequestedNavigation",
+   "params": {
+    "frameId": "CD28788F8A89C1F706A5F68D25505733",
+    "reason": "scriptInitiated",
+    "url": "https://shop.acme.test:4104/go?next=https%3A%2F%2Fevil.other.test%3A4104%2Flanding",
+    "disposition": "currentTab"
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472086,
+   "method": "Page.frameStartedNavigating",
+   "params": {
+    "frameId": "CD28788F8A89C1F706A5F68D25505733",
+    "url": "https://shop.acme.test:4104/go?next=https%3A%2F%2Fevil.other.test%3A4104%2Flanding",
+    "loaderId": "620F29DBA1A5BF3FE8AD3A11B31611B6",
+    "navigationType": "differentDocument"
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472086,
+   "method": "Page.frameStartedLoading",
+   "params": {
+    "frameId": "CD28788F8A89C1F706A5F68D25505733"
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472087,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "requestId": "620F29DBA1A5BF3FE8AD3A11B31611B6",
+    "loaderId": "620F29DBA1A5BF3FE8AD3A11B31611B6",
+    "documentURL": "https://shop.acme.test:4104/go?next=https%3A%2F%2Fevil.other.test%3A4104%2Flanding",
+    "request": {
+     "url": "https://shop.acme.test:4104/go?next=https%3A%2F%2Fevil.other.test%3A4104%2Flanding",
+     "method": "GET",
+     "headers": {
+      "Referer": "https://shop.acme.test:4104/passive",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"macOS\""
+     },
+     "mixedContentType": "none",
+     "initialPriority": "VeryHigh",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "isSameSite": true
+    },
+    "timestamp": 2255638.816612,
+    "wallTime": 1797498472.087143,
+    "initiator": {
+     "type": "script",
+     "stack": {
+      "callFrames": [
+       {
+        "functionName": "",
+        "scriptId": "4",
+        "url": "https://shop.acme.test:4104/passive",
+        "lineNumber": 3,
+        "columnNumber": 16
+       }
+      ]
+     }
+    },
+    "redirectHasExtraInfo": false,
+    "type": "Document",
+    "frameId": "CD28788F8A89C1F706A5F68D25505733",
+    "hasUserGesture": false
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472087,
+   "method": "Page.frameClearedScheduledNavigation",
+   "params": {
+    "frameId": "CD28788F8A89C1F706A5F68D25505733"
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472087,
+   "method": "Network.dataReceived",
+   "params": {
+    "requestId": "10293.3",
+    "timestamp": 2255638.814205,
+    "dataLength": 11,
+    "encodedDataLength": 21
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472087,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "requestId": "10293.3",
+    "associatedCookies": [
+     {
+      "cookie": {
+       "name": "shop_session",
+       "value": "4cb89f5483943222c6c677550013dbf6",
+       "domain": "shop.acme.test",
+       "path": "/",
+       "expires": -1,
+       "size": 44,
+       "httpOnly": true,
+       "secure": true,
+       "session": true,
+       "sameSite": "None",
+       "priority": "Medium",
+       "sourceScheme": "Secure",
+       "sourcePort": 4104
+      },
+      "blockedReasons": [],
+      "exemptionReason": "None"
+     }
+    ],
+    "headers": {
+     "Accept": "*/*",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Authorization": "Bearer lab-token-removed",
+     "Connection": "keep-alive",
+     "Cookie": "shop_session=4cb89f5483943222c6c677550013dbf6",
+     "Host": "shop.acme.test:4104",
+     "Referer": "https://shop.acme.test:4104/passive",
+     "Sec-Fetch-Dest": "empty",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Site": "same-origin",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+     "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+     "sec-ch-ua-mobile": "?0",
+     "sec-ch-ua-platform": "\"macOS\""
+    },
+    "connectTiming": {
+     "requestTime": 2255638.813134
+    },
+    "clientSecurityState": {
+     "initiatorIsSecureContext": true,
+     "initiatorIPAddressSpace": "Loopback",
+     "localNetworkAccessRequestPolicy": "PermissionBlock"
+    },
+    "siteHasCookieInOtherPartition": false
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472087,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "requestId": "10293.3",
+    "blockedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Content-Type": "application/json",
+     "Date": "Thu, 17 Dec 2026 09:07:52 GMT",
+     "Keep-Alive": "timeout=5",
+     "Transfer-Encoding": "chunked"
+    },
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 200,
+    "headersText": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nDate: Thu, 17 Dec 2026 09:07:52 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "cookiePartitionKey": {
+     "topLevelSite": "https://acme.test",
+     "hasCrossSiteAncestor": false
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": []
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472087,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "requestId": "10293.4",
+    "loaderId": "6DA3F228FB611ADC00258D229A02607B",
+    "documentURL": "https://shop.acme.test:4104/passive",
+    "request": {
+     "url": "https://shop.acme.test:4104/favicon.ico",
+     "method": "GET",
+     "headers": {
+      "sec-ch-ua-platform": "\"macOS\"",
+      "Referer": "https://shop.acme.test:4104/passive",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "sec-ch-ua-mobile": "?0"
+     },
+     "mixedContentType": "none",
+     "initialPriority": "High",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "isSameSite": true
+    },
+    "timestamp": 2255638.816952,
+    "wallTime": 1797498472.087486,
+    "initiator": {
+     "type": "other"
+    },
+    "redirectHasExtraInfo": false,
+    "type": "Other",
+    "frameId": "CD28788F8A89C1F706A5F68D25505733",
+    "hasUserGesture": false
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472088,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "requestId": "10293.4",
+    "associatedCookies": [
+     {
+      "cookie": {
+       "name": "shop_session",
+       "value": "4cb89f5483943222c6c677550013dbf6",
+       "domain": "shop.acme.test",
+       "path": "/",
+       "expires": -1,
+       "size": 44,
+       "httpOnly": true,
+       "secure": true,
+       "session": true,
+       "sameSite": "None",
+       "priority": "Medium",
+       "sourceScheme": "Secure",
+       "sourcePort": 4104
+      },
+      "blockedReasons": [],
+      "exemptionReason": "None"
+     }
+    ],
+    "headers": {
+     "Accept": "image/jxl,image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Connection": "keep-alive",
+     "Cookie": "shop_session=4cb89f5483943222c6c677550013dbf6",
+     "Host": "shop.acme.test:4104",
+     "Referer": "https://shop.acme.test:4104/passive",
+     "Sec-Fetch-Dest": "image",
+     "Sec-Fetch-Mode": "no-cors",
+     "Sec-Fetch-Site": "same-origin",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+     "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+     "sec-ch-ua-mobile": "?0",
+     "sec-ch-ua-platform": "\"macOS\""
+    },
+    "connectTiming": {
+     "requestTime": 2255638.817111
+    },
+    "clientSecurityState": {
+     "initiatorIsSecureContext": true,
+     "initiatorIPAddressSpace": "Loopback",
+     "localNetworkAccessRequestPolicy": "PermissionBlock"
+    },
+    "siteHasCookieInOtherPartition": false
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472088,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "requestId": "620F29DBA1A5BF3FE8AD3A11B31611B6",
+    "loaderId": "620F29DBA1A5BF3FE8AD3A11B31611B6",
+    "documentURL": "https://evil.other.test:4104/landing",
+    "request": {
+     "url": "https://evil.other.test:4104/landing",
+     "method": "GET",
+     "headers": {
+      "Referer": "https://shop.acme.test:4104/",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"macOS\""
+     },
+     "mixedContentType": "none",
+     "initialPriority": "VeryHigh",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "isSameSite": true
+    },
+    "timestamp": 2255638.817833,
+    "wallTime": 1797498472.088371,
+    "initiator": {
+     "type": "script",
+     "stack": {
+      "callFrames": [
+       {
+        "functionName": "",
+        "scriptId": "4",
+        "url": "https://shop.acme.test:4104/passive",
+        "lineNumber": 3,
+        "columnNumber": 16
+       }
+      ]
+     }
+    },
+    "redirectHasExtraInfo": true,
+    "redirectResponse": {
+     "url": "https://shop.acme.test:4104/go?next=https%3A%2F%2Fevil.other.test%3A4104%2Flanding",
+     "status": 302,
+     "statusText": "Found",
+     "headers": {
+      "Connection": "keep-alive",
+      "Date": "Thu, 17 Dec 2026 09:07:52 GMT",
+      "Keep-Alive": "timeout=5",
+      "Location": "https://evil.other.test:4104/landing",
+      "Transfer-Encoding": "chunked"
+     },
+     "mimeType": "",
+     "charset": "",
+     "connectionReused": true,
+     "connectionId": 258,
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4104,
+     "fromDiskCache": false,
+     "fromServiceWorker": false,
+     "fromPrefetchCache": false,
+     "encodedDataLength": 182,
+     "timing": {
+      "requestTime": 2255638.816884,
+      "proxyStart": -1,
+      "proxyEnd": -1,
+      "dnsStart": -1,
+      "dnsEnd": -1,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sslStart": -1,
+      "sslEnd": -1,
+      "workerStart": -1,
+      "workerReady": -1,
+      "workerFetchStart": -1,
+      "workerRespondWithSettled": -1,
+      "sendStart": 0.103,
+      "sendEnd": 0.157,
+      "pushStart": 0,
+      "pushEnd": 0,
+      "receiveHeadersStart": 0.443,
+      "receiveHeadersEnd": 0.461
+     },
+     "responseTime": 1797498472087.847,
+     "protocol": "http/1.1",
+     "alternateProtocolUsage": "unspecifiedReason",
+     "securityState": "insecure",
+     "securityDetails": {
+      "protocol": "TLS 1.3",
+      "keyExchange": "",
+      "keyExchangeGroup": "X25519",
+      "cipher": "AES_256_GCM",
+      "certificateId": 0,
+      "subjectName": "secure.acme.test",
+      "sanList": [
+       "secure.acme.test"
+      ],
+      "issuer": "secure.acme.test",
+      "validFrom": 1797498470,
+      "validTo": 1800090470,
+      "signedCertificateTimestampList": [],
+      "certificateTransparencyCompliance": "unknown",
+      "serverSignatureAlgorithm": 1027,
+      "encryptedClientHello": false
+     }
+    },
+    "type": "Document",
+    "frameId": "CD28788F8A89C1F706A5F68D25505733",
+    "hasUserGesture": false
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472088,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "requestId": "620F29DBA1A5BF3FE8AD3A11B31611B6",
+    "associatedCookies": [
+     {
+      "cookie": {
+       "name": "shop_session",
+       "value": "4cb89f5483943222c6c677550013dbf6",
+       "domain": "shop.acme.test",
+       "path": "/",
+       "expires": -1,
+       "size": 44,
+       "httpOnly": true,
+       "secure": true,
+       "session": true,
+       "sameSite": "None",
+       "priority": "Medium",
+       "sourceScheme": "Secure",
+       "sourcePort": 4104
+      },
+      "blockedReasons": [],
+      "exemptionReason": "None"
+     }
+    ],
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Connection": "keep-alive",
+     "Cookie": "shop_session=4cb89f5483943222c6c677550013dbf6",
+     "Host": "shop.acme.test:4104",
+     "Referer": "https://shop.acme.test:4104/passive",
+     "Sec-Fetch-Dest": "document",
+     "Sec-Fetch-Mode": "navigate",
+     "Sec-Fetch-Site": "same-origin",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+     "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+     "sec-ch-ua-mobile": "?0",
+     "sec-ch-ua-platform": "\"macOS\""
+    },
+    "connectTiming": {
+     "requestTime": 2255638.816884
+    },
+    "clientSecurityState": {
+     "initiatorIsSecureContext": true,
+     "initiatorIPAddressSpace": "Loopback",
+     "localNetworkAccessRequestPolicy": "Allow"
+    },
+    "siteHasCookieInOtherPartition": false
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472088,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "requestId": "10293.4",
+    "blockedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Date": "Thu, 17 Dec 2026 09:07:52 GMT",
+     "Keep-Alive": "timeout=5",
+     "Transfer-Encoding": "chunked"
+    },
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 404,
+    "headersText": "HTTP/1.1 404 Not Found\r\nDate: Thu, 17 Dec 2026 09:07:52 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "cookiePartitionKey": {
+     "topLevelSite": "https://acme.test",
+     "hasCrossSiteAncestor": false
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": []
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472088,
+   "method": "Network.responseReceived",
+   "params": {
+    "requestId": "10293.4",
+    "loaderId": "6DA3F228FB611ADC00258D229A02607B",
+    "timestamp": 2255638.817846,
+    "type": "Other",
+    "response": {
+     "url": "https://shop.acme.test:4104/favicon.ico",
+     "status": 404,
+     "statusText": "Not Found",
+     "headers": {
+      "Transfer-Encoding": "chunked",
+      "Keep-Alive": "timeout=5",
+      "Date": "Thu, 17 Dec 2026 09:07:52 GMT",
+      "Connection": "keep-alive"
+     },
+     "mimeType": "text/plain",
+     "charset": "",
+     "connectionReused": true,
+     "connectionId": 271,
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4104,
+     "fromDiskCache": false,
+     "fromServiceWorker": false,
+     "fromPrefetchCache": false,
+     "encodedDataLength": 138,
+     "timing": {
+      "requestTime": 2255638.817111,
+      "proxyStart": -1,
+      "proxyEnd": -1,
+      "dnsStart": -1,
+      "dnsEnd": -1,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sslStart": -1,
+      "sslEnd": -1,
+      "workerStart": -1,
+      "workerReady": -1,
+      "workerFetchStart": -1,
+      "workerRespondWithSettled": -1,
+      "sendStart": 0.067,
+      "sendEnd": 0.091,
+      "pushStart": 0,
+      "pushEnd": 0,
+      "receiveHeadersStart": 0.567,
+      "receiveHeadersEnd": 0.579
+     },
+     "responseTime": 1797498472088.198,
+     "protocol": "http/1.1",
+     "alternateProtocolUsage": "unspecifiedReason",
+     "securityState": "insecure",
+     "securityDetails": {
+      "protocol": "TLS 1.3",
+      "keyExchange": "",
+      "keyExchangeGroup": "X25519",
+      "cipher": "AES_256_GCM",
+      "certificateId": 0,
+      "subjectName": "secure.acme.test",
+      "sanList": [
+       "secure.acme.test"
+      ],
+      "issuer": "secure.acme.test",
+      "validFrom": 1797498470,
+      "validTo": 1800090470,
+      "signedCertificateTimestampList": [],
+      "certificateTransparencyCompliance": "unknown",
+      "serverSignatureAlgorithm": 1027,
+      "encryptedClientHello": false
+     }
+    },
+    "hasExtraInfo": true,
+    "frameId": "CD28788F8A89C1F706A5F68D25505733"
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472088,
+   "method": "Network.loadingFinished",
+   "params": {
+    "requestId": "10293.4",
+    "timestamp": 2255638.817749,
+    "encodedDataLength": 143,
+    "encodedBodyLength": 0
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472088,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "requestId": "620F29DBA1A5BF3FE8AD3A11B31611B6",
+    "blockedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Date": "Thu, 17 Dec 2026 09:07:52 GMT",
+     "Keep-Alive": "timeout=5",
+     "Location": "https://evil.other.test:4104/landing",
+     "Transfer-Encoding": "chunked"
+    },
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 302,
+    "headersText": "HTTP/1.1 302 Found\r\nLocation: https://evil.other.test:4104/landing\r\nDate: Thu, 17 Dec 2026 09:07:52 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "cookiePartitionKey": {
+     "topLevelSite": "https://acme.test",
+     "hasCrossSiteAncestor": false
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": []
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472090,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "requestId": "620F29DBA1A5BF3FE8AD3A11B31611B6",
+    "associatedCookies": [],
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Connection": "keep-alive",
+     "Host": "evil.other.test:4104",
+     "Referer": "https://shop.acme.test:4104/",
+     "Sec-Fetch-Dest": "document",
+     "Sec-Fetch-Mode": "navigate",
+     "Sec-Fetch-Site": "cross-site",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+     "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+     "sec-ch-ua-mobile": "?0",
+     "sec-ch-ua-platform": "\"macOS\""
+    },
+    "connectTiming": {
+     "requestTime": 2255638.817999
+    },
+    "clientSecurityState": {
+     "initiatorIsSecureContext": true,
+     "initiatorIPAddressSpace": "Loopback",
+     "localNetworkAccessRequestPolicy": "Allow"
+    },
+    "siteHasCookieInOtherPartition": false
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472095,
+   "method": "Network.responseReceived",
+   "params": {
+    "requestId": "620F29DBA1A5BF3FE8AD3A11B31611B6",
+    "loaderId": "620F29DBA1A5BF3FE8AD3A11B31611B6",
+    "timestamp": 2255638.824938,
+    "type": "Document",
+    "response": {
+     "url": "https://evil.other.test:4104/landing",
+     "status": 200,
+     "statusText": "OK",
+     "headers": {
+      "Connection": "keep-alive",
+      "Content-Type": "text/html; charset=utf-8",
+      "Date": "Thu, 17 Dec 2026 09:07:52 GMT",
+      "Keep-Alive": "timeout=5",
+      "Strict-Transport-Security": "max-age=31536000",
+      "Transfer-Encoding": "chunked",
+      "X-Frame-Options": "DENY"
+     },
+     "mimeType": "text/html",
+     "charset": "utf-8",
+     "connectionReused": false,
+     "connectionId": 321,
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4104,
+     "fromDiskCache": false,
+     "fromServiceWorker": false,
+     "fromPrefetchCache": false,
+     "encodedDataLength": 239,
+     "timing": {
+      "requestTime": 2255638.817999,
+      "proxyStart": -1,
+      "proxyEnd": -1,
+      "dnsStart": 0.069,
+      "dnsEnd": 0.073,
+      "connectStart": 0.073,
+      "connectEnd": 1.047,
+      "sslStart": 0.211,
+      "sslEnd": 1.045,
+      "workerStart": -1,
+      "workerReady": -1,
+      "workerFetchStart": -1,
+      "workerRespondWithSettled": -1,
+      "sendStart": 1.085,
+      "sendEnd": 1.104,
+      "pushStart": 0,
+      "pushEnd": 0,
+      "receiveHeadersStart": 1.523,
+      "receiveHeadersEnd": 1.538
+     },
+     "responseTime": 1797498472090.042,
+     "protocol": "http/1.1",
+     "alternateProtocolUsage": "unspecifiedReason",
+     "securityState": "insecure",
+     "securityDetails": {
+      "protocol": "TLS 1.3",
+      "keyExchange": "",
+      "keyExchangeGroup": "X25519",
+      "cipher": "AES_256_GCM",
+      "certificateId": 0,
+      "subjectName": "secure.acme.test",
+      "sanList": [
+       "secure.acme.test"
+      ],
+      "issuer": "secure.acme.test",
+      "validFrom": 1797498470,
+      "validTo": 1800090470,
+      "signedCertificateTimestampList": [],
+      "certificateTransparencyCompliance": "unknown",
+      "serverSignatureAlgorithm": 1027,
+      "encryptedClientHello": false
+     }
+    },
+    "hasExtraInfo": true,
+    "frameId": "CD28788F8A89C1F706A5F68D25505733"
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472096,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "requestId": "620F29DBA1A5BF3FE8AD3A11B31611B6",
+    "blockedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Content-Type": "text/html; charset=utf-8",
+     "Date": "Thu, 17 Dec 2026 09:07:52 GMT",
+     "Keep-Alive": "timeout=5",
+     "Strict-Transport-Security": "max-age=31536000",
+     "Transfer-Encoding": "chunked",
+     "X-Frame-Options": "DENY"
+    },
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 200,
+    "headersText": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nStrict-Transport-Security: max-age=31536000\r\nX-Frame-Options: DENY\r\nDate: Thu, 17 Dec 2026 09:07:52 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "cookiePartitionKey": {
+     "topLevelSite": "https://other.test",
+     "hasCrossSiteAncestor": false
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": []
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472097,
+   "method": "Page.frameNavigated",
+   "params": {
+    "frame": {
+     "id": "CD28788F8A89C1F706A5F68D25505733",
+     "loaderId": "620F29DBA1A5BF3FE8AD3A11B31611B6",
+     "url": "https://evil.other.test:4104/landing",
+     "domainAndRegistry": "other.test",
+     "securityOrigin": "https://evil.other.test:4104",
+     "securityOriginDetails": {
+      "isLocalhost": false
+     },
+     "mimeType": "text/html",
+     "adFrameStatus": {
+      "adFrameType": "none"
+     },
+     "secureContextType": "Secure",
+     "crossOriginIsolatedContextType": "NotIsolated",
+     "gatedAPIFeatures": []
+    },
+    "type": "Navigation"
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472098,
+   "method": "Network.policyUpdated",
+   "params": {},
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472100,
+   "method": "Network.dataReceived",
+   "params": {
+    "requestId": "620F29DBA1A5BF3FE8AD3A11B31611B6",
+    "timestamp": 2255638.827099,
+    "dataLength": 106,
+    "encodedDataLength": 0
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472100,
+   "method": "Network.loadingFinished",
+   "params": {
+    "requestId": "620F29DBA1A5BF3FE8AD3A11B31611B6",
+    "timestamp": 2255638.819609,
+    "encodedDataLength": 356,
+    "encodedBodyLength": 106
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472104,
+   "method": "Page.domContentEventFired",
+   "params": {
+    "timestamp": 2255638.828783
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472104,
+   "method": "Page.loadEventFired",
+   "params": {
+    "timestamp": 2255638.829281
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472105,
+   "method": "Page.frameStoppedLoading",
+   "params": {
+    "frameId": "CD28788F8A89C1F706A5F68D25505733"
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472107,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "requestId": "10292.2",
+    "loaderId": "620F29DBA1A5BF3FE8AD3A11B31611B6",
+    "documentURL": "https://evil.other.test:4104/landing",
+    "request": {
+     "url": "https://evil.other.test:4104/favicon.ico",
+     "method": "GET",
+     "headers": {
+      "sec-ch-ua-platform": "\"macOS\"",
+      "Referer": "https://evil.other.test:4104/landing",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "sec-ch-ua-mobile": "?0"
+     },
+     "mixedContentType": "none",
+     "initialPriority": "High",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "isSameSite": true
+    },
+    "timestamp": 2255638.835528,
+    "wallTime": 1797498472.106072,
+    "initiator": {
+     "type": "other"
+    },
+    "redirectHasExtraInfo": false,
+    "type": "Other",
+    "frameId": "CD28788F8A89C1F706A5F68D25505733",
+    "hasUserGesture": false
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472107,
+   "method": "Network.responseReceived",
+   "params": {
+    "requestId": "10292.2",
+    "loaderId": "620F29DBA1A5BF3FE8AD3A11B31611B6",
+    "timestamp": 2255638.836529,
+    "type": "Other",
+    "response": {
+     "url": "https://evil.other.test:4104/favicon.ico",
+     "status": 200,
+     "statusText": "OK",
+     "headers": {
+      "Transfer-Encoding": "chunked",
+      "Strict-Transport-Security": "max-age=31536000",
+      "Keep-Alive": "timeout=5",
+      "Date": "Thu, 17 Dec 2026 09:07:52 GMT",
+      "Content-Type": "text/html; charset=utf-8",
+      "Connection": "keep-alive",
+      "X-Frame-Options": "DENY"
+     },
+     "mimeType": "text/html",
+     "charset": "utf-8",
+     "connectionReused": true,
+     "connectionId": 321,
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4104,
+     "fromDiskCache": false,
+     "fromServiceWorker": false,
+     "fromPrefetchCache": false,
+     "encodedDataLength": 239,
+     "timing": {
+      "requestTime": 2255638.835775,
+      "proxyStart": -1,
+      "proxyEnd": -1,
+      "dnsStart": -1,
+      "dnsEnd": -1,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sslStart": -1,
+      "sslEnd": -1,
+      "workerStart": -1,
+      "workerReady": -1,
+      "workerFetchStart": -1,
+      "workerRespondWithSettled": -1,
+      "sendStart": 0.151,
+      "sendEnd": 0.189,
+      "pushStart": 0,
+      "pushEnd": 0,
+      "receiveHeadersStart": 0.527,
+      "receiveHeadersEnd": 0.548
+     },
+     "responseTime": 1797498472106.821,
+     "protocol": "http/1.1",
+     "alternateProtocolUsage": "unspecifiedReason",
+     "securityState": "insecure",
+     "securityDetails": {
+      "protocol": "TLS 1.3",
+      "keyExchange": "",
+      "keyExchangeGroup": "X25519",
+      "cipher": "AES_256_GCM",
+      "certificateId": 0,
+      "subjectName": "secure.acme.test",
+      "sanList": [
+       "secure.acme.test"
+      ],
+      "issuer": "secure.acme.test",
+      "validFrom": 1797498470,
+      "validTo": 1800090470,
+      "signedCertificateTimestampList": [],
+      "certificateTransparencyCompliance": "unknown",
+      "serverSignatureAlgorithm": 1027,
+      "encryptedClientHello": false
+     }
+    },
+    "hasExtraInfo": true,
+    "frameId": "CD28788F8A89C1F706A5F68D25505733"
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472107,
+   "method": "Network.dataReceived",
+   "params": {
+    "requestId": "10292.2",
+    "timestamp": 2255638.836549,
+    "dataLength": 106,
+    "encodedDataLength": 0
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472107,
+   "method": "Network.dataReceived",
+   "params": {
+    "requestId": "10292.2",
+    "timestamp": 2255638.836611,
+    "dataLength": 0,
+    "encodedDataLength": 117
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472107,
+   "method": "Network.loadingFinished",
+   "params": {
+    "requestId": "10292.2",
+    "timestamp": 2255638.836414,
+    "encodedDataLength": 356,
+    "encodedBodyLength": 106
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472107,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "requestId": "10292.2",
+    "associatedCookies": [],
+    "headers": {
+     "Accept": "image/jxl,image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Connection": "keep-alive",
+     "Host": "evil.other.test:4104",
+     "Referer": "https://evil.other.test:4104/landing",
+     "Sec-Fetch-Dest": "image",
+     "Sec-Fetch-Mode": "no-cors",
+     "Sec-Fetch-Site": "same-origin",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+     "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+     "sec-ch-ua-mobile": "?0",
+     "sec-ch-ua-platform": "\"macOS\""
+    },
+    "connectTiming": {
+     "requestTime": 2255638.835775
+    },
+    "clientSecurityState": {
+     "initiatorIsSecureContext": true,
+     "initiatorIPAddressSpace": "Loopback",
+     "localNetworkAccessRequestPolicy": "PermissionBlock"
+    },
+    "siteHasCookieInOtherPartition": false
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  },
+  {
+   "t": 1797498472107,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "requestId": "10292.2",
+    "blockedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Content-Type": "text/html; charset=utf-8",
+     "Date": "Thu, 17 Dec 2026 09:07:52 GMT",
+     "Keep-Alive": "timeout=5",
+     "Strict-Transport-Security": "max-age=31536000",
+     "Transfer-Encoding": "chunked",
+     "X-Frame-Options": "DENY"
+    },
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 200,
+    "headersText": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nStrict-Transport-Security: max-age=31536000\r\nX-Frame-Options: DENY\r\nDate: Thu, 17 Dec 2026 09:07:52 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "cookiePartitionKey": {
+     "topLevelSite": "https://other.test",
+     "hasCrossSiteAncestor": false
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": []
+   },
+   "session": "36FB2232C57B25ED9B91BD1ED234A572"
+  }
+ ],
+ "sessions": {
+  "36FB2232C57B25ED9B91BD1ED234A572": {
+   "fullStacks": true
+  }
+ },
+ "extensions": [
+  {
+   "id": "mpeldbjkgjeanmfgmobamdjcignnmimk",
+   "name": "Lab extension: wrapper",
+   "version": "1.0.0",
+   "underTest": true
+  }
+ ]
+}

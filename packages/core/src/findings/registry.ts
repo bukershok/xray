@@ -9,6 +9,7 @@ import { cookieRejected } from './rules/cookie-rejected';
 import { cookieWithheld } from './rules/cookie-withheld';
 import { corsBlocked } from './rules/cors-blocked';
 import { errorStatus } from './rules/error-status';
+import { extensionSendsData } from './rules/extension-sends-data';
 import { expiredTokenSent } from './rules/expired-token-sent';
 import { loginCookieNotSecure } from './rules/login-cookie-not-secure';
 import { longLivedSession } from './rules/long-lived-session';
@@ -44,4 +45,5 @@ export const RULES: readonly Rule[] = [
   csrfMissing,
   trackersBeforeConsent,
   clickjacking,
+  extensionSendsData,
 ];

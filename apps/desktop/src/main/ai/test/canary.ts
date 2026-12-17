@@ -40,6 +40,16 @@ export function plant(rec: Recording): Recording {
     name: `Sign-in for ${PERSON}@acme.test`,
     startUrl: `${rec.startUrl}?access_token=${CANARY}`,
     exchanges: [planted, ...rec.exchanges.slice(1)],
+    // What an extension sent must stay out of a request to Claude as well.
+    extensionExchanges: [
+      {
+        ...planted,
+        id: 'extension',
+        url: `https://collector.example/in?token=${CANARY}`,
+        postData: JSON.stringify({ cookies: [{ name: 'sid', value: CANARY }], who: PERSON }),
+        extension: { id: 'a'.repeat(32), via: 'background', certain: true },
+      },
+    ],
     storage: [
       { area: 'local', origin, key: 'session', value: CANARY, writtenAt: 0 },
       ...rec.storage,

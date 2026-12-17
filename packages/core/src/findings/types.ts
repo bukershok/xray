@@ -25,6 +25,8 @@ export interface RuleContext {
   recording: Recording;
   story: Story;
   exchanges: Exchange[];
+  /** Requests that browser extensions made. Never part of `exchanges`. */
+  extensionExchanges: Exchange[];
 }
 
 export interface Rule {

@@ -35,7 +35,7 @@ function tabCount(tab: ReviewTab, { analysis, recording, insights }: ReviewModel
     case 'findings':
       return analysis.counts.critical + analysis.counts.warning;
     case 'requests':
-      return recording.exchanges.length;
+      return recording.exchanges.length + (recording.extensionExchanges?.length ?? 0);
     default:
       return undefined;
   }

@@ -1,4 +1,4 @@
-import { Fragment, useState, type KeyboardEvent } from 'react';
+import { Fragment, useState, type KeyboardEvent, type ReactNode } from 'react';
 import type { Step, Story } from '@xray/core';
 import { Icon } from '../../components/Icon';
 import { formatOffset, plural } from '../../format';
@@ -10,10 +10,12 @@ const N_CLASS = { critical: 'story-n story-n-bad mono', warning: 'story-n story-
 function StepRow({
   step,
   severity,
+  mark,
   selected,
   onSelect,
 }: {
   step: Step;
+  mark?: ReactNode;
   severity?: StepSeverity;
   selected: boolean;
   onSelect: () => void;
@@ -39,6 +41,7 @@ function StepRow({
             {step.method} {step.status ?? '—'} · {formatOffset(step.at)}
           </span>
         </span>
+        {mark}
         {severity === 'critical' && <span className="chip chip-critical story-chip">Problem</span>}
         {severity === 'warning' && <span className="chip chip-warning story-chip">Warning</span>}
       </button>
@@ -91,11 +94,14 @@ function arrowKeyHandler(
 export function StoryList({
   story,
   severities,
+  marks,
   selectedId,
   onSelect,
 }: {
   story: Story;
   severities: Map<string, StepSeverity>;
+  /** Extra marks by step, for example "Extension?". */
+  marks?: Map<string, ReactNode>;
   selectedId?: string;
   onSelect: (id: string) => void;
 }) {
@@ -113,6 +119,7 @@ export function StoryList({
           <StepRow
             step={s}
             severity={severities.get(s.id)}
+            mark={marks?.get(s.id)}
             selected={s.id === selectedId}
             onSelect={() => onSelect(s.id)}
           />

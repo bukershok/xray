@@ -1,3 +1,4 @@
+import type { SessionKind } from '@xray/core';
 import {
   createContext,
   useCallback,
@@ -195,9 +196,11 @@ function useCompareActions(dispatch: React.Dispatch<Action>, toast: ShowToast) {
   );
 
   const recordAgain = useCallback(
-    async (summary: RecordingSummary) => {
+    async (summary: RecordingSummary, sessionKind?: SessionKind) => {
       try {
-        await api.startCapture({ url: summary.startUrl, mode: summary.mode });
+        // A clean session starts the same way each time, so it can run again in the Xray browser.
+        if (sessionKind === 'clean') await api.recordClean({ url: summary.startUrl });
+        else await api.startCapture({ url: summary.startUrl, mode: summary.mode });
         dispatch({ type: 'rerun', of: summary.id });
         dispatch({ type: 'view', view: 'record' });
       } catch (e) {

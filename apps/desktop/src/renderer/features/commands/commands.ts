@@ -1,3 +1,4 @@
+import { canRecordAgain } from '../chrome';
 import type { IconName } from '../../components/Icon';
 import { formatDateTime, shortcut } from '../../format';
 import type { useStore } from '../../state/store';
@@ -67,15 +68,15 @@ function appCommands(store: Store): Command[] {
 type Draft = Omit<Command, 'group'> & { when?: boolean };
 
 /** Record again, compare, share and report: what to do with the run as a whole. */
-function runCommands(store: Store, { summary }: ReviewModel): Draft[] {
+function runCommands(store: Store, { summary, recording }: ReviewModel): Draft[] {
   return [
     {
       id: 'again',
-      when: !summary.imported,
+      when: !summary.imported && canRecordAgain(recording.sessionKind),
       label: 'Record again',
       keywords: 'rerun repeat',
       icon: 'reload',
-      run: () => void store.recordAgain(summary),
+      run: () => void store.recordAgain(summary, recording.sessionKind),
     },
     {
       id: 'compare',

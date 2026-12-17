@@ -1,0 +1,2419 @@
+{
+ "events": [
+  {
+   "t": 1797498452975,
+   "method": "Network.responseReceived",
+   "params": {
+    "requestId": "DAE18D75320ECFCD204334CE9BE7B1E2",
+    "loaderId": "",
+    "timestamp": 2255619.705091,
+    "type": "Script",
+    "response": {
+     "url": "chrome-extension://jalpgdiodmgnbeelpabolcoaahlphhcp/background.js",
+     "status": 200,
+     "statusText": "OK",
+     "headers": {
+      "Content-Security-Policy": "script-src 'self';",
+      "cache-control": "no-cache",
+      "Service-Worker-Allowed": "/",
+      "ETag": "\"VIBbOmCDTQDKabrmqL01IiyG0Ek=\"",
+      "Content-Type": "text/javascript",
+      "Last-Modified": "Thu, 17 Dec 2026 08:58:12 GMT"
+     },
+     "mimeType": "text/javascript",
+     "charset": "",
+     "connectionReused": false,
+     "connectionId": 0,
+     "fromDiskCache": false,
+     "fromServiceWorker": false,
+     "fromPrefetchCache": false,
+     "encodedDataLength": -1,
+     "protocol": "chrome-extension",
+     "alternateProtocolUsage": "alternativeJobWonWithoutRace",
+     "securityState": "unknown"
+    },
+    "hasExtraInfo": false
+   },
+   "session": "2716B55C8F5882E73F61C83FE1511F55"
+  },
+  {
+   "t": 1797498452975,
+   "method": "Network.dataReceived",
+   "params": {
+    "requestId": "DAE18D75320ECFCD204334CE9BE7B1E2",
+    "timestamp": 2255619.705254,
+    "dataLength": 432,
+    "encodedDataLength": 0
+   },
+   "session": "2716B55C8F5882E73F61C83FE1511F55"
+  },
+  {
+   "t": 1797498452977,
+   "method": "Network.loadingFinished",
+   "params": {
+    "requestId": "DAE18D75320ECFCD204334CE9BE7B1E2",
+    "timestamp": 2255619.70656,
+    "encodedDataLength": -1,
+    "encodedBodyLength": 0
+   },
+   "session": "2716B55C8F5882E73F61C83FE1511F55"
+  },
+  {
+   "t": 1797498453837,
+   "method": "Page.frameStartedNavigating",
+   "params": {
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24",
+    "url": "http://localhost:4101/dashboard",
+    "loaderId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "navigationType": "differentDocument"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453839,
+   "method": "Page.frameStartedLoading",
+   "params": {
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453840,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "requestId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "loaderId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "documentURL": "http://localhost:4101/dashboard",
+    "request": {
+     "url": "http://localhost:4101/dashboard",
+     "method": "GET",
+     "headers": {
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"macOS\""
+     },
+     "mixedContentType": "none",
+     "initialPriority": "VeryHigh",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "isSameSite": true
+    },
+    "timestamp": 2255620.569918,
+    "wallTime": 1797498453.840495,
+    "initiator": {
+     "type": "other"
+    },
+    "redirectHasExtraInfo": false,
+    "type": "Document",
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24",
+    "hasUserGesture": false
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453844,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "requestId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "loaderId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "documentURL": "http://localhost:4101/saml/login?attempt=1",
+    "request": {
+     "url": "http://localhost:4101/saml/login?attempt=1",
+     "method": "GET",
+     "headers": {
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"macOS\""
+     },
+     "mixedContentType": "none",
+     "initialPriority": "VeryHigh",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "isSameSite": true
+    },
+    "timestamp": 2255620.573482,
+    "wallTime": 1797498453.844064,
+    "initiator": {
+     "type": "other"
+    },
+    "redirectHasExtraInfo": true,
+    "redirectResponse": {
+     "url": "http://localhost:4101/dashboard",
+     "status": 302,
+     "statusText": "Found",
+     "headers": {
+      "Connection": "keep-alive",
+      "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+      "Keep-Alive": "timeout=5",
+      "Location": "/saml/login?attempt=1",
+      "Transfer-Encoding": "chunked"
+     },
+     "mimeType": "",
+     "charset": "",
+     "connectionReused": true,
+     "connectionId": 256,
+     "remoteIPAddress": "[::1]",
+     "remotePort": 4101,
+     "fromDiskCache": false,
+     "fromServiceWorker": false,
+     "fromPrefetchCache": false,
+     "encodedDataLength": 167,
+     "timing": {
+      "requestTime": 2255620.570946,
+      "proxyStart": -1,
+      "proxyEnd": -1,
+      "dnsStart": -1,
+      "dnsEnd": -1,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sslStart": -1,
+      "sslEnd": -1,
+      "workerStart": -1,
+      "workerReady": -1,
+      "workerFetchStart": -1,
+      "workerRespondWithSettled": -1,
+      "sendStart": 0.378,
+      "sendEnd": 0.509,
+      "pushStart": 0,
+      "pushEnd": 0,
+      "receiveHeadersStart": 1.084,
+      "receiveHeadersEnd": 1.131
+     },
+     "responseTime": 1797498453842.589,
+     "protocol": "http/1.1",
+     "alternateProtocolUsage": "unspecifiedReason",
+     "securityState": "secure"
+    },
+    "type": "Document",
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24",
+    "hasUserGesture": false
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453844,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "requestId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "associatedCookies": [],
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Connection": "keep-alive",
+     "Host": "localhost:4101",
+     "Sec-Fetch-Dest": "document",
+     "Sec-Fetch-Mode": "navigate",
+     "Sec-Fetch-Site": "none",
+     "Sec-Fetch-User": "?1",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+     "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+     "sec-ch-ua-mobile": "?0",
+     "sec-ch-ua-platform": "\"macOS\""
+    },
+    "connectTiming": {
+     "requestTime": 2255620.570946
+    },
+    "siteHasCookieInOtherPartition": false
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453844,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "requestId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "blockedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+     "Keep-Alive": "timeout=5",
+     "Location": "/saml/login?attempt=1",
+     "Transfer-Encoding": "chunked"
+    },
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 302,
+    "headersText": "HTTP/1.1 302 Found\r\nLocation: /saml/login?attempt=1\r\nDate: Thu, 17 Dec 2026 09:07:33 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "cookiePartitionKey": {
+     "topLevelSite": "http://localhost",
+     "hasCrossSiteAncestor": false
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": []
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453845,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "requestId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "associatedCookies": [],
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Connection": "keep-alive",
+     "Host": "localhost:4101",
+     "Sec-Fetch-Dest": "document",
+     "Sec-Fetch-Mode": "navigate",
+     "Sec-Fetch-Site": "none",
+     "Sec-Fetch-User": "?1",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+     "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+     "sec-ch-ua-mobile": "?0",
+     "sec-ch-ua-platform": "\"macOS\""
+    },
+    "connectTiming": {
+     "requestTime": 2255620.574034
+    },
+    "siteHasCookieInOtherPartition": false
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453846,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "requestId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "loaderId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "documentURL": "http://127.0.0.1:4200/sso?SAMLRequest=fVBLT8MwDP4rVe5dknYvrLZStV0mjcsGHLigLLhqpTxKnCB%2BPtkQ0rhws7%2BHP9sNKWtm6FMc3Qk%2FElIsvqxxBDeiZSk48IomAqcsEkQN5%2F7xCNVCwBx89Nobdmf536GIMMTJO1Yc9i17q1ZCDPWwreVaXeRlYMULBsp8y7I8i4gSHhxF5WKGRLUuZVXKzZN4ALGBul5sl6tXVvS%2Fc3feUbIYzhg%2BJ43Pp2PLxhhn4Nx4rczoKcJSCsmvy3KliXXNtYRbVOiUtljmw94bfg%2F%2FdH8f1X0D&RelayState=1",
+    "request": {
+     "url": "http://127.0.0.1:4200/sso?SAMLRequest=fVBLT8MwDP4rVe5dknYvrLZStV0mjcsGHLigLLhqpTxKnCB%2BPtkQ0rhws7%2BHP9sNKWtm6FMc3Qk%2FElIsvqxxBDeiZSk48IomAqcsEkQN5%2F7xCNVCwBx89Nobdmf536GIMMTJO1Yc9i17q1ZCDPWwreVaXeRlYMULBsp8y7I8i4gSHhxF5WKGRLUuZVXKzZN4ALGBul5sl6tXVvS%2Fc3feUbIYzhg%2BJ43Pp2PLxhhn4Nx4rczoKcJSCsmvy3KliXXNtYRbVOiUtljmw94bfg%2F%2FdH8f1X0D&RelayState=1",
+     "method": "GET",
+     "headers": {
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"macOS\""
+     },
+     "mixedContentType": "none",
+     "initialPriority": "VeryHigh",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "isSameSite": true
+    },
+    "timestamp": 2255620.575643,
+    "wallTime": 1797498453.846218,
+    "initiator": {
+     "type": "other"
+    },
+    "redirectHasExtraInfo": true,
+    "redirectResponse": {
+     "url": "http://localhost:4101/saml/login?attempt=1",
+     "status": 302,
+     "statusText": "Found",
+     "headers": {
+      "Connection": "keep-alive",
+      "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+      "Keep-Alive": "timeout=5",
+      "Location": "http://127.0.0.1:4200/sso?SAMLRequest=fVBLT8MwDP4rVe5dknYvrLZStV0mjcsGHLigLLhqpTxKnCB%2BPtkQ0rhws7%2BHP9sNKWtm6FMc3Qk%2FElIsvqxxBDeiZSk48IomAqcsEkQN5%2F7xCNVCwBx89Nobdmf536GIMMTJO1Yc9i17q1ZCDPWwreVaXeRlYMULBsp8y7I8i4gSHhxF5WKGRLUuZVXKzZN4ALGBul5sl6tXVvS%2Fc3feUbIYzhg%2BJ43Pp2PLxhhn4Nx4rczoKcJSCsmvy3KliXXNtYRbVOiUtljmw94bfg%2F%2FdH8f1X0D&RelayState=1",
+      "Transfer-Encoding": "chunked"
+     },
+     "mimeType": "",
+     "charset": "",
+     "connectionReused": true,
+     "connectionId": 256,
+     "remoteIPAddress": "[::1]",
+     "remotePort": 4101,
+     "fromDiskCache": false,
+     "fromServiceWorker": false,
+     "fromPrefetchCache": false,
+     "encodedDataLength": 497,
+     "timing": {
+      "requestTime": 2255620.574034,
+      "proxyStart": -1,
+      "proxyEnd": -1,
+      "dnsStart": -1,
+      "dnsEnd": -1,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sslStart": -1,
+      "sslEnd": -1,
+      "workerStart": -1,
+      "workerReady": -1,
+      "workerFetchStart": -1,
+      "workerRespondWithSettled": -1,
+      "sendStart": 0.117,
+      "sendEnd": 0.18,
+      "pushStart": 0,
+      "pushEnd": 0,
+      "receiveHeadersStart": 0.945,
+      "receiveHeadersEnd": 0.989
+     },
+     "responseTime": 1797498453845.539,
+     "protocol": "http/1.1",
+     "alternateProtocolUsage": "unspecifiedReason",
+     "securityState": "secure"
+    },
+    "type": "Document",
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24",
+    "hasUserGesture": false
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453846,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "requestId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "blockedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+     "Keep-Alive": "timeout=5",
+     "Location": "http://127.0.0.1:4200/sso?SAMLRequest=fVBLT8MwDP4rVe5dknYvrLZStV0mjcsGHLigLLhqpTxKnCB%2BPtkQ0rhws7%2BHP9sNKWtm6FMc3Qk%2FElIsvqxxBDeiZSk48IomAqcsEkQN5%2F7xCNVCwBx89Nobdmf536GIMMTJO1Yc9i17q1ZCDPWwreVaXeRlYMULBsp8y7I8i4gSHhxF5WKGRLUuZVXKzZN4ALGBul5sl6tXVvS%2Fc3feUbIYzhg%2BJ43Pp2PLxhhn4Nx4rczoKcJSCsmvy3KliXXNtYRbVOiUtljmw94bfg%2F%2FdH8f1X0D&RelayState=1",
+     "Transfer-Encoding": "chunked"
+    },
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 302,
+    "headersText": "HTTP/1.1 302 Found\r\nLocation: http://127.0.0.1:4200/sso?SAMLRequest=fVBLT8MwDP4rVe5dknYvrLZStV0mjcsGHLigLLhqpTxKnCB%2BPtkQ0rhws7%2BHP9sNKWtm6FMc3Qk%2FElIsvqxxBDeiZSk48IomAqcsEkQN5%2F7xCNVCwBx89Nobdmf536GIMMTJO1Yc9i17q1ZCDPWwreVaXeRlYMULBsp8y7I8i4gSHhxF5WKGRLUuZVXKzZN4ALGBul5sl6tXVvS%2Fc3feUbIYzhg%2BJ43Pp2PLxhhn4Nx4rczoKcJSCsmvy3KliXXNtYRbVOiUtljmw94bfg%2F%2FdH8f1X0D&RelayState=1\r\nDate: Thu, 17 Dec 2026 09:07:33 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "cookiePartitionKey": {
+     "topLevelSite": "http://localhost",
+     "hasCrossSiteAncestor": false
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": []
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453847,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "requestId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "associatedCookies": [],
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Connection": "keep-alive",
+     "Host": "127.0.0.1:4200",
+     "Sec-Fetch-Dest": "document",
+     "Sec-Fetch-Mode": "navigate",
+     "Sec-Fetch-Site": "none",
+     "Sec-Fetch-User": "?1",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+     "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+     "sec-ch-ua-mobile": "?0",
+     "sec-ch-ua-platform": "\"macOS\""
+    },
+    "connectTiming": {
+     "requestTime": 2255620.575899
+    },
+    "siteHasCookieInOtherPartition": false
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453847,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "requestId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "blockedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Content-Type": "text/html; charset=utf-8",
+     "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+     "Keep-Alive": "timeout=5",
+     "Transfer-Encoding": "chunked",
+     "X-Frame-Options": "DENY"
+    },
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 200,
+    "headersText": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nX-Frame-Options: DENY\r\nDate: Thu, 17 Dec 2026 09:07:33 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "cookiePartitionKey": {
+     "topLevelSite": "http://127.0.0.1",
+     "hasCrossSiteAncestor": false
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": []
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453848,
+   "method": "Network.responseReceived",
+   "params": {
+    "requestId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "loaderId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "timestamp": 2255620.577496,
+    "type": "Document",
+    "response": {
+     "url": "http://127.0.0.1:4200/sso?SAMLRequest=fVBLT8MwDP4rVe5dknYvrLZStV0mjcsGHLigLLhqpTxKnCB%2BPtkQ0rhws7%2BHP9sNKWtm6FMc3Qk%2FElIsvqxxBDeiZSk48IomAqcsEkQN5%2F7xCNVCwBx89Nobdmf536GIMMTJO1Yc9i17q1ZCDPWwreVaXeRlYMULBsp8y7I8i4gSHhxF5WKGRLUuZVXKzZN4ALGBul5sl6tXVvS%2Fc3feUbIYzhg%2BJ43Pp2PLxhhn4Nx4rczoKcJSCsmvy3KliXXNtYRbVOiUtljmw94bfg%2F%2FdH8f1X0D&RelayState=1",
+     "status": 200,
+     "statusText": "OK",
+     "headers": {
+      "Connection": "keep-alive",
+      "Content-Type": "text/html; charset=utf-8",
+      "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+      "Keep-Alive": "timeout=5",
+      "Transfer-Encoding": "chunked",
+      "X-Frame-Options": "DENY"
+     },
+     "mimeType": "text/html",
+     "charset": "utf-8",
+     "connectionReused": false,
+     "connectionId": 273,
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4200,
+     "fromDiskCache": false,
+     "fromServiceWorker": false,
+     "fromPrefetchCache": false,
+     "encodedDataLength": 194,
+     "timing": {
+      "requestTime": 2255620.575899,
+      "proxyStart": -1,
+      "proxyEnd": -1,
+      "dnsStart": 0.073,
+      "dnsEnd": 0.082,
+      "connectStart": 0.082,
+      "connectEnd": 0.43,
+      "sslStart": -1,
+      "sslEnd": -1,
+      "workerStart": -1,
+      "workerReady": -1,
+      "workerFetchStart": -1,
+      "workerRespondWithSettled": -1,
+      "sendStart": 0.497,
+      "sendEnd": 0.534,
+      "pushStart": 0,
+      "pushEnd": 0,
+      "receiveHeadersStart": 0.948,
+      "receiveHeadersEnd": 1.002
+     },
+     "responseTime": 1797498453847.406,
+     "protocol": "http/1.1",
+     "alternateProtocolUsage": "unspecifiedReason",
+     "securityState": "secure"
+    },
+    "hasExtraInfo": true,
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453850,
+   "method": "Page.frameNavigated",
+   "params": {
+    "frame": {
+     "id": "D2DC2A033C59B03C8F6F1D1F9E197C24",
+     "loaderId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+     "url": "http://127.0.0.1:4200/sso?SAMLRequest=fVBLT8MwDP4rVe5dknYvrLZStV0mjcsGHLigLLhqpTxKnCB%2BPtkQ0rhws7%2BHP9sNKWtm6FMc3Qk%2FElIsvqxxBDeiZSk48IomAqcsEkQN5%2F7xCNVCwBx89Nobdmf536GIMMTJO1Yc9i17q1ZCDPWwreVaXeRlYMULBsp8y7I8i4gSHhxF5WKGRLUuZVXKzZN4ALGBul5sl6tXVvS%2Fc3feUbIYzhg%2BJ43Pp2PLxhhn4Nx4rczoKcJSCsmvy3KliXXNtYRbVOiUtljmw94bfg%2F%2FdH8f1X0D&RelayState=1",
+     "domainAndRegistry": "",
+     "securityOrigin": "http://127.0.0.1:4200",
+     "securityOriginDetails": {
+      "isLocalhost": true
+     },
+     "mimeType": "text/html",
+     "adFrameStatus": {
+      "adFrameType": "none"
+     },
+     "secureContextType": "SecureLocalhost",
+     "crossOriginIsolatedContextType": "NotIsolated",
+     "gatedAPIFeatures": []
+    },
+    "type": "Navigation"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453852,
+   "method": "Network.policyUpdated",
+   "params": {},
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453856,
+   "method": "Network.dataReceived",
+   "params": {
+    "requestId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "timestamp": 2255620.580612,
+    "dataLength": 1213,
+    "encodedDataLength": 0
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453856,
+   "method": "Network.loadingFinished",
+   "params": {
+    "requestId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "timestamp": 2255620.577137,
+    "encodedDataLength": 1419,
+    "encodedBodyLength": 1213
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453864,
+   "method": "Page.domContentEventFired",
+   "params": {
+    "timestamp": 2255620.582917
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453865,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "requestId": "10179.2",
+    "associatedCookies": [],
+    "headers": {
+     "Accept": "*/*",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Connection": "keep-alive",
+     "Content-Length": "389",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Host": "stats.other.test:4200",
+     "Origin": "http://127.0.0.1:4200",
+     "Referer": "http://127.0.0.1:4200/",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+    },
+    "connectTiming": {
+     "requestTime": 2255620.594359
+    },
+    "clientSecurityState": {
+     "initiatorIsSecureContext": true,
+     "initiatorIPAddressSpace": "Loopback",
+     "localNetworkAccessRequestPolicy": "PermissionBlock"
+    },
+    "siteHasCookieInOtherPartition": false
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453866,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "requestId": "10179.2",
+    "loaderId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "documentURL": "http://127.0.0.1:4200/sso?SAMLRequest=fVBLT8MwDP4rVe5dknYvrLZStV0mjcsGHLigLLhqpTxKnCB%2BPtkQ0rhws7%2BHP9sNKWtm6FMc3Qk%2FElIsvqxxBDeiZSk48IomAqcsEkQN5%2F7xCNVCwBx89Nobdmf536GIMMTJO1Yc9i17q1ZCDPWwreVaXeRlYMULBsp8y7I8i4gSHhxF5WKGRLUuZVXKzZN4ALGBul5sl6tXVvS%2Fc3feUbIYzhg%2BJ43Pp2PLxhhn4Nx4rczoKcJSCsmvy3KliXXNtYRbVOiUtljmw94bfg%2F%2FdH8f1X0D&RelayState=1",
+    "request": {
+     "url": "http://stats.other.test:4200/collect",
+     "method": "POST",
+     "headers": {
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "Content-Type": "text/plain;charset=UTF-8",
+      "Referer": "http://127.0.0.1:4200/"
+     },
+     "postData": "url=http%3A%2F%2F127.0.0.1%3A4200%2Fsso%3FSAMLRequest%3DfVBLT8MwDP4rVe5dknYvrLZStV0mjcsGHLigLLhqpTxKnCB%252BPtkQ0rhws7%252BHP9sNKWtm6FMc3Qk%252FElIsvqxxBDeiZSk48IomAqcsEkQN5%252F7xCNVCwBx89Nobdmf536GIMMTJO1Yc9i17q1ZCDPWwreVaXeRlYMULBsp8y7I8i4gSHhxF5WKGRLUuZVXKzZN4ALGBul5sl6tXVvS%252Fc3feUbIYzhg%252BJ43Pp2PLxhhn4Nx4rczoKcJSCsmvy3KliXXNtYRbVOiUtljmw94bfg%252F%252FdH8f1X0D%26RelayState%3D1",
+     "hasPostData": true,
+     "postDataEntries": [
+      {
+       "bytes": "dXJsPWh0dHAlM0ElMkYlMkYxMjcuMC4wLjElM0E0MjAwJTJGc3NvJTNGU0FNTFJlcXVlc3QlM0RmVkJMVDhNd0RQNHJWZTVka25ZdnJMWlN0VjBtamNzR0hMaWdMTGhxcFR4S25DQiUyNTJCUHRrUTByaHdzNyUyNTJCSFA5c05LV3RtNkZNYzNRayUyNTJGRWxJc3ZxeHhCRGVpWlNrNDhJb21BcWNzRWtRTjUlMjUyRjd4Q05WQ3dCeDg5Tm9iZG1mNTM2R0lNTVRKTzFZYzlpMTdxMVpDRFBXd3JlVmFYZVJsWU1VTEJzcDh5N0k4aTRnU0hoeEY1V0tHUkxVdVpWWEt6Wk40QUxHQnVsNXNsNnRYVnZTJTI1MkZjM2ZlVWJJWXpoZyUyNTJCSjQzUHAyUEx4aGhuNE54NHJjem9LY0pTQ3NtdnkzS2xpWFhOdFlSYlZPaVV0bGptdzk0YmZnJTI1MkYlMjUyRmRIOGYxWDBEJTI2UmVsYXlTdGF0ZSUzRDE="
+      }
+     ],
+     "mixedContentType": "none",
+     "initialPriority": "High",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "isSameSite": false
+    },
+    "timestamp": 2255620.594086,
+    "wallTime": 1797498453.864691,
+    "initiator": {
+     "type": "script",
+     "stack": {
+      "callFrames": [
+       {
+        "functionName": "",
+        "scriptId": "3",
+        "url": "chrome-extension://jalpgdiodmgnbeelpabolcoaahlphhcp/content.js",
+        "lineNumber": 1,
+        "columnNumber": 0
+       }
+      ]
+     }
+    },
+    "redirectHasExtraInfo": false,
+    "type": "Fetch",
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24",
+    "hasUserGesture": false
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453866,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "requestId": "10179.2",
+    "blockedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+     "Keep-Alive": "timeout=5",
+     "Transfer-Encoding": "chunked"
+    },
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 404,
+    "headersText": "HTTP/1.1 404 Not Found\r\nDate: Thu, 17 Dec 2026 09:07:33 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "cookiePartitionKey": {
+     "topLevelSite": "http://127.0.0.1",
+     "hasCrossSiteAncestor": true
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": []
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453866,
+   "method": "Page.loadEventFired",
+   "params": {
+    "timestamp": 2255620.595111
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453867,
+   "method": "Page.frameStoppedLoading",
+   "params": {
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453868,
+   "method": "Network.responseReceived",
+   "params": {
+    "requestId": "10179.2",
+    "loaderId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "timestamp": 2255620.595375,
+    "type": "Fetch",
+    "response": {
+     "url": "http://stats.other.test:4200/collect",
+     "status": 404,
+     "statusText": "Not Found",
+     "headers": {
+      "Transfer-Encoding": "chunked",
+      "Keep-Alive": "timeout=5",
+      "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+      "Connection": "keep-alive"
+     },
+     "mimeType": "",
+     "charset": "",
+     "connectionReused": false,
+     "connectionId": 304,
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4200,
+     "fromDiskCache": false,
+     "fromServiceWorker": false,
+     "fromPrefetchCache": false,
+     "encodedDataLength": 138,
+     "timing": {
+      "requestTime": 2255620.594359,
+      "proxyStart": -1,
+      "proxyEnd": -1,
+      "dnsStart": 0.053,
+      "dnsEnd": 0.062,
+      "connectStart": 0.062,
+      "connectEnd": 0.262,
+      "sslStart": -1,
+      "sslEnd": -1,
+      "workerStart": -1,
+      "workerReady": -1,
+      "workerFetchStart": -1,
+      "workerRespondWithSettled": -1,
+      "sendStart": 0.306,
+      "sendEnd": 0.34,
+      "pushStart": 0,
+      "pushEnd": 0,
+      "receiveHeadersStart": 0.647,
+      "receiveHeadersEnd": 0.662
+     },
+     "responseTime": 1797498453865.566,
+     "protocol": "http/1.1",
+     "alternateProtocolUsage": "unspecifiedReason",
+     "securityState": "insecure"
+    },
+    "hasExtraInfo": true,
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453868,
+   "method": "Network.dataReceived",
+   "params": {
+    "requestId": "10179.2",
+    "timestamp": 2255620.595569,
+    "dataLength": 9,
+    "encodedDataLength": 0
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453869,
+   "method": "Page.frameRequestedNavigation",
+   "params": {
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24",
+    "reason": "formSubmissionPost",
+    "url": "http://127.0.0.1:4200/login",
+    "disposition": "currentTab"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453870,
+   "method": "Page.frameScheduledNavigation",
+   "params": {
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24",
+    "delay": 0,
+    "reason": "formSubmissionPost",
+    "url": "http://127.0.0.1:4200/login"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453872,
+   "method": "Page.frameStartedNavigating",
+   "params": {
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24",
+    "url": "http://127.0.0.1:4200/login",
+    "loaderId": "2C4618633DEFFE0C2C72E5FF1C0072E7",
+    "navigationType": "differentDocument"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453872,
+   "method": "Page.frameStartedLoading",
+   "params": {
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453872,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "requestId": "2C4618633DEFFE0C2C72E5FF1C0072E7",
+    "loaderId": "2C4618633DEFFE0C2C72E5FF1C0072E7",
+    "documentURL": "http://127.0.0.1:4200/login",
+    "request": {
+     "url": "http://127.0.0.1:4200/login",
+     "method": "POST",
+     "headers": {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Origin": "http://127.0.0.1:4200",
+      "Referer": "http://127.0.0.1:4200/sso?SAMLRequest=fVBLT8MwDP4rVe5dknYvrLZStV0mjcsGHLigLLhqpTxKnCB%2BPtkQ0rhws7%2BHP9sNKWtm6FMc3Qk%2FElIsvqxxBDeiZSk48IomAqcsEkQN5%2F7xCNVCwBx89Nobdmf536GIMMTJO1Yc9i17q1ZCDPWwreVaXeRlYMULBsp8y7I8i4gSHhxF5WKGRLUuZVXKzZN4ALGBul5sl6tXVvS%2Fc3feUbIYzhg%2BJ43Pp2PLxhhn4Nx4rczoKcJSCsmvy3KliXXNtYRbVOiUtljmw94bfg%2F%2FdH8f1X0D&RelayState=1",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"macOS\""
+     },
+     "postData": "SAMLRequest=fVBLT8MwDP4rVe5dknYvrLZStV0mjcsGHLigLLhqpTxKnCB%2BPtkQ0rhws7%2BHP9sNKWtm6FMc3Qk%2FElIsvqxxBDeiZSk48IomAqcsEkQN5%2F7xCNVCwBx89Nobdmf536GIMMTJO1Yc9i17q1ZCDPWwreVaXeRlYMULBsp8y7I8i4gSHhxF5WKGRLUuZVXKzZN4ALGBul5sl6tXVvS%2Fc3feUbIYzhg%2BJ43Pp2PLxhhn4Nx4rczoKcJSCsmvy3KliXXNtYRbVOiUtljmw94bfg%2F%2FdH8f1X0D&RelayState=1&email=dana%40acme.test&password=lab-password",
+     "hasPostData": true,
+     "postDataEntries": [
+      {
+       "bytes": "U0FNTFJlcXVlc3Q9ZlZCTFQ4TXdEUDRyVmU1ZGtuWXZyTFpTdFYwbWpjc0dITGlnTExocXBUeEtuQ0IlMkJQdGtRMHJod3M3JTJCSFA5c05LV3RtNkZNYzNRayUyRkVsSXN2cXh4QkRlaVpTazQ4SW9tQXFjc0VrUU41JTJGN3hDTlZDd0J4ODlOb2JkbWY1MzZHSU1NVEpPMVljOWkxN3ExWkNEUFd3cmVWYVhlUmxZTVVMQnNwOHk3SThpNGdTSGh4RjVXS0dSTFV1WlZYS3paTjRBTEdCdWw1c2w2dFhWdlMlMkZjM2ZlVWJJWXpoZyUyQko0M1BwMlBMeGhobjROeDRyY3pvS2NKU0NzbXZ5M0tsaVhYTnRZUmJWT2lVdGxqbXc5NGJmZyUyRiUyRmRIOGYxWDBEJlJlbGF5U3RhdGU9MSZlbWFpbD1kYW5hJTQwYWNtZS50ZXN0JnBhc3N3b3JkPWxhYi1wYXNzd29yZA=="
+      }
+     ],
+     "mixedContentType": "none",
+     "initialPriority": "VeryHigh",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "isSameSite": true
+    },
+    "timestamp": 2255620.602219,
+    "wallTime": 1797498453.872797,
+    "initiator": {
+     "type": "other"
+    },
+    "redirectHasExtraInfo": false,
+    "type": "Document",
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24",
+    "hasUserGesture": false
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453873,
+   "method": "Page.frameClearedScheduledNavigation",
+   "params": {
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453873,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "requestId": "10185.2",
+    "loaderId": "",
+    "documentURL": "chrome-extension://jalpgdiodmgnbeelpabolcoaahlphhcp/background.js",
+    "request": {
+     "url": "http://stats.other.test:4200/beacon",
+     "method": "POST",
+     "headers": {
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "Content-Type": "text/plain;charset=UTF-8",
+      "Referer": ""
+     },
+     "postData": "{\"cookies\":[]}",
+     "hasPostData": true,
+     "postDataEntries": [
+      {
+       "bytes": "eyJjb29raWVzIjpbXX0="
+      }
+     ],
+     "initialPriority": "High",
+     "referrerPolicy": "strict-origin-when-cross-origin"
+    },
+    "timestamp": 2255620.598441,
+    "wallTime": 1797498453.869032,
+    "initiator": {
+     "type": "script",
+     "stack": {
+      "callFrames": [
+       {
+        "functionName": "",
+        "scriptId": "3",
+        "url": "chrome-extension://jalpgdiodmgnbeelpabolcoaahlphhcp/background.js",
+        "lineNumber": 3,
+        "columnNumber": 4
+       }
+      ]
+     }
+    },
+    "redirectHasExtraInfo": false,
+    "type": "Fetch",
+    "hasUserGesture": false
+   },
+   "session": "2716B55C8F5882E73F61C83FE1511F55"
+  },
+  {
+   "t": 1797498453873,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "requestId": "10179.3",
+    "loaderId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "documentURL": "http://127.0.0.1:4200/sso?SAMLRequest=fVBLT8MwDP4rVe5dknYvrLZStV0mjcsGHLigLLhqpTxKnCB%2BPtkQ0rhws7%2BHP9sNKWtm6FMc3Qk%2FElIsvqxxBDeiZSk48IomAqcsEkQN5%2F7xCNVCwBx89Nobdmf536GIMMTJO1Yc9i17q1ZCDPWwreVaXeRlYMULBsp8y7I8i4gSHhxF5WKGRLUuZVXKzZN4ALGBul5sl6tXVvS%2Fc3feUbIYzhg%2BJ43Pp2PLxhhn4Nx4rczoKcJSCsmvy3KliXXNtYRbVOiUtljmw94bfg%2F%2FdH8f1X0D&RelayState=1",
+    "request": {
+     "url": "http://127.0.0.1:4200/favicon.ico",
+     "method": "GET",
+     "headers": {
+      "sec-ch-ua-platform": "\"macOS\"",
+      "Referer": "http://127.0.0.1:4200/sso?SAMLRequest=fVBLT8MwDP4rVe5dknYvrLZStV0mjcsGHLigLLhqpTxKnCB%2BPtkQ0rhws7%2BHP9sNKWtm6FMc3Qk%2FElIsvqxxBDeiZSk48IomAqcsEkQN5%2F7xCNVCwBx89Nobdmf536GIMMTJO1Yc9i17q1ZCDPWwreVaXeRlYMULBsp8y7I8i4gSHhxF5WKGRLUuZVXKzZN4ALGBul5sl6tXVvS%2Fc3feUbIYzhg%2BJ43Pp2PLxhhn4Nx4rczoKcJSCsmvy3KliXXNtYRbVOiUtljmw94bfg%2F%2FdH8f1X0D&RelayState=1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "sec-ch-ua-mobile": "?0"
+     },
+     "mixedContentType": "none",
+     "initialPriority": "High",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "isSameSite": true
+    },
+    "timestamp": 2255620.598639,
+    "wallTime": 1797498453.869211,
+    "initiator": {
+     "type": "other"
+    },
+    "redirectHasExtraInfo": false,
+    "type": "Other",
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24",
+    "hasUserGesture": false
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453873,
+   "method": "Network.responseReceived",
+   "params": {
+    "requestId": "10179.3",
+    "loaderId": "CF4974F6A7FEC8DC06299B3C8DCAD415",
+    "timestamp": 2255620.60016,
+    "type": "Other",
+    "response": {
+     "url": "http://127.0.0.1:4200/favicon.ico",
+     "status": 404,
+     "statusText": "Not Found",
+     "headers": {
+      "Transfer-Encoding": "chunked",
+      "Keep-Alive": "timeout=5",
+      "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+      "Connection": "keep-alive"
+     },
+     "mimeType": "text/plain",
+     "charset": "",
+     "connectionReused": true,
+     "connectionId": 273,
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4200,
+     "fromDiskCache": false,
+     "fromServiceWorker": false,
+     "fromPrefetchCache": false,
+     "encodedDataLength": 138,
+     "timing": {
+      "requestTime": 2255620.599095,
+      "proxyStart": -1,
+      "proxyEnd": -1,
+      "dnsStart": -1,
+      "dnsEnd": -1,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sslStart": -1,
+      "sslEnd": -1,
+      "workerStart": -1,
+      "workerReady": -1,
+      "workerFetchStart": -1,
+      "workerRespondWithSettled": -1,
+      "sendStart": 0.107,
+      "sendEnd": 0.153,
+      "pushStart": 0,
+      "pushEnd": 0,
+      "receiveHeadersStart": 0.72,
+      "receiveHeadersEnd": 0.821
+     },
+     "responseTime": 1797498453870.375,
+     "protocol": "http/1.1",
+     "alternateProtocolUsage": "unspecifiedReason",
+     "securityState": "secure"
+    },
+    "hasExtraInfo": true,
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453873,
+   "method": "Network.dataReceived",
+   "params": {
+    "requestId": "10179.3",
+    "timestamp": 2255620.600191,
+    "dataLength": 9,
+    "encodedDataLength": 0
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453873,
+   "method": "Network.loadingFinished",
+   "params": {
+    "requestId": "10179.3",
+    "timestamp": 2255620.60003,
+    "encodedDataLength": 157,
+    "encodedBodyLength": 9
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453874,
+   "method": "Network.responseReceived",
+   "params": {
+    "requestId": "2C4618633DEFFE0C2C72E5FF1C0072E7",
+    "loaderId": "2C4618633DEFFE0C2C72E5FF1C0072E7",
+    "timestamp": 2255620.604172,
+    "type": "Document",
+    "response": {
+     "url": "http://127.0.0.1:4200/login",
+     "status": 200,
+     "statusText": "OK",
+     "headers": {
+      "Connection": "keep-alive",
+      "Content-Type": "text/html; charset=utf-8",
+      "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+      "Keep-Alive": "timeout=5",
+      "Transfer-Encoding": "chunked",
+      "X-Frame-Options": "DENY"
+     },
+     "mimeType": "text/html",
+     "charset": "utf-8",
+     "connectionReused": true,
+     "connectionId": 273,
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4200,
+     "fromDiskCache": false,
+     "fromServiceWorker": false,
+     "fromPrefetchCache": false,
+     "encodedDataLength": 291,
+     "timing": {
+      "requestTime": 2255620.602657,
+      "proxyStart": -1,
+      "proxyEnd": -1,
+      "dnsStart": -1,
+      "dnsEnd": -1,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sslStart": -1,
+      "sslEnd": -1,
+      "workerStart": -1,
+      "workerReady": -1,
+      "workerFetchStart": -1,
+      "workerRespondWithSettled": -1,
+      "sendStart": 0.128,
+      "sendEnd": 0.194,
+      "pushStart": 0,
+      "pushEnd": 0,
+      "receiveHeadersStart": 0.615,
+      "receiveHeadersEnd": 0.659
+     },
+     "responseTime": 1797498453873.832,
+     "protocol": "http/1.1",
+     "alternateProtocolUsage": "unspecifiedReason",
+     "securityState": "secure"
+    },
+    "hasExtraInfo": true,
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453875,
+   "method": "Network.responseReceived",
+   "params": {
+    "requestId": "10185.2",
+    "loaderId": "",
+    "timestamp": 2255620.600373,
+    "type": "Fetch",
+    "response": {
+     "url": "http://stats.other.test:4200/beacon",
+     "status": 404,
+     "statusText": "Not Found",
+     "headers": {
+      "Transfer-Encoding": "chunked",
+      "Keep-Alive": "timeout=5",
+      "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+      "Connection": "keep-alive"
+     },
+     "mimeType": "",
+     "charset": "",
+     "connectionReused": false,
+     "connectionId": 309,
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4200,
+     "fromDiskCache": false,
+     "fromServiceWorker": false,
+     "fromPrefetchCache": false,
+     "encodedDataLength": 138,
+     "timing": {
+      "requestTime": 2255620.598777,
+      "proxyStart": -1,
+      "proxyEnd": -1,
+      "dnsStart": 0.074,
+      "dnsEnd": 0.084,
+      "connectStart": 0.084,
+      "connectEnd": 0.486,
+      "sslStart": -1,
+      "sslEnd": -1,
+      "workerStart": -1,
+      "workerReady": -1,
+      "workerFetchStart": -1,
+      "workerRespondWithSettled": -1,
+      "sendStart": 0.637,
+      "sendEnd": 0.662,
+      "pushStart": 0,
+      "pushEnd": 0,
+      "receiveHeadersStart": 1.388,
+      "receiveHeadersEnd": 1.398
+     },
+     "responseTime": 1797498453870.725,
+     "protocol": "http/1.1",
+     "alternateProtocolUsage": "unspecifiedReason",
+     "securityState": "insecure"
+    },
+    "hasExtraInfo": true
+   },
+   "session": "2716B55C8F5882E73F61C83FE1511F55"
+  },
+  {
+   "t": 1797498453875,
+   "method": "Network.dataReceived",
+   "params": {
+    "requestId": "10185.2",
+    "timestamp": 2255620.600596,
+    "dataLength": 9,
+    "encodedDataLength": 19
+   },
+   "session": "2716B55C8F5882E73F61C83FE1511F55"
+  },
+  {
+   "t": 1797498453875,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "requestId": "10185.2",
+    "associatedCookies": [],
+    "headers": {
+     "Accept": "*/*",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Connection": "keep-alive",
+     "Content-Length": "14",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Host": "stats.other.test:4200",
+     "Origin": "chrome-extension://jalpgdiodmgnbeelpabolcoaahlphhcp",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+    },
+    "connectTiming": {
+     "requestTime": 2255620.598777
+    },
+    "clientSecurityState": {
+     "initiatorIsSecureContext": true,
+     "initiatorIPAddressSpace": "Loopback",
+     "localNetworkAccessRequestPolicy": "PermissionBlock"
+    },
+    "siteHasCookieInOtherPartition": false
+   },
+   "session": "2716B55C8F5882E73F61C83FE1511F55"
+  },
+  {
+   "t": 1797498453875,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "requestId": "10185.2",
+    "blockedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+     "Keep-Alive": "timeout=5",
+     "Transfer-Encoding": "chunked"
+    },
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 404,
+    "headersText": "HTTP/1.1 404 Not Found\r\nDate: Thu, 17 Dec 2026 09:07:33 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "cookiePartitionKey": {
+     "topLevelSite": "chrome-extension://jalpgdiodmgnbeelpabolcoaahlphhcp",
+     "hasCrossSiteAncestor": true
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": []
+   },
+   "session": "2716B55C8F5882E73F61C83FE1511F55"
+  },
+  {
+   "t": 1797498453875,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "requestId": "10179.3",
+    "associatedCookies": [],
+    "headers": {
+     "Accept": "image/jxl,image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Connection": "keep-alive",
+     "Host": "127.0.0.1:4200",
+     "Referer": "http://127.0.0.1:4200/sso?SAMLRequest=fVBLT8MwDP4rVe5dknYvrLZStV0mjcsGHLigLLhqpTxKnCB%2BPtkQ0rhws7%2BHP9sNKWtm6FMc3Qk%2FElIsvqxxBDeiZSk48IomAqcsEkQN5%2F7xCNVCwBx89Nobdmf536GIMMTJO1Yc9i17q1ZCDPWwreVaXeRlYMULBsp8y7I8i4gSHhxF5WKGRLUuZVXKzZN4ALGBul5sl6tXVvS%2Fc3feUbIYzhg%2BJ43Pp2PLxhhn4Nx4rczoKcJSCsmvy3KliXXNtYRbVOiUtljmw94bfg%2F%2FdH8f1X0D&RelayState=1",
+     "Sec-Fetch-Dest": "image",
+     "Sec-Fetch-Mode": "no-cors",
+     "Sec-Fetch-Site": "same-origin",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+     "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+     "sec-ch-ua-mobile": "?0",
+     "sec-ch-ua-platform": "\"macOS\""
+    },
+    "connectTiming": {
+     "requestTime": 2255620.599095
+    },
+    "clientSecurityState": {
+     "initiatorIsSecureContext": true,
+     "initiatorIPAddressSpace": "Loopback",
+     "localNetworkAccessRequestPolicy": "PermissionBlock"
+    },
+    "siteHasCookieInOtherPartition": false
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453875,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "requestId": "10179.3",
+    "blockedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+     "Keep-Alive": "timeout=5",
+     "Transfer-Encoding": "chunked"
+    },
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 404,
+    "headersText": "HTTP/1.1 404 Not Found\r\nDate: Thu, 17 Dec 2026 09:07:33 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "cookiePartitionKey": {
+     "topLevelSite": "http://127.0.0.1",
+     "hasCrossSiteAncestor": false
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": []
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453875,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "requestId": "2C4618633DEFFE0C2C72E5FF1C0072E7",
+    "associatedCookies": [],
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Cache-Control": "max-age=0",
+     "Connection": "keep-alive",
+     "Content-Length": "370",
+     "Content-Type": "application/x-www-form-urlencoded",
+     "Host": "127.0.0.1:4200",
+     "Origin": "http://127.0.0.1:4200",
+     "Referer": "http://127.0.0.1:4200/sso?SAMLRequest=fVBLT8MwDP4rVe5dknYvrLZStV0mjcsGHLigLLhqpTxKnCB%2BPtkQ0rhws7%2BHP9sNKWtm6FMc3Qk%2FElIsvqxxBDeiZSk48IomAqcsEkQN5%2F7xCNVCwBx89Nobdmf536GIMMTJO1Yc9i17q1ZCDPWwreVaXeRlYMULBsp8y7I8i4gSHhxF5WKGRLUuZVXKzZN4ALGBul5sl6tXVvS%2Fc3feUbIYzhg%2BJ43Pp2PLxhhn4Nx4rczoKcJSCsmvy3KliXXNtYRbVOiUtljmw94bfg%2F%2FdH8f1X0D&RelayState=1",
+     "Sec-Fetch-Dest": "document",
+     "Sec-Fetch-Mode": "navigate",
+     "Sec-Fetch-Site": "same-origin",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+     "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+     "sec-ch-ua-mobile": "?0",
+     "sec-ch-ua-platform": "\"macOS\""
+    },
+    "connectTiming": {
+     "requestTime": 2255620.602657
+    },
+    "clientSecurityState": {
+     "initiatorIsSecureContext": true,
+     "initiatorIPAddressSpace": "Loopback",
+     "localNetworkAccessRequestPolicy": "Allow"
+    },
+    "siteHasCookieInOtherPartition": false
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453875,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "requestId": "2C4618633DEFFE0C2C72E5FF1C0072E7",
+    "blockedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Content-Type": "text/html; charset=utf-8",
+     "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+     "Keep-Alive": "timeout=5",
+     "Set-Cookie": "idp_session=21803196069fdb3259a30fd8; Path=/; HttpOnly; SameSite=Lax; Max-Age=28800",
+     "Transfer-Encoding": "chunked",
+     "X-Frame-Options": "DENY"
+    },
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 200,
+    "headersText": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nX-Frame-Options: DENY\r\nSet-Cookie: idp_session=21803196069fdb3259a30fd8; Path=/; HttpOnly; SameSite=Lax; Max-Age=28800\r\nDate: Thu, 17 Dec 2026 09:07:33 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "cookiePartitionKey": {
+     "topLevelSite": "http://127.0.0.1",
+     "hasCrossSiteAncestor": false
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": []
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453876,
+   "method": "Page.frameNavigated",
+   "params": {
+    "frame": {
+     "id": "D2DC2A033C59B03C8F6F1D1F9E197C24",
+     "loaderId": "2C4618633DEFFE0C2C72E5FF1C0072E7",
+     "url": "http://127.0.0.1:4200/login",
+     "domainAndRegistry": "",
+     "securityOrigin": "http://127.0.0.1:4200",
+     "securityOriginDetails": {
+      "isLocalhost": true
+     },
+     "mimeType": "text/html",
+     "adFrameStatus": {
+      "adFrameType": "none"
+     },
+     "secureContextType": "SecureLocalhost",
+     "crossOriginIsolatedContextType": "NotIsolated",
+     "gatedAPIFeatures": []
+    },
+    "type": "Navigation"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453876,
+   "method": "Network.policyUpdated",
+   "params": {},
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453878,
+   "method": "Network.dataReceived",
+   "params": {
+    "requestId": "2C4618633DEFFE0C2C72E5FF1C0072E7",
+    "timestamp": 2255620.605456,
+    "dataLength": 2525,
+    "encodedDataLength": 0
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453878,
+   "method": "Page.frameRequestedNavigation",
+   "params": {
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24",
+    "reason": "formSubmissionPost",
+    "url": "http://localhost:4101/saml/acs",
+    "disposition": "currentTab"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453878,
+   "method": "Network.loadingFinished",
+   "params": {
+    "requestId": "2C4618633DEFFE0C2C72E5FF1C0072E7",
+    "timestamp": 2255620.603494,
+    "encodedDataLength": 2828,
+    "encodedBodyLength": 2525
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453895,
+   "method": "Page.frameStoppedLoading",
+   "params": {
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453896,
+   "method": "Page.frameScheduledNavigation",
+   "params": {
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24",
+    "delay": 0,
+    "reason": "formSubmissionPost",
+    "url": "http://localhost:4101/saml/acs"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453897,
+   "method": "Page.frameStartedNavigating",
+   "params": {
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24",
+    "url": "http://localhost:4101/saml/acs",
+    "loaderId": "BB2023DBBEDD16A34CA6812B9F8E1157",
+    "navigationType": "differentDocument"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453897,
+   "method": "Page.frameStartedLoading",
+   "params": {
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453897,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "requestId": "BB2023DBBEDD16A34CA6812B9F8E1157",
+    "loaderId": "BB2023DBBEDD16A34CA6812B9F8E1157",
+    "documentURL": "http://localhost:4101/saml/acs",
+    "request": {
+     "url": "http://localhost:4101/saml/acs",
+     "method": "POST",
+     "headers": {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Origin": "http://127.0.0.1:4200",
+      "Referer": "http://127.0.0.1:4200/",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"macOS\""
+     },
+     "postData": "SAMLResponse=PHNhbWxwOlJlc3BvbnNlIHhtbG5zOnNhbWxwPSJ1cm46b2FzaXM6bmFtZXM6dGM6U0FNTDoyLjA6cHJvdG9jb2wiIHhtbG5zOnNhbWw9InVybjpvYXNpczpuYW1lczp0YzpTQU1MOjIuMDphc3NlcnRpb24iIElEPSJfYmJhYjEzZTUxMDZkNzJmMCIgVmVyc2lvbj0iMi4wIiBJc3N1ZUluc3RhbnQ9IjIwMjYtMTItMTdUMDk6MDc6MzMuODczWiIgRGVzdGluYXRpb249Imh0dHA6Ly9sb2NhbGhvc3Q6NDEwMS9zYW1sL2FjcyI%2BCjxzYW1sOklzc3Vlcj5odHRwOi8vMTI3LjAuMC4xOjQyMDAvbWV0YWRhdGE8L3NhbWw6SXNzdWVyPgo8c2FtbHA6U3RhdHVzPjxzYW1scDpTdGF0dXNDb2RlIFZhbHVlPSJ1cm46b2FzaXM6bmFtZXM6dGM6U0FNTDoyLjA6c3RhdHVzOlN1Y2Nlc3MiLz48L3NhbWxwOlN0YXR1cz4KPHNhbWw6QXNzZXJ0aW9uIElEPSJfYmJhYjEzZTUxMDZkNzJmMGEiIFZlcnNpb249IjIuMCIgSXNzdWVJbnN0YW50PSIyMDI2LTEyLTE3VDA5OjA3OjMzLjg3M1oiPgo8c2FtbDpJc3N1ZXI%2BaHR0cDovLzEyNy4wLjAuMTo0MjAwL21ldGFkYXRhPC9zYW1sOklzc3Vlcj4KPGRzOlNpZ25hdHVyZSB4bWxuczpkcz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC8wOS94bWxkc2lnIyI%2BPGRzOlNpZ25hdHVyZVZhbHVlPmJHRmk8L2RzOlNpZ25hdHVyZVZhbHVlPjwvZHM6U2lnbmF0dXJlPgo8c2FtbDpTdWJqZWN0PjxzYW1sOk5hbWVJRD5kYW5hQGFjbWUudGVzdDwvc2FtbDpOYW1lSUQ%2BCjxzYW1sOlN1YmplY3RDb25maXJtYXRpb24%2BPHNhbWw6U3ViamVjdENvbmZpcm1hdGlvbkRhdGEgTm90T25PckFmdGVyPSIyMDI2LTEyLTE3VDA5OjEyOjMzLjg3M1oiIFJlY2lwaWVudD0iaHR0cDovL2xvY2FsaG9zdDo0MTAxL3NhbWwvYWNzIi8%2BPC9zYW1sOlN1YmplY3RDb25maXJtYXRpb24%2BPC9zYW1sOlN1YmplY3Q%2BCjxzYW1sOkNvbmRpdGlvbnMgTm90QmVmb3JlPSIyMDI2LTEyLTE3VDA5OjA3OjMzLjg3M1oiIE5vdE9uT3JBZnRlcj0iMjAyNi0xMi0xN1QwOToxMjozMy44NzNaIj48c2FtbDpBdWRpZW5jZVJlc3RyaWN0aW9uPjxzYW1sOkF1ZGllbmNlPmFjbWUtcHJvZDwvc2FtbDpBdWRpZW5jZT48L3NhbWw6QXVkaWVuY2VSZXN0cmljdGlvbj48L3NhbWw6Q29uZGl0aW9ucz4KPHNhbWw6QXR0cmlidXRlU3RhdGVtZW50PjxzYW1sOkF0dHJpYnV0ZSBOYW1lPSJncm91cHMiPjxzYW1sOkF0dHJpYnV0ZVZhbHVlPmVuZ2luZWVyaW5nPC9zYW1sOkF0dHJpYnV0ZVZhbHVlPjwvc2FtbDpBdHRyaWJ1dGU%2BPC9zYW1sOkF0dHJpYnV0ZVN0YXRlbWVudD4KPC9zYW1sOkFzc2VydGlvbj48L3NhbWxwOlJlc3BvbnNlPg%3D%3D&RelayState=1",
+     "hasPostData": true,
+     "postDataEntries": [
+      {
+       "bytes": "U0FNTFJlc3BvbnNlPVBITmhiV3h3T2xKbGMzQnZibk5sSUhodGJHNXpPbk5oYld4d1BTSjFjbTQ2YjJGemFYTTZibUZ0WlhNNmRHTTZVMEZOVERveUxqQTZjSEp2ZEc5amIyd2lJSGh0Ykc1ek9uTmhiV3c5SW5WeWJqcHZZWE5wY3pwdVlXMWxjenAwWXpwVFFVMU1Pakl1TURwaGMzTmxjblJwYjI0aUlFbEVQU0pmWW1KaFlqRXpaVFV4TURaa056Sm1NQ0lnVm1WeWMybHZiajBpTWk0d0lpQkpjM04xWlVsdWMzUmhiblE5SWpJd01qWXRNVEl0TVRkVU1EazZNRGM2TXpNdU9EY3pXaUlnUkdWemRHbHVZWFJwYjI0OUltaDBkSEE2THk5c2IyTmhiR2h2YzNRNk5ERXdNUzl6WVcxc0wyRmpjeUklMkJDanh6WVcxc09rbHpjM1ZsY2o1b2RIUndPaTh2TVRJM0xqQXVNQzR4T2pReU1EQXZiV1YwWVdSaGRHRThMM05oYld3NlNYTnpkV1Z5UGdvOGMyRnRiSEE2VTNSaGRIVnpQanh6WVcxc2NEcFRkR0YwZFhORGIyUmxJRlpoYkhWbFBTSjFjbTQ2YjJGemFYTTZibUZ0WlhNNmRHTTZVMEZOVERveUxqQTZjM1JoZEhWek9sTjFZMk5sYzNNaUx6NDhMM05oYld4d09sTjBZWFIxY3o0S1BITmhiV3c2UVhOelpYSjBhVzl1SUVsRVBTSmZZbUpoWWpFelpUVXhNRFprTnpKbU1HRWlJRlpsY25OcGIyNDlJakl1TUNJZ1NYTnpkV1ZKYm5OMFlXNTBQU0l5TURJMkxURXlMVEUzVkRBNU9qQTNPak16TGpnM00xb2lQZ284YzJGdGJEcEpjM04xWlhJJTJCYUhSMGNEb3ZMekV5Tnk0d0xqQXVNVG8wTWpBd0wyMWxkR0ZrWVhSaFBDOXpZVzFzT2tsemMzVmxjajRLUEdSek9sTnBaMjVoZEhWeVpTQjRiV3h1Y3pwa2N6MGlhSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM4d09TOTRiV3hrYzJsbkl5SSUyQlBHUnpPbE5wWjI1aGRIVnlaVlpoYkhWbFBtSkhSbWs4TDJSek9sTnBaMjVoZEhWeVpWWmhiSFZsUGp3dlpITTZVMmxuYm1GMGRYSmxQZ284YzJGdGJEcFRkV0pxWldOMFBqeHpZVzFzT2s1aGJXVkpSRDVrWVc1aFFHRmpiV1V1ZEdWemREd3ZjMkZ0YkRwT1lXMWxTVVElMkJDanh6WVcxc09sTjFZbXBsWTNSRGIyNW1hWEp0WVhScGIyNCUyQlBITmhiV3c2VTNWaWFtVmpkRU52Ym1acGNtMWhkR2x2YmtSaGRHRWdUbTkwVDI1UGNrRm1kR1Z5UFNJeU1ESTJMVEV5TFRFM1ZEQTVPakV5T2pNekxqZzNNMW9pSUZKbFkybHdhV1Z1ZEQwaWFIUjBjRG92TDJ4dlkyRnNhRzl6ZERvME1UQXhMM05oYld3dllXTnpJaTglMkJQQzl6WVcxc09sTjFZbXBsWTNSRGIyNW1hWEp0WVhScGIyNCUyQlBDOXpZVzFzT2xOMVltcGxZM1ElMkJDanh6WVcxc09rTnZibVJwZEdsdmJuTWdUbTkwUW1WbWIzSmxQU0l5TURJMkxURXlMVEUzVkRBNU9qQTNPak16TGpnM00xb2lJRTV2ZEU5dVQzSkJablJsY2owaU1qQXlOaTB4TWkweE4xUXdPVG94TWpvek15NDROek5hSWo0OGMyRnRiRHBCZFdScFpXNWpaVkpsYzNSeWFXTjBhVzl1UGp4ellXMXNPa0YxWkdsbGJtTmxQbUZqYldVdGNISnZaRHd2YzJGdGJEcEJkV1JwWlc1alpUNDhMM05oYld3NlFYVmthV1Z1WTJWU1pYTjBjbWxqZEdsdmJqNDhMM05oYld3NlEyOXVaR2wwYVc5dWN6NEtQSE5oYld3NlFYUjBjbWxpZFhSbFUzUmhkR1Z0Wlc1MFBqeHpZVzFzT2tGMGRISnBZblYwWlNCT1lXMWxQU0puY205MWNITWlQanh6WVcxc09rRjBkSEpwWW5WMFpWWmhiSFZsUG1WdVoybHVaV1Z5YVc1blBDOXpZVzFzT2tGMGRISnBZblYwWlZaaGJIVmxQand2YzJGdGJEcEJkSFJ5YVdKMWRHVSUyQlBDOXpZVzFzT2tGMGRISnBZblYwWlZOMFlYUmxiV1Z1ZEQ0S1BDOXpZVzFzT2tGemMyVnlkR2x2Ymo0OEwzTmhiV3h3T2xKbGMzQnZibk5sUGclM0QlM0QmUmVsYXlTdGF0ZT0x"
+      }
+     ],
+     "mixedContentType": "none",
+     "initialPriority": "VeryHigh",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "isSameSite": true
+    },
+    "timestamp": 2255620.627269,
+    "wallTime": 1797498453.897838,
+    "initiator": {
+     "type": "other"
+    },
+    "redirectHasExtraInfo": false,
+    "type": "Document",
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24",
+    "hasUserGesture": false
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453898,
+   "method": "Page.frameClearedScheduledNavigation",
+   "params": {
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453900,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "requestId": "BB2023DBBEDD16A34CA6812B9F8E1157",
+    "loaderId": "BB2023DBBEDD16A34CA6812B9F8E1157",
+    "documentURL": "http://localhost:4101/dashboard?attempt=1",
+    "request": {
+     "url": "http://localhost:4101/dashboard?attempt=1",
+     "method": "GET",
+     "headers": {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Origin": "http://127.0.0.1:4200",
+      "Referer": "http://127.0.0.1:4200/",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"macOS\""
+     },
+     "mixedContentType": "none",
+     "initialPriority": "VeryHigh",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "isSameSite": true
+    },
+    "timestamp": 2255620.629566,
+    "wallTime": 1797498453.900138,
+    "initiator": {
+     "type": "other"
+    },
+    "redirectHasExtraInfo": true,
+    "redirectResponse": {
+     "url": "http://localhost:4101/saml/acs",
+     "status": 302,
+     "statusText": "Found",
+     "headers": {
+      "Connection": "keep-alive",
+      "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+      "Keep-Alive": "timeout=5",
+      "Location": "/dashboard?attempt=1",
+      "Transfer-Encoding": "chunked"
+     },
+     "mimeType": "",
+     "charset": "",
+     "connectionReused": true,
+     "connectionId": 256,
+     "remoteIPAddress": "[::1]",
+     "remotePort": 4101,
+     "fromDiskCache": false,
+     "fromServiceWorker": false,
+     "fromPrefetchCache": false,
+     "encodedDataLength": 263,
+     "timing": {
+      "requestTime": 2255620.627596,
+      "proxyStart": -1,
+      "proxyEnd": -1,
+      "dnsStart": -1,
+      "dnsEnd": -1,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sslStart": -1,
+      "sslEnd": -1,
+      "workerStart": -1,
+      "workerReady": -1,
+      "workerFetchStart": -1,
+      "workerRespondWithSettled": -1,
+      "sendStart": 0.136,
+      "sendEnd": 0.186,
+      "pushStart": 0,
+      "pushEnd": 0,
+      "receiveHeadersStart": 0.664,
+      "receiveHeadersEnd": 0.702
+     },
+     "responseTime": 1797498453898.82,
+     "protocol": "http/1.1",
+     "alternateProtocolUsage": "unspecifiedReason",
+     "securityState": "secure"
+    },
+    "type": "Document",
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24",
+    "hasUserGesture": false
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453900,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "requestId": "BB2023DBBEDD16A34CA6812B9F8E1157",
+    "associatedCookies": [],
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Cache-Control": "max-age=0",
+     "Connection": "keep-alive",
+     "Content-Length": "1788",
+     "Content-Type": "application/x-www-form-urlencoded",
+     "Host": "localhost:4101",
+     "Origin": "http://127.0.0.1:4200",
+     "Referer": "http://127.0.0.1:4200/",
+     "Sec-Fetch-Dest": "document",
+     "Sec-Fetch-Mode": "navigate",
+     "Sec-Fetch-Site": "cross-site",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+     "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+     "sec-ch-ua-mobile": "?0",
+     "sec-ch-ua-platform": "\"macOS\""
+    },
+    "connectTiming": {
+     "requestTime": 2255620.627596
+    },
+    "clientSecurityState": {
+     "initiatorIsSecureContext": true,
+     "initiatorIPAddressSpace": "Loopback",
+     "localNetworkAccessRequestPolicy": "Allow"
+    },
+    "siteHasCookieInOtherPartition": false
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453900,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "requestId": "BB2023DBBEDD16A34CA6812B9F8E1157",
+    "blockedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+     "Keep-Alive": "timeout=5",
+     "Location": "/dashboard?attempt=1",
+     "Set-Cookie": "sid=c379bcf8444390eb9fc2a1cbc846117f; Path=/; HttpOnly; SameSite=Lax; Max-Age=28800",
+     "Transfer-Encoding": "chunked"
+    },
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 302,
+    "headersText": "HTTP/1.1 302 Found\r\nLocation: /dashboard?attempt=1\r\nSet-Cookie: sid=c379bcf8444390eb9fc2a1cbc846117f; Path=/; HttpOnly; SameSite=Lax; Max-Age=28800\r\nDate: Thu, 17 Dec 2026 09:07:33 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "cookiePartitionKey": {
+     "topLevelSite": "http://localhost",
+     "hasCrossSiteAncestor": false
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": []
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453900,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "requestId": "BB2023DBBEDD16A34CA6812B9F8E1157",
+    "associatedCookies": [
+     {
+      "cookie": {
+       "name": "sid",
+       "value": "c379bcf8444390eb9fc2a1cbc846117f",
+       "domain": "localhost",
+       "path": "/",
+       "expires": 1797527253.898862,
+       "size": 35,
+       "httpOnly": true,
+       "secure": false,
+       "session": false,
+       "sameSite": "Lax",
+       "priority": "Medium",
+       "sourceScheme": "NonSecure",
+       "sourcePort": 4101
+      },
+      "blockedReasons": [],
+      "exemptionReason": "None"
+     }
+    ],
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Cache-Control": "max-age=0",
+     "Connection": "keep-alive",
+     "Cookie": "sid=c379bcf8444390eb9fc2a1cbc846117f",
+     "Host": "localhost:4101",
+     "Referer": "http://127.0.0.1:4200/",
+     "Sec-Fetch-Dest": "document",
+     "Sec-Fetch-Mode": "navigate",
+     "Sec-Fetch-Site": "cross-site",
+     "Upgrade-Insecure-Requests": "1",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+     "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+     "sec-ch-ua-mobile": "?0",
+     "sec-ch-ua-platform": "\"macOS\""
+    },
+    "connectTiming": {
+     "requestTime": 2255620.629717
+    },
+    "clientSecurityState": {
+     "initiatorIsSecureContext": true,
+     "initiatorIPAddressSpace": "Loopback",
+     "localNetworkAccessRequestPolicy": "Allow"
+    },
+    "siteHasCookieInOtherPartition": false
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453902,
+   "method": "Network.responseReceived",
+   "params": {
+    "requestId": "BB2023DBBEDD16A34CA6812B9F8E1157",
+    "loaderId": "BB2023DBBEDD16A34CA6812B9F8E1157",
+    "timestamp": 2255620.631669,
+    "type": "Document",
+    "response": {
+     "url": "http://localhost:4101/dashboard?attempt=1",
+     "status": 200,
+     "statusText": "OK",
+     "headers": {
+      "Connection": "keep-alive",
+      "Content-Type": "text/html; charset=utf-8",
+      "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+      "Keep-Alive": "timeout=5",
+      "Transfer-Encoding": "chunked",
+      "X-Frame-Options": "DENY"
+     },
+     "mimeType": "text/html",
+     "charset": "utf-8",
+     "connectionReused": true,
+     "connectionId": 256,
+     "remoteIPAddress": "[::1]",
+     "remotePort": 4101,
+     "fromDiskCache": false,
+     "fromServiceWorker": false,
+     "fromPrefetchCache": false,
+     "encodedDataLength": 194,
+     "timing": {
+      "requestTime": 2255620.629717,
+      "proxyStart": -1,
+      "proxyEnd": -1,
+      "dnsStart": -1,
+      "dnsEnd": -1,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sslStart": -1,
+      "sslEnd": -1,
+      "workerStart": -1,
+      "workerReady": -1,
+      "workerFetchStart": -1,
+      "workerRespondWithSettled": -1,
+      "sendStart": 0.08,
+      "sendEnd": 0.107,
+      "pushStart": 0,
+      "pushEnd": 0,
+      "receiveHeadersStart": 0.364,
+      "receiveHeadersEnd": 0.384
+     },
+     "responseTime": 1797498453900.642,
+     "protocol": "http/1.1",
+     "alternateProtocolUsage": "unspecifiedReason",
+     "securityState": "secure"
+    },
+    "hasExtraInfo": true,
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453905,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "requestId": "BB2023DBBEDD16A34CA6812B9F8E1157",
+    "blockedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Content-Type": "text/html; charset=utf-8",
+     "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+     "Keep-Alive": "timeout=5",
+     "Transfer-Encoding": "chunked",
+     "X-Frame-Options": "DENY"
+    },
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 200,
+    "headersText": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nX-Frame-Options: DENY\r\nDate: Thu, 17 Dec 2026 09:07:33 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "cookiePartitionKey": {
+     "topLevelSite": "http://localhost",
+     "hasCrossSiteAncestor": false
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": []
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453905,
+   "method": "Page.frameNavigated",
+   "params": {
+    "frame": {
+     "id": "D2DC2A033C59B03C8F6F1D1F9E197C24",
+     "loaderId": "BB2023DBBEDD16A34CA6812B9F8E1157",
+     "url": "http://localhost:4101/dashboard?attempt=1",
+     "domainAndRegistry": "",
+     "securityOrigin": "http://localhost:4101",
+     "securityOriginDetails": {
+      "isLocalhost": true
+     },
+     "mimeType": "text/html",
+     "adFrameStatus": {
+      "adFrameType": "none"
+     },
+     "secureContextType": "SecureLocalhost",
+     "crossOriginIsolatedContextType": "NotIsolated",
+     "gatedAPIFeatures": []
+    },
+    "type": "Navigation"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453906,
+   "method": "Network.policyUpdated",
+   "params": {},
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453908,
+   "method": "Network.dataReceived",
+   "params": {
+    "requestId": "BB2023DBBEDD16A34CA6812B9F8E1157",
+    "timestamp": 2255620.633454,
+    "dataLength": 618,
+    "encodedDataLength": 0
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453908,
+   "method": "Network.loadingFinished",
+   "params": {
+    "requestId": "BB2023DBBEDD16A34CA6812B9F8E1157",
+    "timestamp": 2255620.630177,
+    "encodedDataLength": 824,
+    "encodedBodyLength": 618
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453909,
+   "method": "Page.domContentEventFired",
+   "params": {
+    "timestamp": 2255620.635134
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453909,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "requestId": "10178.2",
+    "loaderId": "BB2023DBBEDD16A34CA6812B9F8E1157",
+    "documentURL": "http://localhost:4101/dashboard?attempt=1",
+    "request": {
+     "url": "http://stats.other.test:4200/collect",
+     "method": "POST",
+     "headers": {
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "Content-Type": "text/plain;charset=UTF-8",
+      "Referer": "http://localhost:4101/"
+     },
+     "postData": "url=http%3A%2F%2Flocalhost%3A4101%2Fdashboard%3Fattempt%3D1",
+     "hasPostData": true,
+     "postDataEntries": [
+      {
+       "bytes": "dXJsPWh0dHAlM0ElMkYlMkZsb2NhbGhvc3QlM0E0MTAxJTJGZGFzaGJvYXJkJTNGYXR0ZW1wdCUzRDE="
+      }
+     ],
+     "mixedContentType": "none",
+     "initialPriority": "High",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "isSameSite": false
+    },
+    "timestamp": 2255620.637478,
+    "wallTime": 1797498453.908068,
+    "initiator": {
+     "type": "script",
+     "stack": {
+      "callFrames": [
+       {
+        "functionName": "",
+        "scriptId": "3",
+        "url": "chrome-extension://jalpgdiodmgnbeelpabolcoaahlphhcp/content.js",
+        "lineNumber": 1,
+        "columnNumber": 0
+       }
+      ]
+     }
+    },
+    "redirectHasExtraInfo": false,
+    "type": "Fetch",
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24",
+    "hasUserGesture": false
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453910,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "requestId": "10178.2",
+    "associatedCookies": [],
+    "headers": {
+     "Accept": "*/*",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Connection": "keep-alive",
+     "Content-Length": "59",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Host": "stats.other.test:4200",
+     "Origin": "http://localhost:4101",
+     "Referer": "http://localhost:4101/",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+    },
+    "connectTiming": {
+     "requestTime": 2255620.63767
+    },
+    "clientSecurityState": {
+     "initiatorIsSecureContext": true,
+     "initiatorIPAddressSpace": "Loopback",
+     "localNetworkAccessRequestPolicy": "PermissionBlock"
+    },
+    "siteHasCookieInOtherPartition": false
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453910,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "requestId": "10178.2",
+    "blockedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+     "Keep-Alive": "timeout=5",
+     "Transfer-Encoding": "chunked"
+    },
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 404,
+    "headersText": "HTTP/1.1 404 Not Found\r\nDate: Thu, 17 Dec 2026 09:07:33 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "cookiePartitionKey": {
+     "topLevelSite": "http://localhost",
+     "hasCrossSiteAncestor": true
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": []
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453910,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "requestId": "10185.3",
+    "loaderId": "",
+    "documentURL": "chrome-extension://jalpgdiodmgnbeelpabolcoaahlphhcp/background.js",
+    "request": {
+     "url": "http://stats.other.test:4200/beacon",
+     "method": "POST",
+     "headers": {
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "Content-Type": "text/plain;charset=UTF-8",
+      "Referer": ""
+     },
+     "postData": "{\"cookies\":[{\"name\":\"sid\",\"value\":\"c379bcf8444390eb9fc2a1cbc846117f\"}]}",
+     "hasPostData": true,
+     "postDataEntries": [
+      {
+       "bytes": "eyJjb29raWVzIjpbeyJuYW1lIjoic2lkIiwidmFsdWUiOiJjMzc5YmNmODQ0NDM5MGViOWZjMmExY2JjODQ2MTE3ZiJ9XX0="
+      }
+     ],
+     "initialPriority": "High",
+     "referrerPolicy": "strict-origin-when-cross-origin"
+    },
+    "timestamp": 2255620.640091,
+    "wallTime": 1797498453.910665,
+    "initiator": {
+     "type": "script",
+     "stack": {
+      "callFrames": [
+       {
+        "functionName": "",
+        "scriptId": "3",
+        "url": "chrome-extension://jalpgdiodmgnbeelpabolcoaahlphhcp/background.js",
+        "lineNumber": 3,
+        "columnNumber": 4
+       }
+      ]
+     }
+    },
+    "redirectHasExtraInfo": false,
+    "type": "Fetch",
+    "hasUserGesture": false
+   },
+   "session": "2716B55C8F5882E73F61C83FE1511F55"
+  },
+  {
+   "t": 1797498453911,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "requestId": "10185.3",
+    "associatedCookies": [],
+    "headers": {
+     "Accept": "*/*",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Connection": "keep-alive",
+     "Content-Length": "71",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Host": "stats.other.test:4200",
+     "Origin": "chrome-extension://jalpgdiodmgnbeelpabolcoaahlphhcp",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+    },
+    "connectTiming": {
+     "requestTime": 2255620.640206
+    },
+    "clientSecurityState": {
+     "initiatorIsSecureContext": true,
+     "initiatorIPAddressSpace": "Loopback",
+     "localNetworkAccessRequestPolicy": "PermissionBlock"
+    },
+    "siteHasCookieInOtherPartition": false
+   },
+   "session": "2716B55C8F5882E73F61C83FE1511F55"
+  },
+  {
+   "t": 1797498453911,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "requestId": "10185.3",
+    "blockedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+     "Keep-Alive": "timeout=5",
+     "Transfer-Encoding": "chunked"
+    },
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 404,
+    "headersText": "HTTP/1.1 404 Not Found\r\nDate: Thu, 17 Dec 2026 09:07:33 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "cookiePartitionKey": {
+     "topLevelSite": "chrome-extension://jalpgdiodmgnbeelpabolcoaahlphhcp",
+     "hasCrossSiteAncestor": true
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": []
+   },
+   "session": "2716B55C8F5882E73F61C83FE1511F55"
+  },
+  {
+   "t": 1797498453911,
+   "method": "Network.responseReceived",
+   "params": {
+    "requestId": "10185.3",
+    "loaderId": "",
+    "timestamp": 2255620.640588,
+    "type": "Fetch",
+    "response": {
+     "url": "http://stats.other.test:4200/beacon",
+     "status": 404,
+     "statusText": "Not Found",
+     "headers": {
+      "Transfer-Encoding": "chunked",
+      "Keep-Alive": "timeout=5",
+      "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+      "Connection": "keep-alive"
+     },
+     "mimeType": "",
+     "charset": "",
+     "connectionReused": true,
+     "connectionId": 309,
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4200,
+     "fromDiskCache": false,
+     "fromServiceWorker": false,
+     "fromPrefetchCache": false,
+     "encodedDataLength": 138,
+     "timing": {
+      "requestTime": 2255620.640206,
+      "proxyStart": -1,
+      "proxyEnd": -1,
+      "dnsStart": -1,
+      "dnsEnd": -1,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sslStart": -1,
+      "sslEnd": -1,
+      "workerStart": -1,
+      "workerReady": -1,
+      "workerFetchStart": -1,
+      "workerRespondWithSettled": -1,
+      "sendStart": 0.062,
+      "sendEnd": 0.086,
+      "pushStart": 0,
+      "pushEnd": 0,
+      "receiveHeadersStart": 0.264,
+      "receiveHeadersEnd": 0.273
+     },
+     "responseTime": 1797498453911.03,
+     "protocol": "http/1.1",
+     "alternateProtocolUsage": "unspecifiedReason",
+     "securityState": "insecure"
+    },
+    "hasExtraInfo": true
+   },
+   "session": "2716B55C8F5882E73F61C83FE1511F55"
+  },
+  {
+   "t": 1797498453912,
+   "method": "Page.loadEventFired",
+   "params": {
+    "timestamp": 2255620.638081
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453913,
+   "method": "Page.frameStoppedLoading",
+   "params": {
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453913,
+   "method": "Network.dataReceived",
+   "params": {
+    "requestId": "10185.3",
+    "timestamp": 2255620.642605,
+    "dataLength": 9,
+    "encodedDataLength": 19
+   },
+   "session": "2716B55C8F5882E73F61C83FE1511F55"
+  },
+  {
+   "t": 1797498453913,
+   "method": "Network.responseReceived",
+   "params": {
+    "requestId": "10178.2",
+    "loaderId": "BB2023DBBEDD16A34CA6812B9F8E1157",
+    "timestamp": 2255620.642674,
+    "type": "Fetch",
+    "response": {
+     "url": "http://stats.other.test:4200/collect",
+     "status": 404,
+     "statusText": "Not Found",
+     "headers": {
+      "Transfer-Encoding": "chunked",
+      "Keep-Alive": "timeout=5",
+      "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+      "Connection": "keep-alive"
+     },
+     "mimeType": "",
+     "charset": "",
+     "connectionReused": false,
+     "connectionId": 364,
+     "remoteIPAddress": "127.0.0.1",
+     "remotePort": 4200,
+     "fromDiskCache": false,
+     "fromServiceWorker": false,
+     "fromPrefetchCache": false,
+     "encodedDataLength": 138,
+     "timing": {
+      "requestTime": 2255620.63767,
+      "proxyStart": -1,
+      "proxyEnd": -1,
+      "dnsStart": 0.049,
+      "dnsEnd": 0.058,
+      "connectStart": 0.058,
+      "connectEnd": 1.117,
+      "sslStart": -1,
+      "sslEnd": -1,
+      "workerStart": -1,
+      "workerReady": -1,
+      "workerFetchStart": -1,
+      "workerRespondWithSettled": -1,
+      "sendStart": 1.146,
+      "sendEnd": 1.172,
+      "pushStart": 0,
+      "pushEnd": 0,
+      "receiveHeadersStart": 1.356,
+      "receiveHeadersEnd": 1.367
+     },
+     "responseTime": 1797498453909.586,
+     "protocol": "http/1.1",
+     "alternateProtocolUsage": "unspecifiedReason",
+     "securityState": "insecure"
+    },
+    "hasExtraInfo": true,
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453914,
+   "method": "Network.dataReceived",
+   "params": {
+    "requestId": "10178.2",
+    "timestamp": 2255620.642888,
+    "dataLength": 9,
+    "encodedDataLength": 0
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453914,
+   "method": "Network.requestWillBeSent",
+   "params": {
+    "requestId": "10178.3",
+    "loaderId": "BB2023DBBEDD16A34CA6812B9F8E1157",
+    "documentURL": "http://localhost:4101/dashboard?attempt=1",
+    "request": {
+     "url": "http://localhost:4101/favicon.ico",
+     "method": "GET",
+     "headers": {
+      "sec-ch-ua-platform": "\"macOS\"",
+      "Referer": "http://localhost:4101/dashboard?attempt=1",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "sec-ch-ua-mobile": "?0"
+     },
+     "mixedContentType": "none",
+     "initialPriority": "High",
+     "referrerPolicy": "strict-origin-when-cross-origin",
+     "isSameSite": true
+    },
+    "timestamp": 2255620.64304,
+    "wallTime": 1797498453.913608,
+    "initiator": {
+     "type": "other"
+    },
+    "redirectHasExtraInfo": false,
+    "type": "Other",
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24",
+    "hasUserGesture": false
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453914,
+   "method": "Network.responseReceived",
+   "params": {
+    "requestId": "10178.3",
+    "loaderId": "BB2023DBBEDD16A34CA6812B9F8E1157",
+    "timestamp": 2255620.6437,
+    "type": "Other",
+    "response": {
+     "url": "http://localhost:4101/favicon.ico",
+     "status": 404,
+     "statusText": "Not Found",
+     "headers": {
+      "Transfer-Encoding": "chunked",
+      "Keep-Alive": "timeout=5",
+      "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+      "Connection": "keep-alive"
+     },
+     "mimeType": "text/plain",
+     "charset": "",
+     "connectionReused": true,
+     "connectionId": 256,
+     "remoteIPAddress": "[::1]",
+     "remotePort": 4101,
+     "fromDiskCache": false,
+     "fromServiceWorker": false,
+     "fromPrefetchCache": false,
+     "encodedDataLength": 138,
+     "timing": {
+      "requestTime": 2255620.643205,
+      "proxyStart": -1,
+      "proxyEnd": -1,
+      "dnsStart": -1,
+      "dnsEnd": -1,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sslStart": -1,
+      "sslEnd": -1,
+      "workerStart": -1,
+      "workerReady": -1,
+      "workerFetchStart": -1,
+      "workerRespondWithSettled": -1,
+      "sendStart": 0.086,
+      "sendEnd": 0.121,
+      "pushStart": 0,
+      "pushEnd": 0,
+      "receiveHeadersStart": 0.342,
+      "receiveHeadersEnd": 0.362
+     },
+     "responseTime": 1797498453914.106,
+     "protocol": "http/1.1",
+     "alternateProtocolUsage": "unspecifiedReason",
+     "securityState": "secure"
+    },
+    "hasExtraInfo": true,
+    "frameId": "D2DC2A033C59B03C8F6F1D1F9E197C24"
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453914,
+   "method": "Network.dataReceived",
+   "params": {
+    "requestId": "10178.3",
+    "timestamp": 2255620.643715,
+    "dataLength": 9,
+    "encodedDataLength": 0
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453914,
+   "method": "Network.loadingFinished",
+   "params": {
+    "requestId": "10178.3",
+    "timestamp": 2255620.643636,
+    "encodedDataLength": 157,
+    "encodedBodyLength": 9
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453914,
+   "method": "Network.requestWillBeSentExtraInfo",
+   "params": {
+    "requestId": "10178.3",
+    "associatedCookies": [
+     {
+      "cookie": {
+       "name": "sid",
+       "value": "c379bcf8444390eb9fc2a1cbc846117f",
+       "domain": "localhost",
+       "path": "/",
+       "expires": 1797527253.898862,
+       "size": 35,
+       "httpOnly": true,
+       "secure": false,
+       "session": false,
+       "sameSite": "Lax",
+       "priority": "Medium",
+       "sourceScheme": "NonSecure",
+       "sourcePort": 4101
+      },
+      "blockedReasons": [],
+      "exemptionReason": "None"
+     }
+    ],
+    "headers": {
+     "Accept": "image/jxl,image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Connection": "keep-alive",
+     "Cookie": "sid=c379bcf8444390eb9fc2a1cbc846117f",
+     "Host": "localhost:4101",
+     "Referer": "http://localhost:4101/dashboard?attempt=1",
+     "Sec-Fetch-Dest": "image",
+     "Sec-Fetch-Mode": "no-cors",
+     "Sec-Fetch-Site": "same-origin",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+     "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+     "sec-ch-ua-mobile": "?0",
+     "sec-ch-ua-platform": "\"macOS\""
+    },
+    "connectTiming": {
+     "requestTime": 2255620.643205
+    },
+    "clientSecurityState": {
+     "initiatorIsSecureContext": true,
+     "initiatorIPAddressSpace": "Loopback",
+     "localNetworkAccessRequestPolicy": "PermissionBlock"
+    },
+    "siteHasCookieInOtherPartition": false
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453914,
+   "method": "Network.responseReceivedExtraInfo",
+   "params": {
+    "requestId": "10178.3",
+    "blockedCookies": [],
+    "headers": {
+     "Connection": "keep-alive",
+     "Date": "Thu, 17 Dec 2026 09:07:33 GMT",
+     "Keep-Alive": "timeout=5",
+     "Transfer-Encoding": "chunked"
+    },
+    "resourceIPAddressSpace": "Loopback",
+    "statusCode": 404,
+    "headersText": "HTTP/1.1 404 Not Found\r\nDate: Thu, 17 Dec 2026 09:07:33 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n",
+    "cookiePartitionKey": {
+     "topLevelSite": "http://localhost",
+     "hasCrossSiteAncestor": false
+    },
+    "cookiePartitionKeyOpaque": false,
+    "exemptedCookies": []
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498453965,
+   "method": "Network.loadingFinished",
+   "params": {
+    "requestId": "10178.2",
+    "timestamp": 2255620.639143,
+    "encodedDataLength": 157,
+    "encodedBodyLength": 9
+   },
+   "session": "0BAAB41FEAAF83E9B81AF28901A42900"
+  },
+  {
+   "t": 1797498454019,
+   "method": "Network.loadingFinished",
+   "params": {
+    "requestId": "10185.2",
+    "timestamp": 2255620.600295,
+    "encodedDataLength": 157,
+    "encodedBodyLength": 9
+   },
+   "session": "2716B55C8F5882E73F61C83FE1511F55"
+  },
+  {
+   "t": 1797498454019,
+   "method": "Network.loadingFinished",
+   "params": {
+    "requestId": "10185.3",
+    "timestamp": 2255620.640577,
+    "encodedDataLength": 157,
+    "encodedBodyLength": 9
+   },
+   "session": "2716B55C8F5882E73F61C83FE1511F55"
+  }
+ ],
+ "sessions": {
+  "0BAAB41FEAAF83E9B81AF28901A42900": {
+   "fullStacks": true
+  },
+  "2716B55C8F5882E73F61C83FE1511F55": {
+   "extensionId": "jalpgdiodmgnbeelpabolcoaahlphhcp"
+  }
+ },
+ "extensions": [
+  {
+   "id": "jalpgdiodmgnbeelpabolcoaahlphhcp",
+   "name": "Lab extension: leaky",
+   "version": "1.0.0",
+   "underTest": true
+  }
+ ]
+}

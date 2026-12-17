@@ -37,6 +37,8 @@ function maskExchange(ex: Exchange, s: MaskSummary): Exchange {
       };
     }),
     response: ex.response && { ...ex.response, headers: maskHeaders(ex.response.headers, s) },
+    // The extension's id and where it ran: public, and needed for the mark in an export.
+    ...(ex.extension ? { extension: { ...ex.extension } } : {}),
   };
 }
 
@@ -69,6 +71,12 @@ export function maskRecording(recording: Recording): {
     name: scrubText(recording.name, summary),
     startUrl: maskUrl(recording.startUrl, summary),
     exchanges: recording.exchanges.map((ex) => maskExchange(ex, summary)),
+    // An extension's own requests carry the same kinds of secret as the site's.
+    ...(recording.extensionExchanges
+      ? { extensionExchanges: recording.extensionExchanges.map((ex) => maskExchange(ex, summary)) }
+      : {}),
+    // Name, version and id come from the extension's public manifest: kept as they are.
+    ...(recording.extensions ? { extensions: recording.extensions.map((e) => ({ ...e })) } : {}),
     storage: recording.storage.map((item) => ({
       ...item,
       key: maskStorageKey(item.key, summary),
